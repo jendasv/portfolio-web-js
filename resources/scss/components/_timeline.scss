@@ -12,10 +12,10 @@
         flex-wrap: wrap;
         gap: space(2) space(7);
         padding-block: rem(28px);
-        border-top: 1px solid color(border);
 
-        &:last-child {
-            border-bottom: 1px solid color(border);
+        // Only separators between milestones, no outer borders.
+        & + & {
+            border-top: 1px solid color(border);
         }
     }
 
