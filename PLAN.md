@@ -206,10 +206,10 @@ s pohledem do objektivu, ostatní fotky neformálně. Ukládat v nejvyšší kva
 
 ## Fáze 9 — Překlady
 
-- [ ] Přeložit všechny `lang/en/*.php` do `de` a `cs` a obsah seederů (projekty, FAQ, …).
+- [x] Přeložit všechny `lang/en/*.php` do `de` a `cs` a obsah seederů (projekty, FAQ, …).
       Tón: profesionální, přímý, bez marketingových frází. Němčina rakouská/neutrální (ne „Sie“ ↔ „du“ mix — vykat).
-- [ ] Impressum a Datenschutz **nepřekládat**.
-- [ ] Seznam míst k revizi do `docs/TODO-content.md` (sekce „Review DE“, „Review CS“).
+- [x] Impressum a Datenschutz **nepřekládat**.
+- [x] Seznam míst k revizi do `docs/TODO-content.md` (sekce „Review DE“, „Review CS“).
 
 **Hotovo, když:** web je kompletně ve 3 jazycích, žádný klíč nepadá na fallback (test na chybějící klíče).
 

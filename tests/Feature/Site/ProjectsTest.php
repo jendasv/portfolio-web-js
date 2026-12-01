@@ -11,6 +11,7 @@ use function Pest\Livewire\livewire;
 
 beforeEach(function (): void {
     URL::defaults(['locale' => 'en']);
+    app()->setLocale('en');
 });
 
 it('shows three projects and a link to the next page', function (): void {

@@ -26,8 +26,28 @@ Claude Code sem průběžně připisuje placeholdery a texty k revizi. Jan je po
 
 ## Revize překladů
 
-- [ ] Review DE (doplní Claude Code ve fázi 9)
-- [ ] Review CS (doplní Claude Code ve fázi 9)
+Zdrojový jazyk je EN (`lang/en/*.php`, `ContentSeeder`). DE a CS navrhl Claude Code — projít celé,
+zvlášť tato místa:
+
+### Review DE (`lang/de/*.php`, DE texty v `database/seeders/ContentSeeder.php`)
+
+- [ ] Celkový tón: vykání („Sie“), rakouská/neutrální němčina (Onlineshop, Jänner vs. Januar — zatím nepoužito)
+- [ ] `home.hero.lead` a `home.experience.intro` — nejdelší marketingové věty
+- [ ] `common.availability.limited` — „nächster freier Termin“ vs. „nächster freier Slot“
+- [ ] `experience.timeline` — názvy rolí (Führungsaufgaben, „Universität für Verteidigung“ = Univerzita obrany)
+- [ ] `experience.languages` — „B1 · zertifiziert“ (název zkoušky? ÖSD / Goethe)
+- [ ] `services.pricing.vat` — přesná citace § 6 Abs. 1 Z 27 UStG
+- [ ] `contact.form.consent` — formulace souhlasu (soulad s Datenschutz)
+- [ ] `stack.groups` — „Verwaltung von Secrets“, „KI-Funktionen in Anwendungen“
+- [ ] Seeder: případová studie DE obsahuje jen první klíčové rozhodnutí (zbytek jsou EN placeholdery — doplnit po dopsání EN)
+
+### Review CS (`lang/cs/*.php`, CS texty v `ContentSeeder`)
+
+- [ ] `home.experience.items` — „Velitelské funkce“ (odpovídá skutečné funkci?)
+- [ ] `contact.form.consent` a hlášky — tvary „přečetl(a)“, „zadal(a)“ (nebo přeformulovat neutrálně)
+- [ ] `services.pricing.vat` — vysvětlení rakouského osvobození pro české čtenáře
+- [ ] `experience.timeline` — „Ing.“ bez upřesnění oboru, „Univerzita obrany“
+- [ ] Technické anglicismy (agentní workflow, marketplace, back-office) — ponechat, nebo počeštit
 
 ## Právo
 
