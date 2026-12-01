@@ -87,3 +87,46 @@
         min-width: 0;
     }
 }
+
+.cta {
+    &__inner {
+        align-items: flex-start;
+        gap: rem(22px);
+    }
+
+    &__text {
+        display: flex;
+        flex-direction: column;
+        gap: space(4);
+    }
+
+    &__title {
+        @include text('display-l');
+        font-size: clamp(2.25rem, 1.7rem + 2.2vw, 3.25rem);
+        max-width: 820px;
+    }
+
+    &__lead {
+        @include text('lead');
+        max-width: 640px;
+    }
+
+    // Single row: heading left, button right (Stack, Projects, case study).
+    &--inline &__inner {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: space(6);
+    }
+
+    &--inline &__title {
+        @include text('h2');
+        font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+        max-width: 640px;
+    }
+
+    &--inline &__lead {
+        font-size: font-size(body);
+    }
+}

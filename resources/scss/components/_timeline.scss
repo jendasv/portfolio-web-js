@@ -1,1 +1,54 @@
 @use '../abstracts' as *;
+
+.timeline {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    &__item {
+        display: flex;
+        flex-wrap: wrap;
+        gap: space(2) space(7);
+        padding-block: rem(28px);
+        border-top: 1px solid color(border);
+
+        &:last-child {
+            border-bottom: 1px solid color(border);
+        }
+    }
+
+    &__period {
+        flex: 0 0 140px;
+        padding-top: space(1);
+        font-family: font(mono);
+        font-size: rem(14px);
+        color: color(text-subtle);
+    }
+
+    &__body {
+        flex: 1 1 320px;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: rem(6px);
+    }
+
+    &__title {
+        font-size: rem(22px);
+    }
+}
+
+.back-link {
+    @include tap-target;
+    gap: space(2);
+    align-self: flex-start;
+    color: color(text-subtle);
+    font-size: rem(15px);
+    text-decoration: none;
+
+    &:hover {
+        color: color(text);
+    }
+}

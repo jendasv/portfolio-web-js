@@ -1,1 +1,84 @@
 @use '../abstracts' as *;
+
+.stack-groups {
+    gap: space(6);
+    padding-block: rem(48px) rem(64px);
+}
+
+.stack-group {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: space(6) space(9);
+
+    @include mq(md) {
+        padding: rem(36px);
+    }
+
+    &__head {
+        flex: 0 1 260px;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: space(2);
+    }
+
+    &__title {
+        @include text('h2-card');
+        font-size: clamp(1.5rem, 1.3rem + 0.8vw, 1.875rem);
+    }
+
+    &__subtitle {
+        font-size: rem(15px);
+        color: color(text-subtle);
+    }
+
+    &__body {
+        flex: 1 1 560px;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: space(6);
+    }
+
+    &__list {
+        display: grid;
+        gap: space(6) space(7);
+        grid-template-columns: 1fr;
+
+        @include mq(md) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    &__term {
+        font-weight: 600;
+    }
+
+    &__description {
+        margin-top: space(1);
+        color: color(text-muted);
+    }
+
+    &__note {
+        display: flex;
+        align-items: flex-start;
+        gap: rem(14px);
+        padding: rem(18px) space(5);
+        background: color(bg);
+        border: 1px solid color(border);
+        border-radius: rem(10px);
+
+        span {
+            flex: 0 0 auto;
+            padding-top: 2px;
+            font-family: font(mono);
+            font-size: rem(13px);
+            color: color(accent);
+        }
+
+        p {
+            font-size: rem(15px);
+            color: color(text-muted);
+        }
+    }
+}

@@ -1,1 +1,122 @@
 @use '../abstracts' as *;
+
+.legal {
+    @include container(880px);
+    display: flex;
+    flex-direction: column;
+    gap: space(6);
+    padding-block: rem(56px) rem(72px);
+
+    @include mq(md) {
+        padding-block: rem(72px) rem(96px);
+    }
+
+    &__note {
+        padding: space(3) space(4);
+        border: 1px solid color(border-strong);
+        border-left: 3px solid color(accent);
+        border-radius: radius(s);
+        background: color(surface);
+        color: color(text-muted);
+        font-size: rem(15px);
+    }
+
+    &__content {
+        display: flex;
+        flex-direction: column;
+        gap: space(9);
+    }
+
+    &__intro {
+        display: flex;
+        flex-direction: column;
+        gap: space(4);
+    }
+
+    &__title {
+        @include text('display-l');
+        font-size: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem);
+        hyphens: auto;
+    }
+
+    &__lead {
+        color: color(text-subtle);
+    }
+
+    &__facts {
+        display: flex;
+        flex-direction: column;
+        border-top: 1px solid color(border);
+
+        > div {
+            display: flex;
+            flex-wrap: wrap;
+            gap: space(1) space(7);
+            padding-block: space(5);
+            border-bottom: 1px solid color(border);
+        }
+
+        dt {
+            flex: 0 0 260px;
+            color: color(text-subtle);
+            font-size: rem(15px);
+        }
+
+        dd {
+            flex: 1 1 320px;
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+    }
+
+    &__section {
+        display: flex;
+        flex-direction: column;
+        gap: rem(14px);
+        color: color(text-muted);
+
+        h2 {
+            font-size: rem(26px);
+            color: color(text);
+        }
+
+        ul {
+            display: flex;
+            flex-direction: column;
+            gap: space(2);
+            padding-left: space(5);
+        }
+
+        strong {
+            color: color(text);
+        }
+
+        a {
+            overflow-wrap: anywhere;
+        }
+    }
+
+    &__teaser {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: space(4);
+
+        > div {
+            flex: 1 1 360px;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: rem(6px);
+        }
+
+        h2 {
+            font-size: rem(22px);
+        }
+
+        p {
+            color: color(text-muted);
+        }
+    }
+}

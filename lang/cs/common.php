@@ -14,5 +14,5 @@ return [
     ],
     'download_cv' => 'Stáhnout CV',
     'external_link' => 'otevře se v nové záložce',
-    'german_only' => 'Tato stránka je dostupná pouze v němčině. Závazné je německé znění.',
+    'back_home' => 'Zpět na úvod',
 ];

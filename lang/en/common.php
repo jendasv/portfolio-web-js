@@ -14,5 +14,5 @@ return [
     ],
     'download_cv' => 'Download CV',
     'external_link' => 'opens in a new tab',
-    'german_only' => 'This page is available in German only. The German version is legally binding.',
+    'back_home' => 'Back to home',
 ];

@@ -1,1 +1,200 @@
 @use '../abstracts' as *;
+
+.chip--mono {
+    font-family: font(mono);
+    font-size: rem(13px);
+}
+
+.story {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: space(7) space(10);
+    padding-block: rem(56px);
+
+    @include mq(md) {
+        padding-block: rem(72px);
+    }
+
+    &__aside {
+        flex: 0 1 340px;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: space(2);
+    }
+
+    &__title {
+        font-size: clamp(1.75rem, 1.5rem + 1vw, 2.125rem);
+    }
+
+    &__figure {
+        margin: space(5) 0 0;
+    }
+
+    &__text {
+        flex: 1 1 560px;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: space(5);
+        font-size: rem(18px);
+        line-height: 1.7;
+        color: color(text-muted);
+
+        @include mq(md) {
+            font-size: rem(19px);
+        }
+    }
+}
+
+.career {
+    gap: 0;
+    padding-block: space(7) space(11);
+
+    &__item {
+        display: flex;
+        flex-wrap: wrap;
+        gap: space(4) space(9);
+        padding-block: rem(36px);
+        border-bottom: 1px solid color(border);
+
+        &:last-child {
+            border-bottom: 0;
+        }
+    }
+
+    &__when {
+        flex: 0 1 240px;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: rem(6px);
+    }
+
+    &__period {
+        font-family: font(mono);
+        font-size: rem(14px);
+        color: color(accent);
+    }
+
+    &__context {
+        font-size: rem(15px);
+        color: color(text-subtle);
+    }
+
+    &__body {
+        flex: 1 1 560px;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: space(3);
+    }
+
+    &__title {
+        font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
+        line-height: 1.2;
+    }
+
+    &__company {
+        color: color(text-subtle);
+        font-weight: 500;
+    }
+
+    &__points {
+        display: flex;
+        flex-direction: column;
+        gap: rem(6px);
+        padding-left: space(5);
+        color: color(text-muted);
+    }
+
+    &__stack {
+        font-family: font(mono);
+        font-size: rem(13px);
+        color: color(text-subtle);
+    }
+}
+
+.beyond {
+    &__intro {
+        display: flex;
+        flex-direction: column;
+        gap: space(3);
+        max-width: 720px;
+    }
+
+    &__text {
+        font-size: rem(18px);
+        color: color(text-muted);
+    }
+
+    &__grid {
+        --grid-min: 280px;
+    }
+
+    &__figure {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: space(3);
+    }
+
+    &__caption {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    &__hobby {
+        font-weight: 600;
+    }
+}
+
+.facts {
+    --grid-min: 320px;
+    gap: space(6);
+
+    &__title {
+        font-size: rem(22px);
+    }
+
+    &__languages {
+        display: flex;
+        flex-direction: column;
+        gap: rem(10px);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        li {
+            display: flex;
+            justify-content: space-between;
+            gap: space(3);
+            padding-bottom: rem(10px);
+            border-bottom: 1px solid color(border);
+
+            &:last-child {
+                padding-bottom: 0;
+                border-bottom: 0;
+            }
+        }
+    }
+
+    &__level {
+        font-family: font(mono);
+        font-size: rem(14px);
+        color: color(text-subtle);
+        text-align: right;
+    }
+
+    &__cv {
+        align-items: flex-start;
+        gap: space(4);
+    }
+}
+
+.tag--plain {
+    font-family: font(body);
+    font-size: rem(14px);
+    padding: space(1) rem(10px);
+}

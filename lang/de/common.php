@@ -14,5 +14,5 @@ return [
     ],
     'download_cv' => 'Lebenslauf herunterladen',
     'external_link' => 'öffnet in neuem Tab',
-    'german_only' => 'Diese Seite ist nur auf Deutsch verfügbar.',
+    'back_home' => 'Zur Startseite',
 ];

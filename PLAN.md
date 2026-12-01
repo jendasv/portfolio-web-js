@@ -91,18 +91,18 @@ správnou URL, testy routingu a přesměrování projdou.
 Texty převzít z `docs/design/pages/*.dc.html` do `lang/en/*.php` (zdroj). DE a CS zatím zkopírovat z EN
 (překlad je fáze 9). Placeholdery `[…]` nechat a vypsat do `docs/TODO-content.md`.
 
-- [ ] Úvodní stránka (`Main.dc.html`): hero s portrétem a code window, Stack (5 dlaždic vč. AI),
+- [x] Úvodní stránka (`Main.dc.html`): hero s portrétem a code window, Stack (5 dlaždic vč. AI),
       Experience (zkrácená časová osa), Projects (3 vybrané z DB — zatím statické pole, napojí fáze 6),
       Services (4 karty), Contact CTA s avatarem.
-- [ ] Services (`Services.dc.html`): 4 služby s kotvami `#build`, `#modernise`, `#integrate`, `#maintain`,
+- [x] Services (`Services.dc.html`): 4 služby s kotvami `#build`, `#modernise`, `#integrate`, `#maintain`,
       postup (4 kroky), „Who you work with“, ceny **za přepínačem** (`show_pricing`, výchozí false),
       reference a FAQ (data z DB ve fázi 6).
-- [ ] Stack (`Stack.dc.html`): 7 bloků.
-- [ ] Experience (`About.dc.html`): příběh + citát, časová osa (8 položek), Beyond the code, jazyky,
+- [x] Stack (`Stack.dc.html`): 7 bloků.
+- [x] Experience (`About.dc.html`): příběh + citát, časová osa (8 položek), Beyond the code, jazyky,
       certifikáty a kurzy, CV ke stažení (soubor z nastavení, fáze 5).
-- [ ] Impressum a Datenschutz (`Impressum.dc.html`, `Datenschutz.dc.html`) — **německy, beze změn textu**.
+- [x] Impressum a Datenschutz (`Impressum.dc.html`, `Datenschutz.dc.html`) — **německy, beze změn textu**.
       Proměnné údaje (e-mail, adresa) ze settings. V EN/CS verzi poznámka o závazném německém znění.
-- [ ] Chybové stránky `errors/404.blade.php` (s hlavičkou a patičkou) a `errors/500.blade.php`
+- [x] Chybové stránky `errors/404.blade.php` (s hlavičkou a patičkou) a `errors/500.blade.php`
       (samostatná, bez DB, bez překladů z DB, jen statický HTML + CSS) podle `Error.dc.html`.
 
 **Hotovo, když:** všechny statické stránky odpovídají návrhu na desktopu i 390 px, testy vrací 200 ve všech
@@ -177,7 +177,7 @@ validaci, honeypot, rate limit, uložení a frontu.
 
 **Cíl:** fotky jsou rychlé, ostré na retina displejích a jdou snadno vyměnit.
 
-- [ ] Náhledové obrázky z `docs/design/images/` zkopírovat do `resources/images/`:
+- [x] Náhledové obrázky z `docs/design/images/` zkopírovat do `resources/images/`:
 
   | Soubor | Použití | Poměr | Skutečná fotka (min.) |
   |---|---|---|---|
@@ -186,15 +186,15 @@ validaci, honeypot, rate limit, uložení a frontu.
   | `photo-whiteboard.jpg` | Services — „Who you work with“ | 4:5 | 1760 × 2200 |
   | `photo-hobby-1/2/3.jpg` | Beyond the code | 4:5 | 1760 × 2200 |
 
-- [ ] Artisan příkaz `images:build` (Intervention Image v3 nebo GD): ze zdroje vygeneruje do
+- [x] Artisan příkaz `images:build` (Intervention Image v3 nebo GD): ze zdroje vygeneruje do
       `public/images/` varianty **AVIF, WebP, JPEG** v šířkách 1× a 2× podle místa použití
       (hero 440/880 px, příběh 340/680, koníčky 380/760, avatar 72/144). Přeskočí nezměněné soubory.
-- [ ] Blade komponenta `<x-picture name="portrait" :sizes="…" alt="…" />` → `<picture>` se `srcset`,
+- [x] Blade komponenta `<x-picture name="portrait" :sizes="…" alt="…" />` → `<picture>` se `srcset`,
       `width`/`height`, `loading="lazy"` / `fetchpriority="high"` u hero.
-- [ ] Ořez přes CSS: `object-fit: cover`, avatar `object-position: 50% 18%`.
-- [ ] Alt texty v překladových souborech (ne natvrdo v šabloně).
-- [ ] Screenshoty projektů přes medialibrary (fáze 5), stejné formáty.
-- [ ] Doplnit do `docs/setup.md` sekci „Jak vyměnit fotky“: nahrát nový soubor se stejným názvem do
+- [x] Ořez přes CSS: `object-fit: cover`, avatar `object-position: 50% 18%`.
+- [x] Alt texty v překladových souborech (ne natvrdo v šabloně).
+- [x] Screenshoty projektů přes medialibrary (fáze 5), stejné formáty.
+- [x] Doplnit do `docs/setup.md` sekci „Jak vyměnit fotky“: nahrát nový soubor se stejným názvem do
       `resources/images/`, spustit `make artisan cmd="images:build"`, commitnout.
 
 **Doporučení pro focení (pro Jana):** přirozené světlo, klidné tmavší pozadí (ladí s webem), portrét

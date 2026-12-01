@@ -1,13 +1,3 @@
-@props([
-    'status' => \App\Enums\AvailabilityStatus::Available,
-    'until' => null,
-    'href' => null,
-])
-
-@php
-    $href ??= route('contact');
-@endphp
-
 <a href="{{ $href }}" {{ $attributes->class([
     'availability-badge',
     'availability-badge--'.$status->value,

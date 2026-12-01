@@ -1,1 +1,56 @@
 @use '../abstracts' as *;
+
+.error-page {
+    @include container;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: space(10);
+    padding-block: rem(64px) rem(96px);
+
+    @include mq(md) {
+        padding-block: rem(96px) rem(120px);
+    }
+
+    &__text {
+        flex: 1 1 460px;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: space(5);
+    }
+
+    &__status {
+        @include text('eyebrow');
+    }
+
+    &__title {
+        @include text('display-l');
+    }
+
+    &__lead {
+        @include text('lead');
+        max-width: 560px;
+    }
+
+    &__code {
+        flex: 1 1 380px;
+        min-width: 0;
+    }
+
+    &__code-body {
+        padding: space(6) rem(22px) space(4);
+    }
+
+    &__number {
+        font-family: font(display);
+        font-size: clamp(4.5rem, 3rem + 6vw, 8rem);
+        font-weight: 700;
+        line-height: 1;
+        color: color(accent);
+    }
+
+    .code-window__code {
+        padding-inline: 0;
+    }
+}

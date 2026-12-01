@@ -97,3 +97,15 @@ Screenshoty projektů se nahrávají v adminu u projektu.
 | Vite HMR nereaguje na změny | ve `vite.config.js` zapnout `server.watch.usePolling: true` |
 | Styly se nenačtou | běží `node` kontejner? `make logs` → hledej chybu SASS |
 | E-mail nedorazí | běží `queue` kontejner? zkontroluj Mailpit |
+
+## Jak vyměnit fotky
+
+1. Nahraj novou fotku **se stejným názvem** do `resources/images/` (např. `photo-portrait.jpg`).
+   Zdroj v rozumné velikosti (do 2 MB), poměr stran viz tabulka v `PLAN.md`, fáze 8 — ořez řeší příkaz.
+2. Spusť `make artisan cmd="images:build"` (jen změněné soubory; `--force` přegeneruje vše,
+   `images:build portrait` jen jednu předvolbu). Výstupy AVIF / WebP / JPEG v 1× a 2× šířce jdou do `public/images/`.
+3. Alt texty jsou v `lang/{de,en,cs}/images.php`.
+4. Commitni zdroj i vygenerované soubory.
+
+Předvolby (šířky, poměry stran, bod zaostření avataru) jsou v `config/images.php`.
+Screenshoty projektů se nahrávají v adminu (Projects → Screenshot), varianty vytvoří medialibrary ve frontě.

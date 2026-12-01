@@ -1,0 +1,25 @@
+/* Standalone styles for errors/500.blade.php (no build step, system fonts). Values from docs/design/tokens.md. */
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#0e1014;color:#e8e6e1;font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:#f2b544}a:hover{color:#ffd27a}
+:focus-visible{outline:2px solid #f2b544;outline-offset:2px}
+.e-header,.e-footer{border-color:#23262e;border-style:solid;border-width:0 0 1px;padding:18px 20px}
+.e-footer{border-width:1px 0 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:#a3a7b0}
+.e-footer a{color:#c9cbd1;margin-left:16px}
+.e-logo{font:500 15px ui-monospace,monospace;color:#e8e6e1;text-decoration:none}.e-logo span{color:#f2b544}
+.e-main{flex:1;width:100%;max-width:1200px;margin:0 auto;padding:64px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:40px}
+.e-text{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:20px}
+.e-status{margin:0;font:14px ui-monospace,monospace;color:#f2b544}
+h1{margin:0;font-size:clamp(2.5rem,1.75rem + 3vw,3.75rem);line-height:1.05;letter-spacing:-.015em}
+.e-lead{margin:0;font-size:1.2rem;color:#c9cbd1;max-width:560px}
+.e-help{margin:0;color:#a3a7b0}
+.e-actions{display:flex;flex-wrap:wrap;gap:12px}
+.e-btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border:1px solid #3a3e48;border-radius:8px;color:#e8e6e1;font-weight:500;text-decoration:none}
+.e-btn--primary{background:#f2b544;border-color:#f2b544;color:#0e1014;font-weight:600}.e-btn--primary:hover{background:#ffd27a;color:#0e1014}
+.e-code{flex:1 1 360px;min-width:0;background:#15181e;border:1px solid #23262e;border-radius:12px;overflow:hidden}
+.e-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid #23262e}
+.e-bar span{width:10px;height:10px;border-radius:50%;background:#3a3e48}
+.e-bar em{margin-left:8px;font:normal 13px ui-monospace,monospace;color:#a3a7b0}
+.e-number{padding:24px 22px 0;font-size:clamp(4.5rem,3rem + 6vw,8rem);font-weight:700;line-height:1;color:#f2b544}
+pre{margin:0;padding:16px 22px 24px;font:13px/1.7 ui-monospace,monospace;color:#c9cbd1;overflow-x:auto}
+pre b{font-weight:400;color:#8fa6c9}pre i{font-style:normal;color:#e8e6e1}pre s{text-decoration:none;color:#a8cc8c}
