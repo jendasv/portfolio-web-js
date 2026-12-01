@@ -1,16 +1,6 @@
 <article {{ $attributes->class(['project-tile', 'project-tile--link' => $href !== null && ! ($compact && $caseStudy), 'project-tile--compact' => $compact]) }}>
     <div class="project-tile__media">
-        @if ($screenshot)
-            <picture>
-                <source type="image/avif" srcset="{{ $srcsets['avif'] }}" sizes="(min-width: 1024px) 380px, 100vw">
-                <source type="image/webp" srcset="{{ $srcsets['webp'] }}" sizes="(min-width: 1024px) 380px, 100vw">
-                <img src="{{ $screenshot }}" srcset="{{ $srcsets['jpg'] }}" sizes="(min-width: 1024px) 380px, 100vw"
-                     width="640" height="400" loading="lazy" decoding="async"
-                     alt="{{ __('projects.screenshot_alt', ['title' => $project->title]) }}">
-            </picture>
-        @else
-            <span class="project-tile__placeholder" aria-hidden="true">{{ __('projects.screenshot') }}</span>
-        @endif
+        <x-project-screenshot :project="$project" sizes="(min-width: 1024px) 380px, 100vw" />
     </div>
 
     <div class="project-tile__body">

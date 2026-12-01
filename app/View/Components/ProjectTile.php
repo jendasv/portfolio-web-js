@@ -21,11 +21,6 @@ class ProjectTile extends Component
 
     public bool $caseStudy;
 
-    /** @var array<string, string> format => srcset */
-    public array $srcsets = [];
-
-    public ?string $screenshot = null;
-
     public function __construct(
         public Project $project,
         public bool $compact = false,
@@ -39,14 +34,6 @@ class ProjectTile extends Component
             default => null,
         };
 
-        $media = $project->getFirstMedia(Project::SCREENSHOT);
-
-        if ($media !== null && $media->hasGeneratedConversion('thumb-jpg')) {
-            foreach (['avif', 'webp', 'jpg'] as $format) {
-                $this->srcsets[$format] = $media->getUrl("thumb-{$format}").' 640w, '.$media->getUrl("thumb-2x-{$format}").' 1280w';
-            }
-            $this->screenshot = $media->getUrl('thumb-jpg');
-        }
     }
 
     public function render(): View|Closure|string

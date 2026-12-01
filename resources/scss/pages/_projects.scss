@@ -1,1 +1,42 @@
 @use '../abstracts' as *;
+
+.page-intro--compact {
+    padding-bottom: space(9);
+}
+
+.project-list {
+    display: flex;
+    flex-direction: column;
+    gap: space(8);
+
+    &__footer {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: space(4);
+    }
+
+    &__status {
+        font-size: rem(15px);
+        color: color(text-subtle);
+    }
+
+    &__more {
+        min-width: 220px;
+
+        &.is-loading {
+            cursor: progress;
+            opacity: 0.8;
+        }
+    }
+
+    &__spinner {
+        animation: spin 0.9s linear infinite;
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

@@ -141,16 +141,16 @@ jazycích, 404 vrací vlastní stránku.
 
 ## Fáze 6 — Dynamické stránky
 
-- [ ] Projects (`Projects.dc.html`): mřížka dlaždic z DB, 3 na stránku. **„Show more projects“** jako
+- [x] Projects (`Projects.dc.html`): mřížka dlaždic z DB, 3 na stránku. **„Show more projects“** jako
       Livewire komponenta (`perPage += 3`), spinner a `aria-live` text „Showing X of Y projects“.
       Bez JS funguje fallback odkaz `?page=2`.
-- [ ] Dlaždice: externí URL → celá dlaždice je odkaz do nové záložky (ikona ↗, `rel="noopener"`);
+- [x] Dlaždice: externí URL → celá dlaždice je odkaz do nové záložky (ikona ↗, `rel="noopener"`);
       dlaždice s případovou studií → odkaz na `/projects/{slug}` (štítek „Case study“, ikona →);
       bez odkazu → statická. Stretched link podle `tokens.md`.
-- [ ] Případová studie (`CaseStudy.dc.html`) z `CaseStudy` modelu, včetně schématu front jako HTML prvků.
-- [ ] Úvodní stránka: 3 projekty `is_featured`, odznak dostupnosti ze settings.
-- [ ] Odznak dostupnosti všude, kde je v návrhu (hero, Services, Contact, mobil) — jedna Blade komponenta.
-- [ ] Reference a FAQ na Services z DB; sekce se skryje, když nejsou data nebo je vypnutá v nastavení.
+- [x] Případová studie (`CaseStudy.dc.html`) z `CaseStudy` modelu, včetně schématu front jako HTML prvků.
+- [x] Úvodní stránka: 3 projekty `is_featured`, odznak dostupnosti ze settings.
+- [x] Odznak dostupnosti všude, kde je v návrhu (hero, Services, Contact, mobil) — jedna Blade komponenta.
+- [x] Reference a FAQ na Services z DB; sekce se skryje, když nejsou data nebo je vypnutá v nastavení.
 
 **Hotovo, když:** změna v adminu se projeví na webu, „načíst další“ funguje s JS i bez něj, testy projdou.
 

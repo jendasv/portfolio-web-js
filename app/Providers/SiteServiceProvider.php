@@ -5,11 +5,13 @@ declare(strict_types=1);
 namespace App\Providers;
 
 use App\Enums\Locale;
+use App\Http\Middleware\SetLocale;
 use Illuminate\Contracts\Debug\ExceptionHandler;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
+use Livewire\Livewire;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 use Throwable;
 
@@ -20,6 +22,9 @@ class SiteServiceProvider extends ServiceProvider
 {
     public function boot(): void
     {
+        // Livewire update requests re-run SetLocale with the original route ({locale}).
+        Livewire::addPersistentMiddleware([SetLocale::class]);
+
         /** @var object $handler */
         $handler = $this->app->make(ExceptionHandler::class);
 

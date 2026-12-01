@@ -1,1 +1,214 @@
 @use '../abstracts' as *;
+
+.case-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    margin-top: space(4);
+    border-block: 1px solid color(border);
+
+    &__item {
+        padding: space(5) space(6) space(5) 0;
+    }
+
+    &__term {
+        font-family: font(mono);
+        font-size: rem(12px);
+        color: color(text-subtle);
+    }
+
+    &__value {
+        margin-top: space(1);
+    }
+}
+
+.case-hero {
+    @include container;
+    padding-bottom: space(6);
+
+    &__media {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: rem(220px);
+        overflow: hidden;
+        background: color(surface-2);
+        border: 1px solid color(border);
+        border-radius: radius(m);
+
+        @include mq(md) {
+            min-height: rem(440px);
+        }
+
+        img {
+            width: 100%;
+            height: auto;
+        }
+    }
+}
+
+.case-study {
+    @include container;
+    display: flex;
+    flex-direction: column;
+    gap: space(11);
+    padding-block: rem(56px) space(6);
+    line-height: 1.65;
+
+    &__section {
+        display: flex;
+        flex-wrap: wrap;
+        gap: space(4) space(10);
+    }
+
+    &__head {
+        flex: 0 1 260px;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: space(2);
+    }
+
+    &__title {
+        font-size: clamp(1.625rem, 1.4rem + 0.8vw, 1.875rem);
+    }
+
+    &__body {
+        flex: 1 1 560px;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: space(5);
+        color: color(text-muted);
+
+        p {
+            margin: 0;
+        }
+
+        strong {
+            color: color(text);
+        }
+    }
+
+    &__subtitle {
+        margin-top: space(2);
+        font-size: rem(20px);
+        color: color(text);
+    }
+
+    &__list {
+        display: flex;
+        flex-direction: column;
+        gap: space(2);
+        padding-left: space(5);
+    }
+}
+
+// Message flow diagram built from HTML boxes (readable by screen readers as a list).
+.flow {
+    display: flex;
+    flex-direction: column;
+    gap: rem(18px);
+    margin: 0;
+    padding: space(6);
+    background: color(surface);
+    border: 1px solid color(border);
+    border-radius: radius(m);
+
+    @include mq(md) {
+        padding: rem(28px);
+    }
+
+    &__row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: rem(14px);
+    }
+
+    &__node {
+        padding: rem(14px) rem(18px);
+        border: 1px solid color(border-strong);
+        border-radius: radius(s);
+        background: color(bg);
+        color: color(text);
+        font-size: rem(15px);
+        font-weight: 500;
+
+        &--hub {
+            border-color: color(accent);
+        }
+    }
+
+    &__arrow {
+        font-family: font(mono);
+        color: color(text-subtle);
+    }
+
+    &__targets {
+        display: flex;
+        flex-direction: column;
+        gap: space(2);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    &__target {
+        padding: rem(10px) space(4);
+        border: 1px solid color(border-strong);
+        border-radius: radius(s);
+        background: color(bg);
+        font-family: font(mono);
+        font-size: rem(13px);
+        color: color(text-muted);
+
+        &--placeholder {
+            border-style: dashed;
+            color: color(text-subtle);
+        }
+    }
+
+    &__caption {
+        font-size: rem(14px);
+        color: color(text-subtle);
+    }
+}
+
+.metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: space(4);
+    margin: 0;
+
+    &__item {
+        flex: 1 1 180px;
+        min-width: 0;
+        display: flex;
+        flex-direction: column-reverse;
+        justify-content: flex-end;
+        gap: rem(6px);
+        padding: space(6);
+        background: color(surface);
+        border: 1px solid color(border);
+        border-radius: radius(m);
+    }
+
+    &__value {
+        margin: 0;
+        font-family: font(display);
+        font-size: rem(36px);
+        font-weight: 700;
+        line-height: 1.1;
+        color: color(accent);
+        overflow-wrap: anywhere;
+    }
+
+    &__label {
+        font-size: rem(15px);
+        color: color(text);
+    }
+}
+
+.case-cta {
+    margin-top: space(10);
+}
