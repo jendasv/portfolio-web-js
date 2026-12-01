@@ -43,7 +43,8 @@ Verze ověř při instalaci (`composer show`, packagist) a zafixuj je v `compose
 Vše běží v Dockeru, na hostu stačí Docker a `make`.
 
 ```bash
-make up            # spustí kontejnery (app, nginx, db, redis, queue, scheduler, mailpit, node)
+make init          # první spuštění: .env, build, composer install, klíč, migrace + seed
+make up            # spustí kontejnery (app, web, db, redis, queue = Horizon, scheduler, mailpit, node)
 make down
 make build         # rebuild images (po změně Dockerfile, UID/GID, XDEBUG)
 make logs
@@ -191,3 +192,23 @@ resources/scss/
 - Nenačítej nic z Google (fonty, mapy, analytics).
 - Neměň texty Impressum/Datenschutz bez pokynu (jen doplň placeholdery, když ti je dám).
 - Neřeš produkční nasazení — fáze 12 v `PLAN.md` je zatím jen poznámka.
+
+## Základ ze starteru
+
+Projekt vznikl z repozitáře `jendasv/Laravel-filament-starter` (sdílená historie, remote `starter`).
+Starter už obsahuje: Docker prostředí, Filament panel s loginem, MFA, resetem hesla a profilem, role a oprávnění,
+zámek účtu po opakovaných pokusech, bezpečnostní hlavičky + CSP, log přihlášení, audit log, nastavení,
+health kontroly, Horizon a zálohy. Podrobnosti v `README.md`.
+
+- **Admin:** superadmin se vytvoří seederem z `SUPER_ADMIN_*` v `.env` (lokálně `admin@example.com` / `password`),
+  další přes `make artisan cmd="app:create-admin"`. Lokálně je `ADMIN_MFA_REQUIRED=false`.
+- **Oprávnění pro nové resources:** přidat do `config/access.php`, `permissions:sync`, policy dědí
+  z `App\Policies\ResourcePolicy` (logy z `ReadOnlyResourcePolicy`). Panel má `strictAuthorization()`.
+- **Fronty** běží přes Horizon (`queue` kontejner), plánované úlohy jsou v `routes/console.php`.
+- **Testy** běží proti PostgreSQL databázi `testing`, ne SQLite.
+- **Oddělení změn:**
+  - Obecné úpravy (auth, Docker, bezpečnost, logy, …) patří do starteru. Do portfolia se přenesou
+    přes `git pull starter main`.
+  - Věci jen pro tento web se dělají jen tady. Kód webu dávej do vlastních souborů, aby merge ze starteru
+    nekonfliktoval.
+  - Obecná oprava nalezená tady = samostatný commit, který se pak `git cherry-pick`ne do starteru.
