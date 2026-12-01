@@ -32,4 +32,5 @@ Claude Code sem průběžně připisuje placeholdery a texty k revizi. Jan je po
 ## Právo
 
 - [ ] Datenschutz sekce 4 — doplnit ukládání zpráv z formuláře v DB (návrh připraví Claude Code ve fázi 7)
+- [ ] Datenschutz — zvážit zmínku o logu přihlášení do administrace (zkrácená IP, 90 dní; týká se jen admina)
 - [ ] Nechat impressum a Datenschutz zkontrolovat (WKO Gründerservice)
