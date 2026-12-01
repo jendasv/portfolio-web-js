@@ -7,6 +7,7 @@ namespace App\Filament\Pages;
 use App\Jobs\RunBackup;
 use App\Models\User;
 use BackedEnum;
+use Carbon\Carbon;
 use Filament\Actions\Action;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
@@ -78,7 +79,7 @@ class Backups extends Page implements HasTable
     }
 
     /**
-     * @return array<string, array{date: \Carbon\Carbon, disk: string, size: string, path: string}>
+     * @return array<string, array{date: Carbon, disk: string, size: string, path: string}>
      */
     private function backups(): array
     {
