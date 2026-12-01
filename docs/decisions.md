@@ -50,3 +50,14 @@ starý nemaž.
 - **Zatím nerozhodnuto.** Nejdřív se připraví lokální vývoj v Dockeru. Zvažované varianty:
   VPS (EU) + Coolify (nejlevnější, Docker i v produkci, údržba serveru na Janovi) nebo
   Laravel Forge + Laravel VPS (méně údržby, dražší). Rozhodne Jan později — fáze 12 v `PLAN.md`.
+
+## Frontend (2026-12-01)
+
+- **Fonty:** vlastní `@font-face` v `base/_fonts.scss` jen pro subsety latin + latin-ext (soubory z
+  `@fontsource-variable/*` přes Vite alias `@fonts`). SCSS mixiny fontsource jsou deprecated, CSS balíčku
+  by přidalo cyrilici/řečtinu zbytečně.
+- **Layout** jako anonymní komponenta `<x-layouts.site>` (`resources/views/components/layouts/site.blade.php`)
+  místo `layouts/site.blade.php` — props (`title`, `description`) bez `@section`.
+- **`<x-icon>`:** Filament instaluje blade-icons, který registruje vlastní `<x-icon>`. V `config/blade-icons.php`
+  je přejmenovaný na `<x-blade-icon>`, aby `<x-icon name="…"/>` webu (inline SVG) fungoval.
+- **Alpine** na veřejném webu z Livewire (`@livewireScripts`), žádný samostatný balíček.

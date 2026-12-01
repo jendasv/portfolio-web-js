@@ -1,0 +1,20 @@
+@use '../abstracts' as *;
+
+.skip-link {
+    position: absolute;
+    top: space(2);
+    left: space(2);
+    z-index: 100;
+    padding: space(3) space(4);
+    background: color(accent);
+    color: color(on-accent);
+    font-weight: 600;
+    border-radius: radius(s);
+    transform: translateY(-200%);
+
+    &:focus,
+    &:focus-visible {
+        transform: none;
+        color: color(on-accent);
+    }
+}

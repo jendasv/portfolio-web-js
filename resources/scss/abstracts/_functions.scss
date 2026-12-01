@@ -1,0 +1,45 @@
+@use 'sass:map';
+@use 'sass:math';
+@use 'tokens';
+
+@function rem($px) {
+    @return math.div($px, 16px) * 1rem;
+}
+
+/// Color as CSS custom property, e.g. color(accent) → var(--color-accent).
+@function color($name) {
+    @if not map.has-key(tokens.$colors, $name) {
+        @error 'Unknown color `#{$name}`.';
+    }
+
+    @return var(--color-#{$name});
+}
+
+/// Raw color value (for rgba() mixing at compile time).
+@function color-value($name) {
+    @return map.get(tokens.$colors, $name);
+}
+
+@function space($step) {
+    @if not map.has-key(tokens.$spacing, $step) {
+        @error 'Unknown spacing step `#{$step}`.';
+    }
+
+    @return var(--space-#{$step});
+}
+
+@function radius($name) {
+    @return var(--radius-#{$name});
+}
+
+@function font-size($name) {
+    @return var(--font-size-#{$name});
+}
+
+@function font($name) {
+    @return var(--font-#{$name});
+}
+
+@function shadow($name) {
+    @return var(--shadow-#{$name});
+}

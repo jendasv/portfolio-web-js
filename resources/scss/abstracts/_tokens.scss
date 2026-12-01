@@ -1,0 +1,101 @@
+// Design tokens — source: docs/design/tokens.md.
+// Every map is also exposed as CSS custom properties in base/_root.scss.
+
+$colors: (
+    'bg': #0e1014,
+    'surface': #15181e,
+    'surface-2': #1c2028,
+    'surface-3': #23262e,
+    'border': #23262e,
+    'border-strong': #3a3e48,
+    'border-hover': #5a5f6b,
+    'text': #e8e6e1,
+    'text-muted': #c9cbd1,
+    'text-subtle': #a3a7b0,
+    'text-faint': #8a8f99,
+    'placeholder': #7c818c,
+    'accent': #f2b544,
+    'accent-hover': #ffd27a,
+    'on-accent': #0e1014,
+    'danger': #ff9b85,
+    'success': #6fd39a,
+    'code-keyword': #8fa6c9,
+    'code-string': #a8cc8c,
+);
+
+// Availability badge: dot / background / border per state.
+$availability: (
+    'available': (#6fd39a, rgba(111, 211, 154, 0.1), rgba(111, 211, 154, 0.35)),
+    'limited': (#f2b544, rgba(242, 181, 68, 0.1), rgba(242, 181, 68, 0.35)),
+    'booked': (#ff9b85, rgba(255, 155, 133, 0.1), rgba(255, 155, 133, 0.35)),
+);
+
+$fonts: (
+    'display': ('Space Grotesk Variable', system-ui, sans-serif),
+    'body': ('Inter Variable', system-ui, sans-serif),
+    'mono': ('JetBrains Mono Variable', ui-monospace, monospace),
+);
+
+// Fluid sizes: clamp(mobile, …, desktop) between 390 px and 1440 px viewport.
+$font-sizes: (
+    'display-xl': clamp(2.75rem, 1.6rem + 4.6vw, 4.5rem),
+    'display-l': clamp(2.5rem, 1.75rem + 3vw, 3.75rem),
+    'h2': clamp(1.875rem, 1.45rem + 1.7vw, 2.75rem),
+    'h2-card': clamp(1.5rem, 1.25rem + 1vw, 2rem),
+    'h3': clamp(1.125rem, 1rem + 0.5vw, 1.375rem),
+    'lead': clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem),
+    'body': clamp(1rem, 0.96rem + 0.15vw, 1.0625rem),
+    'small': clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem),
+    'eyebrow': clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem),
+    'meta': clamp(0.75rem, 0.73rem + 0.1vw, 0.8125rem),
+    'quote': clamp(1.375rem, 1.25rem + 0.5vw, 1.625rem),
+);
+
+// Simplified spacing scale: space(1…12).
+$spacing: (
+    0: 0,
+    1: 4px,
+    2: 8px,
+    3: 12px,
+    4: 16px,
+    5: 20px,
+    6: 24px,
+    7: 32px,
+    8: 40px,
+    9: 48px,
+    10: 56px,
+    11: 72px,
+    12: 96px,
+);
+
+$radii: (
+    'xs': 6px,
+    's': 8px,
+    'm': 12px,
+    'l': 16px,
+    'pill': 999px,
+);
+
+$shadows: (
+    'dropdown': 0 12px 32px rgba(0, 0, 0, 0.45),
+    'float': 0 24px 48px rgba(0, 0, 0, 0.45),
+);
+
+$breakpoints: (
+    'sm': 640px,
+    'md': 768px,
+    'lg': 1024px,
+    'xl': 1280px,
+);
+
+$container: (
+    'max': 1200px,
+    'narrow': 880px,
+    'gutter': 20px,
+    'gutter-md': 32px,
+);
+
+$tap-target: 44px;
+$button-height: 48px;
+$button-height-l: 52px;
+$transition: 150ms ease;

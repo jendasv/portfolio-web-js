@@ -50,22 +50,22 @@ Testy běží proti PostgreSQL databázi `testing` (ne SQLite). Úpravy obecnýc
 
 **Cíl:** design systém v SASS a společný layout (hlavička, patička) podle návrhu.
 
-- [ ] Vite: entry `resources/scss/app.scss` + `resources/js/app.js` (veřejný web). `server.host = 0.0.0.0`,
+- [x] Vite: entry `resources/scss/app.scss` + `resources/js/app.js` (veřejný web). `server.host = 0.0.0.0`,
       `hmr.host = localhost`, port 5173. Pokud HMR v Dockeru nereaguje, zapnout `watch.usePolling`.
-- [ ] `npm i -D sass-embedded` a fonty `@fontsource-variable/inter`, `@fontsource-variable/space-grotesk`,
+- [x] `npm i -D sass-embedded` a fonty `@fontsource-variable/inter`, `@fontsource-variable/space-grotesk`,
       `@fontsource-variable/jetbrains-mono` (latin + latin-ext). Ověřit v DevTools, že se nic nenačítá z Googlu.
-- [ ] SASS struktura podle `CLAUDE.md`. `abstracts/_tokens.scss` přesně podle `docs/design/tokens.md`.
+- [x] SASS struktura podle `CLAUDE.md`. `abstracts/_tokens.scss` přesně podle `docs/design/tokens.md`.
       Tokeny → CSS custom properties v `base/_root.scss`.
-- [ ] Mixiny `mq()`, `focus-ring()`, `visually-hidden()`, `container()`; funkce `color()`, `space()`, `rem()`.
-- [ ] Layout `resources/views/layouts/site.blade.php`: `<html lang>`, meta, skip link, `<x-site.header>`,
+- [x] Mixiny `mq()`, `focus-ring()`, `visually-hidden()`, `container()`; funkce `color()`, `space()`, `rem()`.
+- [x] Layout `resources/views/components/layouts/site.blade.php` (`<x-layouts.site>`): `<html lang>`, meta, skip link, `<x-site.header>`,
       `<main id="content">`, `<x-site.footer>`.
-- [ ] Komponenty (Blade + SCSS): `button`, `availability-badge`, `card`, `tag`, `code-window`, `icon`,
+- [x] Komponenty (Blade + SCSS): `button`, `availability-badge`, `card`, `tag`, `code-window`, `icon`,
       `section-heading` (eyebrow + nadpis + volitelný odkaz), `media` / `avatar`.
-- [ ] Hlavička podle `Header.dc.html`: logo `jan.svoboda`, navigace (Services, Stack, Experience, Projects,
+- [x] Hlavička podle `Header.dc.html`: logo `jan.svoboda`, navigace (Services, Stack, Experience, Projects,
       Contact) s aktivní položkou, přepínač jazyka jako dropdown (Alpine) s odkazy na stejnou stránku v jiném
       jazyce. Na mobilu hamburger menu.
-- [ ] Patička podle `Footer.dc.html`.
-- [ ] Vývojová stránka `/_styleguide` (jen `APP_ENV=local`) se všemi komponentami.
+- [x] Patička podle `Footer.dc.html`.
+- [x] Vývojová stránka `/_styleguide` (jen `APP_ENV=local`) se všemi komponentami.
 
 **Hotovo, když:** styleguide odpovídá návrhu (barvy, typografie, tlačítka, karty, odznak), na 390 px nic
 nepřetéká, klávesnicí jde projít navigace i dropdown, v Blade nejsou inline styly.
@@ -74,12 +74,12 @@ nepřetéká, klávesnicí jde projít navigace i dropdown, v Blade nejsou inlin
 
 ## Fáze 3 — Jazyky a routing
 
-- [ ] Middleware `SetLocale`, route group `/{locale}` s omezením `de|en|cs`, pojmenované routy (`home`,
+- [x] Middleware `SetLocale`, route group `/{locale}` s omezením `de|en|cs`, pojmenované routy (`home`,
       `services`, `stack`, `experience`, `projects.index`, `projects.show`, `contact`, `impressum`, `datenschutz`).
-- [ ] `/` → redirect podle `Accept-Language`, fallback `de`.
-- [ ] Helper pro URL stejné stránky v jiném jazyce (pro přepínač a `hreflang`).
-- [ ] Komponenta `<x-seo>`: `title`, `description`, `canonical`, `hreflang` (de, en, cs, `x-default`→de).
-- [ ] `lang/{de,en,cs}/` — soubory `common.php`, `nav.php` a pro každou stránku zvlášť.
+- [x] `/` → redirect podle `Accept-Language`, fallback `de`.
+- [x] Helper pro URL stejné stránky v jiném jazyce (pro přepínač a `hreflang`).
+- [x] Komponenta `<x-seo>`: `title`, `description`, `canonical`, `hreflang` (de, en, cs, `x-default`→de).
+- [x] `lang/{de,en,cs}/` — soubory `common.php`, `nav.php` a pro každou stránku zvlášť.
 
 **Hotovo, když:** všechny routy existují ve 3 jazycích (zatím s prázdnou šablonou), přepínač vede na
 správnou URL, testy routingu a přesměrování projdou.

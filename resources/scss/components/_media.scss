@@ -1,0 +1,79 @@
+@use '../abstracts' as *;
+
+.media {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid color(border);
+    border-radius: radius(l);
+    background: color(surface-2);
+
+    img {
+        width: 100%;
+        height: 100%;
+        aspect-ratio: var(--ratio, auto);
+        object-fit: cover;
+    }
+
+    &--portrait {
+        --ratio: 4 / 5;
+    }
+
+    &--tall {
+        --ratio: 3 / 4;
+    }
+
+    &--wide {
+        --ratio: 16 / 9;
+    }
+
+    &--banner {
+        --ratio: 2.7 / 1;
+    }
+
+    &__caption {
+        position: absolute;
+        top: space(4);
+        right: space(4);
+        padding: rem(6px) space(3);
+        border: 1px solid color(border-strong);
+        border-radius: radius(pill);
+        background: rgba(14, 16, 20, 0.78);
+        color: color(text);
+        font-size: rem(13px);
+    }
+
+    &__caption--below {
+        position: static;
+        display: block;
+        padding: space(3) 0 0;
+        border: 0;
+        background: none;
+        color: color(text-subtle);
+    }
+
+    // Placeholder when no screenshot exists yet.
+    &__placeholder {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: rem(190px);
+        color: color(text-subtle);
+        font-family: font(mono);
+        font-size: rem(13px);
+    }
+}
+
+.avatar {
+    flex: 0 0 auto;
+    width: var(--avatar-size, 56px);
+    height: var(--avatar-size, 56px);
+    border: 2px solid color(border-strong);
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 50% 18%;
+
+    &--l {
+        --avatar-size: 72px;
+    }
+}

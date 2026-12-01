@@ -1,0 +1,78 @@
+@use '../abstracts' as *;
+
+.lang-switch {
+    position: relative;
+
+    &__button {
+        @include tap-target;
+        gap: space(2);
+        padding: 0 rem(14px);
+        background: color(surface);
+        border: 1px solid color(border-strong);
+        border-radius: radius(s);
+        color: color(text);
+        font-family: font(mono);
+        font-size: rem(13px);
+    }
+
+    &__chevron {
+        transition: transform $transition;
+    }
+
+    &.is-open &__chevron {
+        transform: rotate(180deg);
+    }
+
+    &__menu {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 200px;
+        margin: space(2) 0 0;
+        padding: rem(6px);
+        list-style: none;
+        background: color(surface);
+        border: 1px solid color(border-strong);
+        border-radius: radius(m);
+        box-shadow: shadow(dropdown);
+
+        @include mq(lg) {
+            position: absolute;
+            top: 100%;
+            right: 0;
+        }
+    }
+
+    &__option {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: space(3);
+        min-height: $tap-target;
+        padding: 0 space(3);
+        border-radius: radius(xs);
+        color: color(text);
+        font-size: rem(15px);
+        text-decoration: none;
+
+        &:hover,
+        &:focus-visible {
+            background: color(surface-3);
+            color: color(text);
+        }
+
+        &[aria-current='true'] {
+            background: color(surface-3);
+        }
+    }
+
+    &__code {
+        font-family: font(mono);
+        font-size: rem(12px);
+        color: color(text-subtle);
+    }
+
+    &__option[aria-current='true'] &__code {
+        color: color(accent);
+    }
+}

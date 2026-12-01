@@ -1,0 +1,109 @@
+@use '../abstracts' as *;
+
+body {
+    background: color(bg);
+    color: color(text);
+    font-family: font(body);
+    font-size: font-size(body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: font(display);
+    font-weight: 600;
+    line-height: 1.15;
+    text-wrap: balance;
+}
+
+h1 {
+    @include text('display-l');
+}
+
+h2 {
+    @include text('h2');
+}
+
+h3 {
+    @include text('h3');
+}
+
+p {
+    text-wrap: pretty;
+}
+
+a {
+    color: color(accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    transition: color $transition;
+
+    &:hover {
+        color: color(accent-hover);
+    }
+}
+
+code,
+pre,
+kbd {
+    font-family: font(mono);
+}
+
+strong {
+    font-weight: 600;
+}
+
+.eyebrow {
+    @include text('eyebrow');
+}
+
+.lead {
+    @include text('lead');
+}
+
+.meta {
+    @include text('meta');
+}
+
+.muted {
+    color: color(text-muted);
+}
+
+.subtle {
+    color: color(text-subtle);
+}
+
+.visually-hidden {
+    @include visually-hidden;
+}
+
+.prose {
+    display: flex;
+    flex-direction: column;
+    gap: space(4);
+    color: color(text-muted);
+
+    h2 {
+        @include text('h2-card');
+        color: color(text);
+        margin-top: space(6);
+    }
+
+    h3 {
+        color: color(text);
+        margin-top: space(4);
+    }
+
+    ul,
+    ol {
+        padding-left: space(6);
+        display: flex;
+        flex-direction: column;
+        gap: space(2);
+    }
+}

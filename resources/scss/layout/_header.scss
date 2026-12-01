@@ -1,0 +1,107 @@
+@use '../abstracts' as *;
+
+.site-header {
+    position: relative;
+    z-index: 20;
+    background: color(bg);
+    border-bottom: 1px solid color(border);
+
+    &__bar {
+        @include container;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: space(4);
+        padding-block: rem(18px);
+    }
+
+    &__logo {
+        @include tap-target;
+        font-family: font(mono);
+        font-size: rem(15px);
+        font-weight: 500;
+        color: color(text);
+        text-decoration: none;
+
+        &:hover {
+            color: color(text);
+        }
+    }
+
+    &__dot {
+        color: color(accent);
+    }
+
+    &__toggle {
+        @include tap-target;
+        justify-content: center;
+        min-width: $tap-target;
+        padding: 0;
+        background: transparent;
+        border: 1px solid color(border-strong);
+        border-radius: radius(s);
+        color: color(text);
+
+        @include mq(lg) {
+            display: none;
+        }
+    }
+
+    &__menu {
+        display: none;
+        flex-direction: column;
+        gap: space(2);
+        width: 100%;
+        padding-bottom: space(4);
+
+        &.is-open {
+            display: flex;
+        }
+
+        @include mq(lg) {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: space(2) rem(28px);
+            width: auto;
+            padding-bottom: 0;
+        }
+    }
+
+    &__nav {
+        display: flex;
+        flex-direction: column;
+
+        @include mq(lg) {
+            flex-direction: row;
+            gap: rem(28px);
+        }
+    }
+
+    &__link {
+        @include tap-target;
+        font-size: rem(15px);
+        color: color(text-subtle);
+        text-decoration: none;
+        border-bottom: 2px solid transparent;
+        transition: color $transition, border-color $transition;
+
+        &:hover {
+            color: color(text);
+        }
+
+        &[aria-current='page'] {
+            color: color(text);
+            border-bottom-color: color(accent);
+        }
+    }
+
+    // On small screens the menu wraps below the logo row.
+    &__bar {
+        flex-wrap: wrap;
+
+        @include mq(lg) {
+            flex-wrap: nowrap;
+        }
+    }
+}

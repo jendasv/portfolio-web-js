@@ -1,0 +1,45 @@
+@use '../abstracts' as *;
+
+.styleguide {
+    &__swatches {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: space(4);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    &__swatch {
+        display: flex;
+        flex-direction: column;
+        gap: space(2);
+        font-size: rem(13px);
+    }
+
+    &__chip {
+        height: rem(64px);
+        border: 1px solid color(border-strong);
+        border-radius: radius(s);
+
+        @each $name, $value in $colors {
+            &--#{$name} {
+                background: color($name);
+            }
+        }
+    }
+
+    &__stack {
+        display: flex;
+        flex-direction: column;
+        gap: space(5);
+    }
+
+    &__display-xl {
+        @include text('display-xl');
+    }
+
+    &__display-l {
+        @include text('display-l');
+    }
+}

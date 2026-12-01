@@ -1,0 +1,25 @@
+@use '../abstracts' as *;
+
+.section-heading {
+    display: flex;
+    flex-direction: column;
+    gap: space(3);
+
+    &__row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: space(4);
+    }
+
+    &__title {
+        @include text('h2');
+        max-width: 22ch;
+    }
+
+    &__intro {
+        color: color(text-subtle);
+        max-width: 560px;
+    }
+}

@@ -1,0 +1,41 @@
+@use '../abstracts' as *;
+
+.site-footer {
+    border-top: 1px solid color(border);
+    color: color(text-subtle);
+
+    &__inner {
+        @include container;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: space(3) space(6);
+        padding-block: space(5);
+        font-size: rem(14px);
+    }
+
+    &__nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: space(1) space(6);
+    }
+
+    &__link {
+        @include tap-target;
+        color: color(text-muted);
+        text-decoration: none;
+
+        &:hover {
+            color: color(text);
+        }
+
+        &--accent {
+            color: color(accent);
+
+            &:hover {
+                color: color(accent-hover);
+            }
+        }
+    }
+}

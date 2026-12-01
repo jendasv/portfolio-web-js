@@ -1,0 +1,37 @@
+@use 'sass:map';
+@use 'sass:list';
+@use '../abstracts' as *;
+
+:root {
+    @each $name, $value in $colors {
+        --color-#{$name}: #{$value};
+    }
+
+    @each $name, $stack in $fonts {
+        --font-#{$name}: #{$stack};
+    }
+
+    @each $name, $value in $font-sizes {
+        --font-size-#{$name}: #{$value};
+    }
+
+    @each $step, $value in $spacing {
+        --space-#{$step}: #{$value};
+    }
+
+    @each $name, $value in $radii {
+        --radius-#{$name}: #{$value};
+    }
+
+    @each $name, $value in $shadows {
+        --shadow-#{$name}: #{$value};
+    }
+
+    --section-padding: #{rem(56px)};
+
+    @include mq(md) {
+        --section-padding: #{rem(88px)};
+    }
+
+    color-scheme: dark;
+}

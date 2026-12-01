@@ -1,0 +1,89 @@
+@use '../abstracts' as *;
+
+.section {
+    border-top: 1px solid color(border);
+
+    &__inner {
+        @include container;
+        padding-block: var(--section-padding);
+        display: flex;
+        flex-direction: column;
+        gap: space(8);
+    }
+
+    &__inner--narrow {
+        @include container(880px);
+        padding-block: var(--section-padding);
+        display: flex;
+        flex-direction: column;
+        gap: space(7);
+    }
+
+    &--flush {
+        border-top: 0;
+    }
+
+    &--surface {
+        background: color(surface);
+    }
+}
+
+// Page intro (H1 + lead) used on sub pages.
+.page-intro {
+    @include container;
+    padding-block: rem(64px) rem(48px);
+    display: flex;
+    flex-direction: column;
+    gap: space(5);
+
+    @include mq(md) {
+        padding-block: rem(96px) rem(72px);
+    }
+
+    &__title {
+        @include text('display-l');
+        max-width: 18ch;
+    }
+
+    &__lead {
+        @include text('lead');
+        max-width: 640px;
+    }
+
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: space(3);
+        padding-top: space(2);
+    }
+}
+
+// Generic responsive grid with auto-fitting columns.
+.grid {
+    display: grid;
+    gap: space(5);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--grid-min, 240px)), 1fr));
+
+    &--gap-l {
+        gap: space(6);
+    }
+}
+
+.split {
+    display: flex;
+    flex-wrap: wrap;
+    gap: space(10);
+
+    &__aside {
+        flex: 1 1 320px;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: space(3);
+    }
+
+    &__main {
+        flex: 2 1 560px;
+        min-width: 0;
+    }
+}

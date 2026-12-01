@@ -1,0 +1,17 @@
+.icon {
+    flex: 0 0 auto;
+    width: var(--icon-size, 1em);
+    height: var(--icon-size, 1em);
+
+    &--sm {
+        --icon-size: 12px;
+    }
+
+    &--md {
+        --icon-size: 16px;
+    }
+
+    &--lg {
+        --icon-size: 20px;
+    }
+}

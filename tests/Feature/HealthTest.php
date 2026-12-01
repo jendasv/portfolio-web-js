@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-it('serves the welcome page', function (): void {
-    $this->get('/')->assertOk();
+it('redirects the root to a language', function (): void {
+    $this->get('/')->assertRedirect();
 });
 
 it('responds on the health endpoint', function (): void {

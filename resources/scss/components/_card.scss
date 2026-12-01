@@ -1,0 +1,73 @@
+@use '../abstracts' as *;
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: rem(14px);
+    min-width: 0;
+    padding: space(5);
+    background: color(surface);
+    border: 1px solid color(border);
+    border-radius: radius(m);
+    color: color(text);
+
+    @include mq(md) {
+        padding: rem(28px);
+    }
+
+    &--l {
+        @include mq(md) {
+            padding: space(8);
+        }
+    }
+
+    &__number {
+        font-family: font(mono);
+        font-size: rem(13px);
+        color: color(accent);
+    }
+
+    &__title {
+        @include text('h3');
+        font-size: rem(20px);
+        color: color(text);
+    }
+
+    &__title--l {
+        @include text('h2-card');
+    }
+
+    &__text {
+        color: color(text-muted);
+        font-size: rem(15px);
+    }
+
+    &__list {
+        font-family: font(mono);
+        font-size: rem(14px);
+        line-height: 1.9;
+        color: color(text-muted);
+    }
+
+    &__footer {
+        margin-top: auto;
+        padding-top: space(2);
+    }
+
+    &--interactive {
+        text-decoration: none;
+        transition: border-color $transition, transform $transition;
+
+        &:hover {
+            color: color(text);
+            border-color: color(border-hover);
+            transform: translateY(-2px);
+        }
+
+        @include reduced-motion {
+            &:hover {
+                transform: none;
+            }
+        }
+    }
+}
