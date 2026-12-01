@@ -5,7 +5,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: flex-start;
-    gap: space(10) space(12);
+    gap: space(10);
     padding-block: rem(56px) rem(72px);
 
     @include mq(md) {
@@ -13,31 +13,38 @@
     }
 
     &__info {
-        flex: 1 1 400px;
+        flex: 1 1 340px;
         min-width: 0;
         display: flex;
         flex-direction: column;
-        gap: space(8);
+        gap: rem(28px);
     }
 
     &__intro {
         display: flex;
         flex-direction: column;
-        gap: space(5);
+        gap: space(4);
+        @include heading-stack(space(4));
     }
 
     &__title {
         @include text('display-l');
-        font-size: clamp(2.25rem, 1.7rem + 2.2vw, 3.25rem);
+        font-size: clamp(2.25rem, 1.7rem + 2.2vw, 3.5rem);
+        letter-spacing: -0.02em;
     }
 
     &__direct {
         display: flex;
         align-items: center;
-        gap: space(4);
+        gap: rem(18px);
+        padding: space(5);
+        background: color(surface);
+        border: 1px solid color(border);
+        border-radius: radius(m);
 
         p {
             color: color(text-muted);
+            font-size: rem(16px);
         }
 
         strong {
@@ -46,7 +53,7 @@
     }
 
     &__form {
-        flex: 1 1 520px;
+        flex: 1 1 480px;
         min-width: 0;
     }
 }
@@ -60,18 +67,20 @@
         display: flex;
         flex-wrap: wrap;
         gap: space(1) space(6);
-        padding-block: space(3);
+        padding-block: space(4);
         border-bottom: 1px solid color(border);
     }
 
     dt {
         flex: 0 0 140px;
+        padding-top: rem(3px);
+        font-family: font(mono);
+        font-size: rem(13px);
         color: color(text-subtle);
-        font-size: rem(15px);
     }
 
     dd {
-        flex: 1 1 220px;
+        flex: 1 1 200px;
         min-width: 0;
     }
 }

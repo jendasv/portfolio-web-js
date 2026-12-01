@@ -35,6 +35,7 @@
     display: flex;
     flex-direction: column;
     gap: space(5);
+    @include heading-stack(space(5));
 
     @include mq(md) {
         padding-block: rem(96px) rem(72px);
@@ -54,7 +55,6 @@
         display: flex;
         flex-wrap: wrap;
         gap: space(3);
-        padding-top: space(2);
     }
 }
 
@@ -80,6 +80,12 @@
         display: flex;
         flex-direction: column;
         gap: space(3);
+        @include heading-stack(space(3));
+
+        // Keep links/buttons at their natural width instead of stretching across the column.
+        > .btn {
+            align-self: flex-start;
+        }
     }
 
     &__main {
@@ -98,6 +104,11 @@
         display: flex;
         flex-direction: column;
         gap: space(4);
+        @include heading-stack(space(4));
+    }
+
+    &:not(&--inline) &__text + .btn {
+        margin-top: calc(#{space(8)} - #{rem(22px)});
     }
 
     &__title {

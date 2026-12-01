@@ -47,6 +47,16 @@
     align-items: center;
 }
 
+/// Vertical rhythm for intro blocks (eyebrow, heading, lead, actions) laid out as a flex column.
+/// Eyebrow/badge → heading keeps the container gap; heading → next item and lead → actions get 40px.
+/// $gap is the container's own flex gap, which the margin tops up to the target.
+@mixin heading-stack($gap) {
+    > :is(h1, h2) + *,
+    > :is(h1, h2) ~ p:not(.eyebrow) + :not(p) {
+        margin-top: calc(#{space(8)} - #{$gap});
+    }
+}
+
 @mixin reduced-motion {
     @media (prefers-reduced-motion: reduce) {
         @content;
