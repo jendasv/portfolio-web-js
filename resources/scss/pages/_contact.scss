@@ -1,1 +1,100 @@
 @use '../abstracts' as *;
+
+.contact-page {
+    @include container;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: space(10) space(12);
+    padding-block: rem(56px) rem(72px);
+
+    @include mq(md) {
+        padding-block: rem(72px) rem(96px);
+    }
+
+    &__info {
+        flex: 1 1 400px;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: space(8);
+    }
+
+    &__intro {
+        display: flex;
+        flex-direction: column;
+        gap: space(5);
+    }
+
+    &__title {
+        @include text('display-l');
+        font-size: clamp(2.25rem, 1.7rem + 2.2vw, 3.25rem);
+    }
+
+    &__direct {
+        display: flex;
+        align-items: center;
+        gap: space(4);
+
+        p {
+            color: color(text-muted);
+        }
+
+        strong {
+            color: color(text);
+        }
+    }
+
+    &__form {
+        flex: 1 1 520px;
+        min-width: 0;
+    }
+}
+
+.contact-facts {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid color(border);
+
+    > div {
+        display: flex;
+        flex-wrap: wrap;
+        gap: space(1) space(6);
+        padding-block: space(3);
+        border-bottom: 1px solid color(border);
+    }
+
+    dt {
+        flex: 0 0 140px;
+        color: color(text-subtle);
+        font-size: rem(15px);
+    }
+
+    dd {
+        flex: 1 1 220px;
+        min-width: 0;
+    }
+}
+
+.contact-form {
+    &__title {
+        @include text('h2-card');
+        font-size: rem(26px);
+    }
+
+    &__sent {
+        align-items: flex-start;
+        gap: space(4);
+    }
+
+    &__check {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: color-mix(in srgb, #{color(success)} 12%, transparent);
+        color: color(success);
+    }
+}

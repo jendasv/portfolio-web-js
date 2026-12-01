@@ -38,7 +38,7 @@
         padding: rem(6px) space(3);
         border: 1px solid color(border-strong);
         border-radius: radius(pill);
-        background: rgba(14, 16, 20, 0.78);
+        background: color-mix(in srgb, #{color(bg)} 78%, transparent);
         color: color(text);
         font-size: rem(13px);
     }

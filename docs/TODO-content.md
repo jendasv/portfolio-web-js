@@ -31,6 +31,25 @@ Claude Code sem průběžně připisuje placeholdery a texty k revizi. Jan je po
 
 ## Právo
 
-- [ ] Datenschutz sekce 4 — doplnit ukládání zpráv z formuláře v DB (návrh připraví Claude Code ve fázi 7)
+- [ ] Datenschutz sekce 4 — doplnit ukládání zpráv z formuláře v DB. **Návrh (text na webu zatím beze změny):**
+  nahradit první odstavec a řádek „Speicherdauer“ tímto zněním:
+
+  > Wenn Sie mir über das Kontaktformular schreiben, verarbeite ich Ihren Namen, Ihre E-Mail-Adresse,
+  > optional Ihr Unternehmen, das gewählte Thema und Ihre Nachricht. Die Angaben werden in der Datenbank
+  > dieser Website gespeichert und mir zusätzlich per E-Mail übermittelt. Ihre IP-Adresse wird dabei nicht
+  > gespeichert; zum Schutz vor Missbrauch wird lediglich ein nicht rückführbarer Hashwert für höchstens
+  > eine Stunde zwischengespeichert. Eine Weitergabe an Dritte erfolgt nicht, ausgenommen an den Hosting-Anbieter
+  > [HOSTING-ANBIETER] und den E-Mail-Anbieter [E-MAIL-ANBIETER] als Auftragsverarbeiter. Sie erhalten keine
+  > automatische Bestätigungs-E-Mail.
+  >
+  > **Speicherdauer:** Nachrichten werden nach 12 Monaten automatisch gelöscht, früher auf Ihren Wunsch.
+  > Kommt ein Auftrag zustande, gelten die gesetzlichen Aufbewahrungsfristen (insbesondere sieben Jahre
+  > nach § 132 BAO).
+- [ ] Datenschutz sekce 5 tvrdí, že se zvolený jazyk ukládá do lokálního úložiště prohlížeče. Web ale jazyk
+  drží **jen v URL** (`/de/…`, `/en/…`, `/cs/…`) a nic neukládá. Návrh: větu „Ihre gewählte Sprache wird im
+  lokalen Speicher …“ nahradit „Die gewählte Sprache ist Teil der Adresse (URL) und wird nicht gespeichert.
+  Für Formulare wird ein technisch notwendiges Sitzungs-Cookie gesetzt (Schutz vor Missbrauch, CSRF),
+  das beim Schließen des Browsers gelöscht wird.“ — ověřit, zda session cookie na veřejném webu skutečně vzniká
+  (Livewire formulář ho potřebuje).
 - [ ] Datenschutz — zvážit zmínku o logu přihlášení do administrace (zkrácená IP, 90 dní; týká se jen admina)
 - [ ] Nechat impressum a Datenschutz zkontrolovat (WKO Gründerservice)

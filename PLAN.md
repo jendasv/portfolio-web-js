@@ -158,14 +158,14 @@ jazycích, 404 vrací vlastní stránku.
 
 ## Fáze 7 — Kontaktní formulář
 
-- [ ] Livewire komponenta podle `Contact.dc.html`: name*, email*, company, topic (enum podle služeb +
+- [x] Livewire komponenta podle `Contact.dc.html`: name*, email*, company, topic (enum podle služeb +
       „Job opportunity“, „Something else“), message*, checkbox „I have read the privacy policy“*.
-- [ ] Validace (server), chybové hlášky u polí, stav „odesláno“ s tlačítkem „Send another message“.
-- [ ] Honeypot (`spatie/laravel-honeypot`), rate limit 5 / hod / IP (bez ukládání IP do DB).
-- [ ] Uložení `ContactMessage`, notifikační e-mail na adresu ze `ContactSettings` přes **frontu**.
+- [x] Validace (server), chybové hlášky u polí, stav „odesláno“ s tlačítkem „Send another message“.
+- [x] Honeypot (`spatie/laravel-honeypot`), rate limit 5 / hod / IP (bez ukládání IP do DB).
+- [x] Uložení `ContactMessage`, notifikační e-mail na adresu ze `ContactSettings` přes **frontu**.
       Žádný e-mail odesílateli.
-- [ ] Ověřit v Mailpitu.
-- [ ] **Datenschutz:** připravit návrh úpravy sekce 4 (ukládání zpráv v DB, doba uložení 12 měsíců)
+- [x] Ověřit v Mailpitu.
+- [x] **Datenschutz:** připravit návrh úpravy sekce 4 (ukládání zpráv v DB, doba uložení 12 měsíců)
       do `docs/TODO-content.md` — text na webu neměnit, dokud ho Jan neschválí.
 
 **Hotovo, když:** formulář funguje, chyby se zobrazí u polí, e-mail dorazí do Mailpitu, testy pokrývají
