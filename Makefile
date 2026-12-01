@@ -15,6 +15,7 @@ init: ## First run: .env, build, install deps, app key, migrate + seed
 	$(DC) up -d
 	$(RUN) composer install
 	$(RUN) php artisan key:generate
+	$(RUN) php artisan storage:link
 	$(RUN) php artisan migrate --seed --force
 
 up: ## Start all containers
