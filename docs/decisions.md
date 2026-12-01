@@ -61,3 +61,19 @@ starý nemaž.
 - **`<x-icon>`:** Filament instaluje blade-icons, který registruje vlastní `<x-icon>`. V `config/blade-icons.php`
   je přejmenovaný na `<x-blade-icon>`, aby `<x-icon name="…"/>` webu (inline SVG) fungoval.
 - **Alpine** na veřejném webu z Livewire (`@livewireScripts`), žádný samostatný balíček.
+
+## Obsah a administrace (2026-12-01)
+
+- **Překlady ve Filamentu:** `lara-zeus/spatie-translatable` 2.x pro Filament 5 existuje, ale použity jsou
+  záložky EN / DE / CS (`App\Filament\Support\Translatable`). Důvod: překládané jsou i seznamy a repeatery
+  (body projektu, klíčová rozhodnutí) a při revizi překladů je praktické vidět všechny jazyky naráz.
+  EN je zdrojový jazyk (povinný), DE/CS při prázdné hodnotě padají na EN.
+- Trait `HasTranslatedContent`: prázdné překlady se neukládají a `attributesToArray()` vrací celou mapu
+  jazyků (plnění formulářů včetně relationship sekce případové studie).
+- **CaseStudy** navíc proti plánu: `title`, `lead`, `diagram` (zdroj → hub → cíle, technické popisky
+  bez překladu) a `diagram_caption`. Delší texty jsou Markdown (render bez HTML).
+- **Admin je anglicky** (`SetAdminLocale`), `APP_LOCALE=de` platí pro veřejný web.
+- Nastavení webu sdílí oprávnění `settings.manage` ze starteru. Obecné nastavení starteru (`GeneralSettings`)
+  zůstává kvůli slučování ze starteru.
+- Seeder `ContentSeeder` obsahuje rovnou EN + DE + CS (idempotentní, `updateOrCreate`).
+  Reference jsou z návrhu jen placeholdery → uložené jako nepublikované.

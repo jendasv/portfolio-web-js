@@ -112,11 +112,11 @@ jazycích, 404 vrací vlastní stránku.
 
 ## Fáze 5 — Data a administrace (Filament)
 
-- [ ] Filament panel, MFA a admin účet jsou ze starteru (superadmin ze seederu). Zbývá barvy panelu sladit
+- [x] Filament panel, MFA a admin účet jsou ze starteru (superadmin ze seederu). Zbývá barvy panelu sladit
       s akcentem `#F2B544` a nové resources napojit na oprávnění (`config/access.php` + policy z `ResourcePolicy`).
-- [ ] `spatie/laravel-translatable` — pro formuláře ve Filamentu ověř, zda existuje udržovaný translatable
+- [x] `spatie/laravel-translatable` — pro formuláře ve Filamentu ověř, zda existuje udržovaný translatable
       plugin pro Filament 5. Pokud ne, použij záložky (Tabs) DE / EN / CS s poli pro každý jazyk.
-- [ ] Modely, migrace, factories, seedery (obsah z návrhu):
+- [x] Modely, migrace, factories, seedery (obsah z návrhu):
 
   | Model | Pole (zkráceně) |
   |---|---|
@@ -127,13 +127,13 @@ jazycích, 404 vrací vlastní stránku.
   | `ContactMessage` | name, email, company, topic (enum), message, read_at, timestamps — `Prunable` po 12 měsících |
 
   `*` = překládané (JSON).
-- [ ] Settings (`spatie/laravel-settings` + Filament settings stránky):
+- [x] Settings (`spatie/laravel-settings` + Filament settings stránky):
   - `AvailabilitySettings`: status (`available` / `limited` / `booked`), until* (text, např. „February 2027“).
   - `ContactSettings`: email, street, postal_code, city, github_url, linkedin_url, cv (soubor PDF).
   - `SiteSettings`: show_pricing (bool), show_references (bool).
-- [ ] Filament resources: Projects (s relation managerem / sekcí pro CaseStudy, řazení drag & drop),
+- [x] Filament resources: Projects (s relation managerem / sekcí pro CaseStudy, řazení drag & drop),
       References, Faqs, ContactMessages (jen čtení + „označit jako přečtené“, badge s počtem nepřečtených).
-- [ ] `spatie/laravel-medialibrary` + Filament plugin pro upload screenshotů, konverze `thumb` (WebP/AVIF).
+- [x] `spatie/laravel-medialibrary` + Filament plugin pro upload screenshotů, konverze `thumb` (WebP/AVIF).
 
 **Hotovo, když:** v adminu jde spravovat vše výše, seedery naplní obsah z návrhu, PHPStan bez chyb.
 

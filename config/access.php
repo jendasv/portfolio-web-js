@@ -24,6 +24,12 @@ return [
         'authentication_log' => ['view_any', 'view'],
         'activity' => ['view_any', 'view'],
         'settings' => ['manage'],
+
+        // Portfolio content
+        'project' => $crud,
+        'reference' => $crud,
+        'faq' => $crud,
+        'contact_message' => ['view_any', 'view', 'update', 'delete', 'delete_any'],
         'system' => ['view_health', 'view_horizon', 'view_backups'],
     ],
 

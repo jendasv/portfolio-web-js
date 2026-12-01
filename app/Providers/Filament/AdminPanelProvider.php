@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Providers\Filament;
 
 use App\Filament\Pages\Auth\Login;
+use App\Http\Middleware\SetAdminLocale;
 use Filament\Auth\MultiFactor\App\AppAuthentication;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -50,9 +51,11 @@ class AdminPanelProvider extends PanelProvider
             ->authGuard('web')
             ->strictAuthorization()
             ->colors([
-                'primary' => Color::Amber,
+                'primary' => Color::hex('#F2B544'),
             ])
             ->navigationGroups([
+                NavigationGroup::make('Content'),
+                NavigationGroup::make('Website'),
                 NavigationGroup::make('Access'),
                 NavigationGroup::make('Logs'),
                 NavigationGroup::make('System'),
@@ -87,6 +90,8 @@ class AdminPanelProvider extends PanelProvider
                 DisableBladeIconComponents::class,
                 DispatchServingFilamentEvent::class,
             ])
+            // Persistent, so Livewire update requests in the panel use English too.
+            ->middleware([SetAdminLocale::class], isPersistent: true)
             ->authMiddleware([
                 Authenticate::class,
             ]);
