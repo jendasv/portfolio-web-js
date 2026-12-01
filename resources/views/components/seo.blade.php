@@ -49,3 +49,5 @@
     <meta name="twitter:description" content="{{ $description }}">
 @endif
 <meta name="twitter:image" content="{{ $image }}">
+
+<script type="application/ld+json">{!! app(\App\Support\StructuredData::class)->toJson() !!}</script>

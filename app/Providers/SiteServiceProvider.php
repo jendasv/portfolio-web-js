@@ -6,6 +6,7 @@ namespace App\Providers;
 
 use App\Enums\Locale;
 use App\Http\Middleware\SetLocale;
+use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Contracts\Debug\ExceptionHandler;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
@@ -22,6 +23,10 @@ class SiteServiceProvider extends ServiceProvider
 {
     public function boot(): void
     {
+        $this->callAfterResolving(Schedule::class, function (Schedule $schedule): void {
+            $schedule->command('sitemap:generate')->dailyAt('03:30')->withoutOverlapping();
+        });
+
         // Livewire update requests re-run SetLocale with the original route ({locale}).
         Livewire::addPersistentMiddleware([SetLocale::class]);
 

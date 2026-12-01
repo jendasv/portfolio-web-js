@@ -217,18 +217,22 @@ s pohledem do objektivu, ostatní fotky neformálně. Ukládat v nejvyšší kva
 
 ## Fáze 10 — SEO, přístupnost, bezpečnost
 
-- [ ] Unikátní `title` a `description` pro každou stránku a jazyk.
-- [ ] Open Graph + Twitter meta, OG obrázek 1200 × 630 (vygenerovat jednoduchý v barvách webu).
-- [ ] JSON-LD: `Person` + `ProfessionalService` (jméno, obor, město, odkazy, jazyky).
-- [ ] `spatie/laravel-sitemap` — sitemap všech stránek a projektů ve 3 jazycích (s `hreflang`),
+- [x] Unikátní `title` a `description` pro každou stránku a jazyk.
+- [x] Open Graph + Twitter meta, OG obrázek 1200 × 630 (vygenerovat jednoduchý v barvách webu).
+- [x] JSON-LD: `Person` + `ProfessionalService` (jméno, obor, město, odkazy, jazyky).
+- [x] `spatie/laravel-sitemap` — sitemap všech stránek a projektů ve 3 jazycích (s `hreflang`),
       generovat schedulerem denně. `robots.txt` s odkazem na sitemap, `Disallow: /admin`.
-- [ ] Favicon (SVG + PNG), `apple-touch-icon`, `site.webmanifest` — motiv `jan.svoboda` / iniciály v akcentu.
-- [ ] Přístupnost: skip link, `:focus-visible`, `prefers-reduced-motion`, kontrasty, labely, `aria-current`.
-- [ ] Bezpečnostní hlavičky jsou ze starteru (`SecurityHeaders`, `config/security.php`). Ověřit, že CSP
+- [x] Favicon (SVG + PNG), `apple-touch-icon`, `site.webmanifest` — motiv `jan.svoboda` / iniciály v akcentu.
+- [x] Přístupnost: skip link, `:focus-visible`, `prefers-reduced-motion`, kontrasty, labely, `aria-current`.
+- [x] Bezpečnostní hlavičky jsou ze starteru (`SecurityHeaders`, `config/security.php`). Ověřit, že CSP
       nehlásí porušení na veřejném webu (`storage/logs/security-*.log`), případně doplnit zdroje a přepnout na vynucování.
 
 **Hotovo, když:** Lighthouse (mobil) Performance ≥ 90, Accessibility ≥ 95, Best Practices ≥ 95, SEO 100
 na úvodní stránce, Services a Projects; CSP neloguje porušení při běžném používání.
+
+> Stav (2026-12-01): CSP je stále `Report-Only` — při procházení přes curl žádné porušení, všechny skripty
+> mají nonce. Přepnutí na vynucování (`CSP_REPORT_ONLY=false`) a Lighthouse audit čekají na ruční kontrolu
+> v prohlížeči (headless Chrome v tomto prostředí nešel spustit). Viz `docs/TODO-content.md`.
 
 ---
 

@@ -34,3 +34,4 @@ Thumbs.db
 /.npm-cache
 /junit.xml
 /phpstan-report.json
+/public/sitemap.xml

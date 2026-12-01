@@ -77,3 +77,14 @@ starý nemaž.
   zůstává kvůli slučování ze starteru.
 - Seeder `ContentSeeder` obsahuje rovnou EN + DE + CS (idempotentní, `updateOrCreate`).
   Reference jsou z návrhu jen placeholdery → uložené jako nepublikované.
+
+## SEO (2026-12-01)
+
+- Sitemapa: `GenerateSitemap` akce, příkaz `sitemap:generate` denně v 03:30 (plán v `SiteServiceProvider`),
+  zapisuje `public/sitemap.xml` (v `.gitignore`). Když soubor neexistuje, odpoví `/sitemap.xml` routa dynamicky.
+  Obsahuje jen publikované projekty s případovou studií (ostatní projekty nemají vlastní stránku).
+- `robots.txt` generuje routa: v produkci `Disallow: /admin`, `/livewire` + odkaz na sitemapu, mimo produkci
+  `Disallow: /` (staging se nemá indexovat). Statický `public/robots.txt` je smazaný.
+- JSON-LD (`App\Support\StructuredData`) v `<x-seo>` na každé stránce, údaje z `ContactSettings`.
+- OG obrázek a ikony jsou vygenerované jednorázově (Python/PIL, font DejaVu) a commitnuté jako statické soubory —
+  při změně designu je stačí přegenerovat nebo nahradit.

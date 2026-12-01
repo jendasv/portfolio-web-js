@@ -73,3 +73,13 @@ zvlášť tato místa:
   (Livewire formulář ho potřebuje).
 - [ ] Datenschutz — zvážit zmínku o logu přihlášení do administrace (zkrácená IP, 90 dní; týká se jen admina)
 - [ ] Nechat impressum a Datenschutz zkontrolovat (WKO Gründerservice)
+
+## Ruční kontrola v prohlížeči (Jan)
+
+Automatické screenshoty a Lighthouse se v tomto prostředí nepodařilo spustit (headless Chrome).
+
+- [ ] Projít všechny stránky na 1440 px a 390 px a porovnat s `docs/design/pages/*.dc.html`
+- [ ] Lighthouse (mobil) na úvodu, Services a Projects: Performance ≥ 90, A11y ≥ 95, Best Practices ≥ 95, SEO 100
+- [ ] Ověřit v konzoli prohlížeče, že CSP nehlásí porušení (kontaktní formulář, „načíst další“, přepínač jazyků, FAQ);
+      pak nastavit `CSP_REPORT_ONLY=false`
+- [ ] OG obrázek `public/images/og-image.png` a favicon — případně nahradit vlastní grafikou

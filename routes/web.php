@@ -6,12 +6,15 @@ use App\Enums\Locale;
 use App\Http\Controllers\CspReportController;
 use App\Http\Controllers\Pages;
 use App\Http\Controllers\RedirectToLocaleController;
+use App\Http\Controllers\SeoController;
 use App\Http\Controllers\StyleguideController;
 use App\Http\Middleware\SetLocale;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', RedirectToLocaleController::class)->name('root');
+Route::get('robots.txt', [SeoController::class, 'robots'])->name('robots');
+Route::get('sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
 
 // Public site: /{de|en|cs}/… — slugs are English in all languages.
 Route::prefix('{locale}')
