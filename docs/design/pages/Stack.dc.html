@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stack – Jan Svoboda</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E1014}
+a{color:#F2B544}a:hover{color:#FFD27A}
+</style>
+</helmet>
+<div style="background: #0E1014; color: #E8E6E1; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.6; min-height: 100vh">
+<dc-import name="Header" active="stack" accent="{{accent}}" hint-size="100%,81px"></dc-import>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 56px; display: flex; flex-direction: column; gap: 20px">
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; color: #A3A7B0; text-decoration: none; font-size: 15px; align-self: flex-start">← Back to home</a>
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: {{accent}}">Stack</p>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 60px; line-height: 1.05; font-weight: 700; letter-spacing: -0.02em; max-width: 900px">Tools, and why I pick them</h1>
+<p style="margin: 0; font-size: 20px; color: #C9CBD1; max-width: 720px">A stack is a set of trade-offs. Here is what I work with and what each piece is good at.</p>
+</section>
+
+<section style="border-top: 1px solid #23262E">
+<div style="max-width: 1200px; margin: 0 auto; padding: 64px 32px; display: flex; flex-direction: column; gap: 24px">
+
+<article style="display: flex; flex-wrap: wrap; gap: 24px 48px; background: #15181E; border: 1px solid #23262E; border-radius: 12px; padding: 36px">
+<div style="flex: 0 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: {{accent}}">01</span>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 600">Backend</h2>
+</div>
+<dl style="flex: 1 1 560px; min-width: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px">
+<div><dt style="font-weight: 600">PHP 8</dt><dd style="margin: 4px 0 0; color: #C9CBD1">Strict types, enums, readonly classes — and bringing OOP into legacy codebases that never had it.</dd></div>
+<div><dt style="font-weight: 600">Laravel · Filament</dt><dd style="margin: 4px 0 0; color: #C9CBD1">My choice for new products: the Household Management SaaS, back-office tooling with Filament.</dd></div>
+<div><dt style="font-weight: 600">Symfony · Nette · Zend</dt><dd style="margin: 4px 0 0; color: #C9CBD1">Years of production work on e-commerce and accounting platforms.</dd></div>
+<div><dt style="font-weight: 600">Framework-less PHP · Twig</dt><dd style="margin: 4px 0 0; color: #C9CBD1">Custom platforms and in-house MVC frameworks, maintained and extended.</dd></div>
+<div><dt style="font-weight: 600">PHPUnit · Composer</dt><dd style="margin: 4px 0 0; color: #C9CBD1">Tests that guard refactoring, and clean dependency management.</dd></div>
+</dl>
+</article>
+
+<article style="display: flex; flex-wrap: wrap; gap: 24px 48px; background: #15181E; border: 1px solid #23262E; border-radius: 12px; padding: 36px">
+<div style="flex: 0 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: {{accent}}">02</span>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 600">Frontend</h2>
+</div>
+<dl style="flex: 1 1 560px; min-width: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px">
+<div><dt style="font-weight: 600">Vue.js</dt><dd style="margin: 4px 0 0; color: #C9CBD1">From small interactive islands to full interfaces with real-time updates.</dd></div>
+<div><dt style="font-weight: 600">JavaScript · TypeScript</dt><dd style="margin: 4px 0 0; color: #C9CBD1">Modern ES2015+ for new code, jQuery where legacy apps still depend on it.</dd></div>
+<div><dt style="font-weight: 600">HTML5 · CSS3 · SASS</dt><dd style="margin: 4px 0 0; color: #C9CBD1">Semantic markup, maintainable styles, and UI/UX for back-office tools.</dd></div>
+</dl>
+</article>
+
+<article style="display: flex; flex-wrap: wrap; gap: 24px 48px; background: #15181E; border: 1px solid #23262E; border-radius: 12px; padding: 36px">
+<div style="flex: 0 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: {{accent}}">03</span>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 600">Data</h2>
+</div>
+<dl style="flex: 1 1 560px; min-width: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px">
+<div><dt style="font-weight: 600">MySQL · MariaDB</dt><dd style="margin: 4px 0 0; color: #C9CBD1">The backbone of most platforms I have worked on — e-commerce, accounting, insurance.</dd></div>
+<div><dt style="font-weight: 600">PostgreSQL</dt><dd style="margin: 4px 0 0; color: #C9CBD1">My default for new projects, including my own SaaS.</dd></div>
+</dl>
+</article>
+
+<article style="display: flex; flex-wrap: wrap; gap: 24px 48px; background: #15181E; border: 1px solid #23262E; border-radius: 12px; padding: 36px">
+<div style="flex: 0 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: {{accent}}">04</span>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 600">API &amp; Integrations</h2>
+</div>
+<dl style="flex: 1 1 560px; min-width: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px">
+<div><dt style="font-weight: 600">REST API</dt><dd style="margin: 4px 0 0; color: #C9CBD1">Designing and maintaining APIs, including feedback flows for tracking submissions.</dd></div>
+<div><dt style="font-weight: 600">SOAP</dt><dd style="margin: 4px 0 0; color: #C9CBD1">Integration with an insurer’s SOAP services (Kärntner Landesversicherung).</dd></div>
+<div><dt style="font-weight: 600">Marketplaces</dt><dd style="margin: 4px 0 0; color: #C9CBD1">Connecting an e-shop to the Limango marketplace.</dd></div>
+<div><dt style="font-weight: 600">RabbitMQ</dt><dd style="margin: 4px 0 0; color: #C9CBD1">Moving order processing from cron jobs to per-domain message queues.</dd></div>
+</dl>
+</article>
+
+<article style="display: flex; flex-wrap: wrap; gap: 24px 48px; background: #15181E; border: 1px solid #23262E; border-radius: 12px; padding: 36px">
+<div style="flex: 0 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: {{accent}}">05</span>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 600">Quality &amp; DevOps</h2>
+</div>
+<dl style="flex: 1 1 560px; min-width: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px">
+<div><dt style="font-weight: 600">PHPStan · Rector</dt><dd style="margin: 4px 0 0; color: #C9CBD1">Static analysis and automated, reviewable refactoring — bugs caught before review.</dd></div>
+<div><dt style="font-weight: 600">GitLab CI/CD</dt><dd style="margin: 4px 0 0; color: #C9CBD1">Pipelines that test, analyse and deploy on every push.</dd></div>
+<div><dt style="font-weight: 600">Docker</dt><dd style="margin: 4px 0 0; color: #C9CBD1">Reproducible environments from local development to deployment.</dd></div>
+<div><dt style="font-weight: 600">Git · PhpStorm · Postman</dt><dd style="margin: 4px 0 0; color: #C9CBD1">The everyday toolkit.</dd></div>
+</dl>
+</article>
+
+<article style="display: flex; flex-wrap: wrap; gap: 24px 48px; background: #15181E; border: 1px solid #23262E; border-radius: 12px; padding: 36px">
+<div style="flex: 0 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: {{accent}}">06</span>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 600">Application Security</h2>
+</div>
+<dl style="flex: 1 1 560px; min-width: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px">
+<div><dt style="font-weight: 600">OWASP Top 10</dt><dd style="margin: 4px 0 0; color: #C9CBD1">Secure coding by default, backed by a secure coding course based on OWASP.</dd></div>
+<div><dt style="font-weight: 600">Auth · OAuth 2.0</dt><dd style="margin: 4px 0 0; color: #C9CBD1">Authentication and authorisation done right, including OAuth 2.0 flows.</dd></div>
+<div><dt style="font-weight: 600">Secrets management</dt><dd style="margin: 4px 0 0; color: #C9CBD1">Keys and credentials kept out of the codebase.</dd></div>
+<div><dt style="font-weight: 600">Secure SDLC</dt><dd style="margin: 4px 0 0; color: #C9CBD1">Security as part of the development process, not an afterthought.</dd></div>
+</dl>
+</article>
+
+<article style="display: flex; flex-wrap: wrap; gap: 24px 48px; background: #15181E; border: 1px solid #23262E; border-radius: 12px; padding: 36px">
+<div style="flex: 0 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: {{accent}}">07</span>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 600">AI</h2>
+<p style="margin: 0; font-size: 15px; color: #A3A7B0">Programming &amp; agent usage</p>
+</div>
+<div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px">
+<div><dt style="font-weight: 600">Claude Code</dt><dd style="margin: 4px 0 0; color: #C9CBD1">Agentic coding in the terminal, part of my daily workflow — exploring unfamiliar codebases, refactoring, writing tests.</dd></div>
+<div><dt style="font-weight: 600">Claude CLI</dt><dd style="margin: 4px 0 0; color: #C9CBD1">Scripted, repeatable tasks in the shell and in automation.</dd></div>
+<div><dt style="font-weight: 600">Agent workflows</dt><dd style="margin: 4px 0 0; color: #C9CBD1">Multi-step tasks handed to an agent with clear scope and context. [EXAMPLE FROM YOUR WORK]</dd></div>
+<div><dt style="font-weight: 600">AI features in apps</dt><dd style="margin: 4px 0 0; color: #C9CBD1">Designing LLM-backed features with caching and cost in mind. [EXAMPLE / REMOVE]</dd></div>
+</dl>
+<div style="display: flex; gap: 14px; align-items: flex-start; padding: 18px 20px; background: #0E1014; border: 1px solid #23262E; border-radius: 10px">
+<span aria-hidden="true" style="flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: {{accent}}; padding-top: 2px">//</span>
+<p style="margin: 0; color: #C9CBD1; font-size: 15px">AI speeds up the work; it doesn’t replace understanding it. Generated code goes through the same gate as mine — PHPStan, tests, CI and a review before merge.</p>
+</div>
+</div>
+</article>
+
+</div>
+</section>
+
+<section style="border-top: 1px solid #23262E">
+<div style="max-width: 1200px; margin: 0 auto; padding: 64px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px; line-height: 1.15; font-weight: 600; max-width: 640px">See the stack in real projects.</h2>
+<a href="Projects.dc.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 8px; background: {{accent}}; color: #0E1014; font-weight: 600; text-decoration: none">View projects</a>
+</div>
+</section>
+
+<dc-import name="Footer" accent="{{accent}}" hint-size="100%,90px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#F2B544","options":["#F2B544","#7DD3C0","#9DB4FF","#F28B66"]},"$preview":{"width":1440,"height":3500}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#F2B544' };
+}
+}
+</script>
+</body>
+</html>

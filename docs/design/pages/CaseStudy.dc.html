@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Case study: Order processing on RabbitMQ – Jan Svoboda</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E1014}
+a{color:#F2B544}a:hover{color:#FFD27A}
+</style>
+</helmet>
+<div style="background: #0E1014; color: #E8E6E1; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.65; min-height: 100vh">
+<dc-import name="Header" active="projects" accent="{{accent}}" hint-size="100%,81px"></dc-import>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 56px; display: flex; flex-direction: column; gap: 22px">
+<a href="Projects.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; color: #A3A7B0; text-decoration: none; font-size: 15px; align-self: flex-start">← All projects</a>
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: {{accent}}">Case study · E-commerce</p>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 60px; line-height: 1.05; font-weight: 700; letter-spacing: -0.02em; max-width: 920px">From cron jobs to message queues: scaling order processing</h1>
+<p style="margin: 0; font-size: 20px; color: #C9CBD1; max-width: 760px">How the order pipeline of a proprietary e-commerce platform moved from scheduled batches to RabbitMQ — with one queue per business domain.</p>
+<dl style="margin: 16px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0; border-top: 1px solid #23262E; border-bottom: 1px solid #23262E">
+<div style="padding: 20px 24px 20px 0"><dt style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A3A7B0">Client</dt><dd style="margin: 4px 0 0">Topforsport / 11teamsports</dd></div>
+<div style="padding: 20px 24px 20px 0"><dt style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A3A7B0">My role</dt><dd style="margin: 4px 0 0">Backend Developer</dd></div>
+<div style="padding: 20px 24px 20px 0"><dt style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A3A7B0">Period</dt><dd style="margin: 4px 0 0">11/2022 — 05/2024</dd></div>
+<div style="padding: 20px 24px 20px 0"><dt style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A3A7B0">Stack</dt><dd style="margin: 4px 0 0">PHP (Nette, Symfony) · RabbitMQ · MariaDB · Docker · GitLab CI/CD</dd></div>
+</dl>
+</section>
+
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 32px 24px; box-sizing: border-box">
+<div style="height: 440px; background: #1C2028; border: 1px solid #23262E; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #A3A7B0; font-family: 'JetBrains Mono', monospace; font-size: 13px">[SCREENSHOT OR ILLUSTRATION — e.g. back-office order view]</div>
+</div>
+
+<article style="max-width: 1200px; margin: 0 auto; padding: 56px 32px 24px; display: flex; flex-direction: column; gap: 64px">
+
+<section style="display: flex; flex-wrap: wrap; gap: 16px 56px">
+<div style="flex: 0 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: {{accent}}">01</span>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 600">The problem</h2>
+</div>
+<div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px; color: #C9CBD1">
+<p style="margin: 0">After an order was placed, everything that had to happen next — stock reservation in the warehouse, invoicing and the other follow-up steps — ran in scheduled cron jobs.</p>
+<p style="margin: 0">[Describe what this caused in practice, e.g.: orders waited for the next run before anything happened; one failing step held up the whole batch; load peaks at every run; growing volume made the runs longer.]</p>
+</div>
+</section>
+
+<section style="display: flex; flex-wrap: wrap; gap: 16px 56px">
+<div style="flex: 0 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: {{accent}}">02</span>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 600">The solution</h2>
+</div>
+<div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px; color: #C9CBD1">
+<p style="margin: 0">I refactored the pipeline so that each order publishes a message, and every business domain consumes it from its own dedicated queue. Each step now runs as soon as the order exists, independently of the others.</p>
+
+<figure style="margin: 0; background: #15181E; border: 1px solid #23262E; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
+<div style="padding: 14px 18px; border: 1px solid #3A3E48; border-radius: 8px; background: #0E1014; color: #E8E6E1; font-size: 15px; font-weight: 500">Shop · order placed</div>
+<span aria-hidden="true" style="font-family: 'JetBrains Mono', monospace; color: #A3A7B0">→</span>
+<div style="padding: 14px 18px; border: 1px solid {{accent}}; border-radius: 8px; background: #0E1014; color: #E8E6E1; font-size: 15px; font-weight: 500">RabbitMQ exchange</div>
+<span aria-hidden="true" style="font-family: 'JetBrains Mono', monospace; color: #A3A7B0">→</span>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="padding: 10px 16px; border: 1px solid #3A3E48; border-radius: 8px; background: #0E1014; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #C9CBD1">queue: warehouse → worker</div>
+<div style="padding: 10px 16px; border: 1px solid #3A3E48; border-radius: 8px; background: #0E1014; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #C9CBD1">queue: invoicing → worker</div>
+<div style="padding: 10px 16px; border: 1px dashed #3A3E48; border-radius: 8px; background: #0E1014; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #A3A7B0">queue: [other domain] → worker</div>
+</div>
+</div>
+<figcaption style="font-size: 14px; color: #A3A7B0">One message per order, one queue per domain — a failure in one domain no longer stops the others.</figcaption>
+</figure>
+
+<h3 style="margin: 8px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600; color: #E8E6E1">Key decisions</h3>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px">
+<li><strong style="color: #E8E6E1; font-weight: 600">A dedicated queue per domain</strong> — warehouse, invoicing and others are isolated and can be scaled or paused separately.</li>
+<li>[How consumers run — e.g. long-running workers in Docker, supervised and restarted automatically.]</li>
+<li>[How failures are handled — e.g. retries, dead-letter queue, idempotent handlers so a message can safely be processed twice.]</li>
+<li>[How the switch happened — e.g. step by step, domain by domain, with cron as a fallback until each queue was proven.]</li>
+</ul>
+</div>
+</section>
+
+<section style="display: flex; flex-wrap: wrap; gap: 16px 56px">
+<div style="flex: 0 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: {{accent}}">03</span>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 600">The result</h2>
+</div>
+<div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px; color: #C9CBD1">
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 1 1 180px; min-width: 0; background: #15181E; border: 1px solid #23262E; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 700; color: {{accent}}">[X min → Y s]</span>
+<span style="font-size: 15px">time from order to warehouse</span>
+</div>
+<div style="flex: 1 1 180px; min-width: 0; background: #15181E; border: 1px solid #23262E; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 700; color: {{accent}}">[N]</span>
+<span style="font-size: 15px">domains on their own queue</span>
+</div>
+<div style="flex: 1 1 180px; min-width: 0; background: #15181E; border: 1px solid #23262E; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 700; color: {{accent}}">[METRIC]</span>
+<span style="font-size: 15px">[e.g. orders per day handled]</span>
+</div>
+</div>
+<p style="margin: 0">Order processing no longer depends on a schedule, and each domain can be scaled on its own as volume grows. [Add one sentence on what changed for the business or the team.]</p>
+</div>
+</section>
+
+<section style="display: flex; flex-wrap: wrap; gap: 16px 56px">
+<div style="flex: 0 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: {{accent}}">04</span>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 600">What I took away</h2>
+</div>
+<div style="flex: 1 1 560px; min-width: 0; color: #C9CBD1">
+<p style="margin: 0">[One or two sentences — what you would do the same way, or differently, next time.]</p>
+</div>
+</section>
+
+</article>
+
+<section style="border-top: 1px solid #23262E; margin-top: 56px">
+<div style="max-width: 1200px; margin: 0 auto; padding: 64px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 640px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px; line-height: 1.15; font-weight: 600">Need a similar integration?</h2>
+<p style="margin: 0; color: #C9CBD1">Queues, APIs, marketplaces — see <a href="Services.dc.html#integrate">Integrations &amp; APIs</a>.</p>
+</div>
+<a href="Contact.dc.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 8px; background: {{accent}}; color: #0E1014; font-weight: 600; text-decoration: none">Let’s talk</a>
+</div>
+</section>
+
+<dc-import name="Footer" accent="{{accent}}" hint-size="100%,90px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#F2B544","options":["#F2B544","#7DD3C0","#9DB4FF","#F28B66"]},"$preview":{"width":1440,"height":3300}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#F2B544' };
+}
+}
+</script>
+</body>
+</html>

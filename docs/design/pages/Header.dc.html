@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Site header</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<header style="background: #0E1014; border-bottom: 1px solid #23262E; font-family: Inter, system-ui, sans-serif; color: #E8E6E1; position: relative; z-index: 20">
+<nav aria-label="Main" style="max-width: 1200px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="Main.dc.html" style="font-family: 'JetBrains Mono', monospace; font-size: 15px; color: #E8E6E1; text-decoration: none; font-weight: 500; min-height: 44px; display: inline-flex; align-items: center">jan<span style="color: {{accent}}">.</span>svoboda</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; font-size: 15px">
+<sc-for list="{{ nav }}" as="item" hint-placeholder-count="4">
+<a href="{{ item.href }}" aria-current="{{ item.current }}" style="color: {{ item.color }}; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; border-bottom: 2px solid {{ item.line }}; box-sizing: border-box">{{ item.label }}</a>
+</sc-for>
+<div style="position: relative">
+<button type="button" aria-haspopup="listbox" aria-expanded="{{ open }}" aria-label="{{ switchLabel }}" onClick="{{ toggle }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; background: #15181E; border: 1px solid #3A3E48; border-radius: 8px; color: #E8E6E1; font-family: 'JetBrains Mono', monospace; font-size: 13px; cursor: pointer">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"></path></svg>
+<span>{{ code }}</span>
+<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"></path></svg>
+</button>
+<sc-if value="{{ open }}" hint-placeholder-val="{{ false }}">
+<ul role="listbox" aria-label="{{ switchLabel }}" style="position: absolute; right: 0; top: calc(100% + 8px); margin: 0; padding: 6px; list-style: none; min-width: 200px; background: #15181E; border: 1px solid #3A3E48; border-radius: 10px; box-shadow: 0 12px 32px rgba(0,0,0,0.45); display: flex; flex-direction: column; gap: 2px">
+<sc-for list="{{ langs }}" as="l" hint-placeholder-count="3">
+<li role="option" aria-selected="{{ l.selected }}">
+<button type="button" onClick="{{ l.pick }}" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 0 12px; background: {{ l.bg }}; border: 0; border-radius: 6px; color: #E8E6E1; font-family: Inter, system-ui, sans-serif; font-size: 15px; text-align: left; cursor: pointer">
+<span>{{ l.name }}</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: {{ l.codeColor }}">{{ l.code }}</span>
+</button>
+</li>
+</sc-for>
+</ul>
+</sc-if>
+</div>
+</div>
+</nav>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["home","services","stack","about","projects","contact","none"],"default":"home"},"accent":{"editor":"color","default":"#F2B544"},"$preview":{"width":1440,"height":81}}'>
+class Component extends DCLogic {
+renderVals() {
+const accent = this.props.accent ?? '#F2B544';
+const active = this.props.active ?? 'home';
+const lang = (this.state && this.state.lang) || 'en';
+const open = !!(this.state && this.state.open);
+const labels = {
+en: { services: 'Services', stack: 'Stack', about: 'Experience', projects: 'Projects', contact: 'Contact', sw: 'Change language' },
+de: { services: 'Leistungen', stack: 'Stack', about: 'Erfahrung', projects: 'Projekte', contact: 'Kontakt', sw: 'Sprache wählen' },
+cs: { services: 'Služby', stack: 'Stack', about: 'Zkušenosti', projects: 'Projekty', contact: 'Kontakt', sw: 'Změnit jazyk' }
+};
+const t = labels[lang];
+const links = [
+{ key: 'services', href: 'Services.dc.html' },
+{ key: 'stack', href: 'Stack.dc.html' },
+{ key: 'about', href: 'About.dc.html' },
+{ key: 'projects', href: 'Projects.dc.html' },
+{ key: 'contact', href: 'Contact.dc.html' }
+];
+const nav = links.map((l) => ({
+href: l.href,
+label: t[l.key],
+current: l.key === active ? 'page' : undefined,
+color: l.key === active ? '#E8E6E1' : '#A3A7B0',
+line: l.key === active ? accent : 'transparent'
+}));
+const options = [
+{ id: 'de', name: 'Deutsch', code: 'DE' },
+{ id: 'en', name: 'English', code: 'EN' },
+{ id: 'cs', name: 'Čeština', code: 'CS' }
+];
+const langs = options.map((o) => ({
+name: o.name,
+code: o.code,
+selected: o.id === lang,
+bg: o.id === lang ? '#23262E' : 'transparent',
+codeColor: o.id === lang ? accent : '#A3A7B0',
+pick: () => this.setState({ lang: o.id, open: false })
+}));
+return {
+accent,
+nav,
+langs,
+open,
+code: lang.toUpperCase(),
+switchLabel: t.sw,
+toggle: () => this.setState({ open: !open })
+};
+}
+}
+</script>
+</body>
+</html>

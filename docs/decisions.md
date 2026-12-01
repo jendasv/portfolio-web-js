@@ -1,0 +1,46 @@
+# Rozhodnutí a kontext
+
+Krátký záznam toho, co je rozhodnuté a proč. Při změně rozhodnutí přidej nový řádek s datem,
+starý nemaž.
+
+## Podnikání a právo (Rakousko)
+
+- Jan je **Einzelunternehmer** od 1. 12. 2026, živnost „Dienstleistungen in der automatischen
+  Datenverarbeitung und Informationstechnik“, Wirtschaftskammer Kärnten, Fachgruppe UBIT,
+  Gewerbebehörde: Magistrat Klagenfurt am Wörthersee.
+- **Kleinunternehmer** (§ 6 Abs. 1 Z 27 UStG) → žádné DPH, **žádná UID** v impressu. Ceny jsou konečné.
+- Impressum podle § 5 ECG, § 63 GewO a § 25 MedienG (malý web). Vyžaduje e-mail + druhý kontakt
+  (kontaktní formulář stačí). **Odkaz na EU ODR platformu nepatří** (nařízení zrušeno k 20. 7. 2025).
+- Datenschutzerklärung podle DSGVO, DSG a § 165 Abs. 3 TKG 2021. Dozorový úřad: Österreichische
+  Datenschutzbehörde, Barichgasse 40–42, 1030 Wien.
+- Cookie lišta není potřeba, dokud web používá jen technicky nutné cookies.
+- E-mail v impressu je zatím smyšlený: `kontakt@jansvoboda.example`. Adresa je placeholder.
+- Právní texty nechá Jan zkontrolovat (WKO Gründerservice). Neměnit bez pokynu.
+
+## Obsah
+
+- Na kontaktní stránce **není e-mail ani telefon** — jen formulář. E-mail je pouze v impressu.
+- Texty webu jsou zdrojově anglicky, DE a CS navrhuje Claude Code, Jan je zreviduje.
+- Certifikát „Secure Coding“ **není certifikace**, ale kurz postavený na OWASP — tak ho i označovat.
+- Kurz/certifikáty, zkušenosti a data pozic odpovídají Janovu CV (2strannému). Projekty tropeninstitut.de,
+  tropenfit.de a Zovly v CV nejsou — jsou na konci seznamu projektů.
+- Případová studie (RabbitMQ, Topforsport) vychází z práce v pracovním poměru — metriky jsou placeholdery,
+  nezveřejňovat interní detaily bývalého zaměstnavatele.
+- Ceny (sekce „Ways to work together“) jsou v návrhu, ale na webu zatím skryté (přepínač v nastavení).
+- Reference jen skutečné a se souhlasem. Dokud žádné nejsou, sekce se nezobrazuje.
+
+## Technika
+
+- Laravel 13 + Filament 5 + PostgreSQL 17 + Redis, PHP 8.5 (fallback 8.4).
+- Veřejný web: Blade + SASS (BEM), žádný Tailwind. Filament má vlastní styly.
+- Interaktivita přes Livewire 4 a jeho Alpine.js; Vue se na tomhle webu nepoužívá.
+- Jazyky v URL (`/de`, `/en`, `/cs`), výchozí `de`, zdrojový `en`. Slugy anglicky ve všech jazycích.
+- Filament spravuje: projekty a případové studie, dostupnost, reference, FAQ, zprávy z formuláře,
+  kontaktní a firemní údaje (+ CV ke stažení). Ostatní obsah je v překladových souborech.
+- Zprávy z formuláře se ukládají do DB (bez IP) a mažou po 12 měsících. Datenschutz to musí uvádět.
+
+## Produkce
+
+- **Zatím nerozhodnuto.** Nejdřív se připraví lokální vývoj v Dockeru. Zvažované varianty:
+  VPS (EU) + Coolify (nejlevnější, Docker i v produkci, údržba serveru na Janovi) nebo
+  Laravel Forge + Laravel VPS (méně údržby, dražší). Rozhodne Jan později — fáze 12 v `PLAN.md`.

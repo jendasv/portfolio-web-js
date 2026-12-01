@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Projects – Jan Svoboda</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E1014}
+a{color:#F2B544}a:hover{color:#FFD27A}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tile-link::after{content:"";position:absolute;inset:0;border-radius:12px;z-index:1}
+.tile-link:focus-visible{outline:none}
+.tile-link:focus-visible::after{outline:2px solid #F2B544;outline-offset:2px}
+.tile--link{transition:border-color .15s ease,transform .15s ease}
+.tile--link:hover{border-color:#5A5F6B !important;transform:translateY(-2px)}
+.tile--link:hover .tile-arrow{border-color:#F2B544 !important;color:#F2B544 !important}
+.tile--link:hover .tile-link{color:#FFFFFF !important}
+</style>
+</helmet>
+<div style="background: #0E1014; color: #E8E6E1; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.6; min-height: 100vh">
+<dc-import name="Header" active="projects" accent="{{accent}}" hint-size="100%,81px"></dc-import>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 56px; display: flex; flex-direction: column; gap: 20px">
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; color: #A3A7B0; text-decoration: none; font-size: 15px; align-self: flex-start">← Back to home</a>
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: {{accent}}">Projects</p>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 60px; line-height: 1.05; font-weight: 700; letter-spacing: -0.02em; max-width: 900px">What I built, and the decisions behind it</h1>
+</section>
+
+<section style="border-top: 1px solid #23262E">
+<div style="max-width: 1200px; margin: 0 auto; padding: 64px 32px; display: flex; flex-direction: column; gap: 40px">
+
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px">
+<sc-for list="{{ projects }}" as="p" hint-placeholder-count="3">
+<article class="{{ p.tileClass }}" style="position: relative; min-width: 0; background: #15181E; border: 1px solid #23262E; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column">
+<div style="height: 190px; background: #1C2028; display: flex; align-items: center; justify-content: center; color: #A3A7B0; font-family: 'JetBrains Mono', monospace; font-size: 13px">[SCREENSHOT]</div>
+<div style="padding: 28px; display: flex; flex-direction: column; gap: 14px; flex-grow: 1">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: {{accent}}">{{ p.kind }}</p>
+<sc-if value="{{ p.hasLink }}" hint-placeholder-val="{{ true }}">
+<span class="tile-arrow" aria-hidden="true" style="width: 32px; height: 32px; flex: 0 0 32px; border-radius: 50%; border: 1px solid #3A3E48; display: flex; align-items: center; justify-content: center; color: #C9CBD1">
+<sc-if value="{{ p.external }}" hint-placeholder-val="{{ true }}">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"></path></svg>
+</sc-if>
+<sc-if value="{{ p.internal }}" hint-placeholder-val="{{ false }}">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+</sc-if>
+</span>
+</sc-if>
+</div>
+<sc-if value="{{ p.internal }}" hint-placeholder-val="{{ false }}">
+<span style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #0E1014; background: {{accent}}; padding: 2px 10px; border-radius: 999px">Case study</span>
+</sc-if>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px; line-height: 1.2; font-weight: 600">
+<sc-if value="{{ p.external }}" hint-placeholder-val="{{ true }}">
+<a class="tile-link" href="{{ p.url }}" target="_blank" rel="noopener" style="color: #E8E6E1; text-decoration: none">{{ p.title }}<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap"> (opens {{ p.host }} in a new tab)</span></a>
+</sc-if>
+<sc-if value="{{ p.internal }}" hint-placeholder-val="{{ false }}">
+<a class="tile-link" href="{{ p.url }}" style="color: #E8E6E1; text-decoration: none">{{ p.title }}<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap"> — read the case study</span></a>
+</sc-if>
+<sc-if value="{{ p.noLink }}" hint-placeholder-val="{{ false }}">{{ p.title }}</sc-if>
+</h2>
+<p style="margin: 0; color: #C9CBD1">{{ p.summary }}</p>
+<ul style="margin: 0; padding-left: 20px; color: #C9CBD1; font-size: 15px; display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{ p.points }}" as="pt" hint-placeholder-count="3">
+<li>{{ pt }}</li>
+</sc-for>
+</ul>
+<p style="margin: 0; margin-top: auto; padding-top: 6px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #A3A7B0">{{ p.stack }}</p>
+</div>
+</article>
+</sc-for>
+</div>
+
+<div style="display: flex; flex-direction: column; align-items: center; gap: 12px">
+<p aria-live="polite" style="margin: 0; font-size: 15px; color: #A3A7B0">{{ statusText }}</p>
+<sc-if value="{{ canLoad }}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{ loadMore }}" disabled="{{ loading }}" aria-busy="{{ loading }}" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 28px; border-radius: 8px; border: 1px solid #3A3E48; background: #15181E; color: #E8E6E1; font-family: inherit; font-size: 16px; font-weight: 500; cursor: {{ cursor }}">
+<sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}">
+<span aria-hidden="true" style="width: 16px; height: 16px; border-radius: 50%; border: 2px solid #3A3E48; border-top-color: {{accent}}; animation: spin 0.8s linear infinite"></span>
+</sc-if>
+<span>{{ buttonText }}</span>
+</button>
+</sc-if>
+</div>
+
+</div>
+</section>
+
+<section style="border-top: 1px solid #23262E">
+<div style="max-width: 1200px; margin: 0 auto; padding: 64px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px; line-height: 1.15; font-weight: 600; max-width: 640px">Working on something similar?</h2>
+<a href="Contact.dc.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 8px; background: {{accent}}; color: #0E1014; font-weight: 600; text-decoration: none">Let’s talk</a>
+</div>
+</section>
+
+<dc-import name="Footer" accent="{{accent}}" hint-size="100%,90px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#F2B544","options":["#F2B544","#7DD3C0","#9DB4FF","#F28B66"]},"pageSize":{"editor":"int","default":3,"min":1,"max":6},"$preview":{"width":1440,"height":1800}}'>
+class Component extends DCLogic {
+allProjects() {
+return [
+{ kind: 'Own SaaS · 2026', title: 'Household Management App', summary: 'A multi-user SaaS for household lists — shopping, packing and to-dos — built from architecture to deployment.', points: ['Lists shared across household members', 'Product catalogue with barcode scanning', 'Real-time synchronisation between users'], stack: 'Laravel · Vue.js · PostgreSQL · PHPStan · Docker', url: '' },
+{ kind: 'E-commerce · Topforsport', title: 'Order processing on RabbitMQ', summary: 'Refactored and scaled the order pipeline of a proprietary e-commerce platform.', points: ['From cron-based processing to message queues', 'A dedicated queue per domain: warehouse, invoicing and more', 'Back-office functionality around the order flow'], stack: 'PHP (Nette, Symfony) · RabbitMQ · MariaDB · Docker · GitLab CI/CD', url: 'CaseStudy.dc.html' },
+{ kind: 'InsurTech · Chegg.net', title: 'Insurance broker platform', summary: 'Backend work on Austria’s leading SaaS platform for insurance brokers.', points: ['SOAP integration with Kärntner Landesversicherung', 'Redesigned PDF print system; new statistics tool with charts', 'API feedback system for policy submissions; OOP in legacy code'], stack: 'PHP · MariaDB · SOAP · jQuery', url: '' },
+{ kind: 'Accounting SaaS · iÚčto', title: 'Notification system', summary: 'A complete notification system for an online accounting application, built from scratch.', points: ['Backend and frontend delivery', 'Admin management of notifications', 'Scalable base for future system notifications'], stack: 'PHP (Zend, Symfony) · PHPStan · MySQL · Docker', url: '' },
+{ kind: 'E-commerce · DES Solutions', title: 'Custom e-commerce platform', summary: 'Ongoing development of a framework-less PHP shop platform with Twig templates.', points: ['Marketplace integration with Limango', 'Product favourites system', 'Back-office image tool: rotate, resize, optimise — incl. UI/UX'], stack: 'PHP · Twig · Laravel · Filament · REST API', url: '' },
+{ kind: 'Client work · Health portal', title: 'tropeninstitut.de', summary: 'Development and operations for a travel medicine portal.', points: ['Gradual upgrade from PHP 7.2 to 8.5 with Rector and PHPStan', 'Docker environment per PHP version, then full local Docker setup', 'Server administration; interactive postcode-region map'], stack: 'PHP 8.5 · Rector · PHPStan · Docker · JavaScript', url: 'https://www.tropeninstitut.de' },
+{ kind: 'Client work · Online shop', title: 'tropenfit.de', summary: 'Contract work on an online shop.', points: ['Front-end and CSS fixes', 'Product data import from Billbee into the shop'], stack: 'PHP · CSS · Billbee API', url: 'https://www.tropenfit.de' },
+{ kind: 'Own product · E-commerce', title: 'Zovly', summary: 'A Laravel e-shop built from the ground up, designed to stay maintainable as it grows.', points: ['Domain-driven structure: Catalog, Cart, Order, Payment', 'Order lifecycle as a state machine, price snapshots on order items', 'CI with Larastan level 8 and PHP CS Fixer'], stack: 'PHP 8.4 · Laravel · Vue · PostgreSQL 17 · Redis · Docker', url: '' }
+];
+}
+loadMore() {
+const s = this.state || {};
+if (s.loading) return;
+this.setState({ loading: true });
+// In production: fetch(`/api/projects?page=${page}`) returning JSON tiles.
+this._t = setTimeout(() => {
+const size = this.props.pageSize ?? 3;
+const shown = (s.shown || size) + size;
+this.setState({ loading: false, shown });
+}, 900);
+}
+componentWillUnmount() {
+clearTimeout(this._t);
+}
+renderVals() {
+const accent = this.props.accent ?? '#F2B544';
+const size = this.props.pageSize ?? 3;
+const s = this.state || {};
+const all = this.allProjects();
+const shown = Math.min(s.shown || size, all.length);
+const loading = !!s.loading;
+const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return 'link'; } };
+const projects = all.slice(0, shown).map((p) => ({
+...p,
+hasLink: !!p.url,
+noLink: !p.url,
+external: /^https?:\/\//.test(p.url || ''),
+internal: !!p.url && !/^https?:\/\//.test(p.url),
+host: p.url ? hostOf(p.url) : '',
+tileClass: p.url ? 'tile--link' : 'tile'
+}));
+const canLoad = shown < all.length;
+return {
+accent,
+projects,
+loading,
+canLoad,
+cursor: loading ? 'progress' : 'pointer',
+buttonText: loading ? 'Loading…' : 'Show more projects',
+statusText: canLoad ? `Showing ${shown} of ${all.length} projects` : `All ${all.length} projects shown`,
+loadMore: () => this.loadMore()
+};
+}
+}
+</script>
+</body>
+</html>

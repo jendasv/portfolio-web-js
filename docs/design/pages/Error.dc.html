@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Error page – Jan Svoboda</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E1014}
+a{color:#F2B544}a:hover{color:#FFD27A}
+</style>
+</helmet>
+<div style="background: #0E1014; color: #E8E6E1; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column">
+
+<sc-if value="{{ withNav }}" hint-placeholder-val="{{ true }}">
+<dc-import name="Header" active="none" accent="{{accent}}" hint-size="100%,81px"></dc-import>
+</sc-if>
+<sc-if value="{{ minimalNav }}" hint-placeholder-val="{{ false }}">
+<header style="border-bottom: 1px solid #23262E">
+<div style="max-width: 1200px; margin: 0 auto; padding: 18px 32px">
+<a href="Main.dc.html" style="font-family: 'JetBrains Mono', monospace; font-size: 15px; color: #E8E6E1; text-decoration: none; font-weight: 500; min-height: 44px; display: inline-flex; align-items: center">jan<span style="color: {{accent}}">.</span>svoboda</a>
+</div>
+</header>
+</sc-if>
+
+<main style="flex-grow: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 96px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
+<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: {{accent}}">HTTP {{ code }} · {{ reason }}</p>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 64px; line-height: 1.02; font-weight: 700; letter-spacing: -0.02em">{{ title }}</h1>
+<p style="margin: 0; font-size: 20px; color: #C9CBD1; max-width: 520px">{{ text }}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px">
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 8px; background: {{accent}}; color: #0E1014; font-weight: 600; text-decoration: none">Back to home</a>
+<sc-if value="{{ isServer }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ retry }}" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 8px; border: 1px solid #3A3E48; background: transparent; color: #E8E6E1; font-family: inherit; font-size: 16px; font-weight: 500; cursor: pointer">Try again</button>
+</sc-if>
+<sc-if value="{{ isNotFound }}" hint-placeholder-val="{{ true }}">
+<a href="Projects.dc.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 8px; border: 1px solid #3A3E48; color: #E8E6E1; font-weight: 500; text-decoration: none">See projects</a>
+</sc-if>
+</div>
+<p style="margin: 0; font-size: 15px; color: #A3A7B0">{{ help }} <a href="Contact.dc.html" style="color: {{accent}}">Contact me</a>.</p>
+<sc-if value="{{ isServer }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #A3A7B0">Request ID: [REQUEST-ID]</p>
+</sc-if>
+</div>
+
+<div aria-hidden="true" style="flex: 1 1 400px; min-width: 0; background: #15181E; border: 1px solid #23262E; border-radius: 12px; overflow: hidden">
+<div style="display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid #23262E">
+<span style="width: 10px; height: 10px; border-radius: 50%; background: #3A3E48"></span>
+<span style="width: 10px; height: 10px; border-radius: 50%; background: #3A3E48"></span>
+<span style="width: 10px; height: 10px; border-radius: 50%; background: #3A3E48"></span>
+<span style="margin-left: 8px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #A3A7B0">{{ file }}</span>
+</div>
+<div style="padding: 28px; display: flex; flex-direction: column; gap: 18px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 128px; line-height: 1; font-weight: 700; color: {{accent}}; letter-spacing: -0.04em">{{ code }}</div>
+<pre style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.75; color: #C9CBD1; overflow-x: auto; white-space: pre-wrap"><span style="color: #8FA6C9">throw new</span> <span style="color: #E8E6E1">{{ exception }}</span>(
+    <span style="color: #A8CC8C">'{{ message }}'</span>
+);</pre>
+</div>
+</div>
+</main>
+
+<sc-if value="{{ withNav }}" hint-placeholder-val="{{ true }}">
+<dc-import name="Footer" accent="{{accent}}" hint-size="100%,90px"></dc-import>
+</sc-if>
+<sc-if value="{{ minimalNav }}" hint-placeholder-val="{{ false }}">
+<footer style="border-top: 1px solid #23262E">
+<div style="max-width: 1200px; margin: 0 auto; padding: 20px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; font-size: 14px; color: #A3A7B0">
+<span>© 2026 Ing. Jan Svoboda</span>
+<span style="display: flex; gap: 24px"><a href="Impressum.dc.html" style="color: #C9CBD1; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">Impressum</a><a href="Datenschutz.dc.html" style="color: #C9CBD1; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">Datenschutz</a></span>
+</div>
+</footer>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"code":{"editor":"enum","options":["404","500"],"default":"404"},"accent":{"editor":"color","default":"#F2B544","options":["#F2B544","#7DD3C0","#9DB4FF","#F28B66"]},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+const accent = this.props.accent ?? '#F2B544';
+const code = String(this.props.code ?? '404');
+const variants = {
+'404': {
+reason: 'Not Found',
+title: 'This page doesn’t exist.',
+text: 'The link may be outdated or the address mistyped. The rest of the site is still here.',
+help: 'Think a link on this site is broken?',
+file: 'routes/web.php',
+exception: 'NotFoundHttpException',
+message: 'No route matches this URL.'
+},
+'500': {
+reason: 'Internal Server Error',
+title: 'Something broke on my side.',
+text: 'An unexpected error stopped this page from loading. It has been logged — please try again in a moment.',
+help: 'Still not working?',
+file: 'storage/logs/laravel.log',
+exception: 'ServerErrorException',
+message: 'Unexpected error, already logged.'
+}
+};
+const v = variants[code] || variants['404'];
+const isServer = code === '500';
+return {
+accent,
+code,
+...v,
+isServer,
+isNotFound: !isServer,
+withNav: !isServer,
+minimalNav: isServer,
+retry: () => { try { window.location.reload(); } catch (e) {} }
+};
+}
+}
+</script>
+</body>
+</html>

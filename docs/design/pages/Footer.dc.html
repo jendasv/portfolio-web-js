@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Site footer</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<footer style="background: #0E1014; border-top: 1px solid #23262E; font-family: Inter, system-ui, sans-serif; color: #A3A7B0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 20px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; font-size: 14px">
+<span>© 2026 Ing. Jan Svoboda · Klagenfurt am Wörthersee, Austria</span>
+<nav aria-label="Legal" style="display: flex; flex-wrap: wrap; gap: 4px 24px">
+<a href="Services.dc.html" style="color: #C9CBD1; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">Services</a>
+<a href="Impressum.dc.html"style="color: #C9CBD1; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">Impressum</a>
+<a href="Datenschutz.dc.html"style="color: #C9CBD1; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">Datenschutz</a>
+<a href="Contact.dc.html" style="color: {{accent}}; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">Contact</a>
+</nav>
+</div>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#F2B544"},"$preview":{"width":1440,"height":90}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#F2B544' };
+}
+}
+</script>
+</body>
+</html>

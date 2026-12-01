@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Contact – Jan Svoboda</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E1014}
+a{color:#F2B544}a:hover{color:#FFD27A}
+input::placeholder,textarea::placeholder{color:#7C818C}
+input:focus,textarea:focus,select:focus{outline:2px solid #F2B544;outline-offset:1px}
+</style>
+</helmet>
+<div style="background: #0E1014; color: #E8E6E1; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.6; min-height: 100vh">
+<dc-import name="Header" active="contact" accent="{{accent}}" hint-size="100%,81px"></dc-import>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 96px; display: flex; flex-wrap: wrap; gap: 56px">
+
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: {{accent}}">Contact</p>
+<dc-import name="Availability" hint-size="260px,36px"></dc-import>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 56px; line-height: 1.05; font-weight: 700; letter-spacing: -0.02em">Let’s talk about your project</h1>
+<p style="margin: 0; font-size: 19px; color: #C9CBD1">A new application, an upgrade of an existing one, or a role in your team — send me a few lines and I’ll get back to you.</p>
+</div>
+
+<div style="display: flex; align-items: center; gap: 18px; padding: 20px; background: #15181E; border: 1px solid #23262E; border-radius: 14px">
+<img src="/_blob/918f414352da30a651aaeac3fbb05f45" alt="Jan Svoboda" width="72" height="72" loading="lazy" decoding="async" style="width: 72px; height: 72px; flex: 0 0 72px; border-radius: 50%; object-fit: cover; object-position: 50% 18%; border: 2px solid #3A3E48">
+<p style="margin: 0; font-size: 16px; color: #C9CBD1"><strong style="color: #E8E6E1; font-weight: 600">You’ll be talking to me directly.</strong> No agency, no account manager — the person who answers is the person who writes the code.</p>
+</div>
+<dl style="margin: 0; display: flex; flex-direction: column; gap: 0; border-top: 1px solid #23262E">
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 16px 0; border-bottom: 1px solid #23262E">
+<dt style="flex: 0 0 140px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #A3A7B0; padding-top: 3px">Name</dt>
+<dd style="margin: 0; flex: 1 1 200px">Ing. Jan Svoboda</dd>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 16px 0; border-bottom: 1px solid #23262E">
+<dt style="flex: 0 0 140px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #A3A7B0; padding-top: 3px">Role</dt>
+<dd style="margin: 0; flex: 1 1 200px">PHP Full-Stack Developer</dd>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 16px 0; border-bottom: 1px solid #23262E">
+<dt style="flex: 0 0 140px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #A3A7B0; padding-top: 3px">Based in</dt>
+<dd style="margin: 0; flex: 1 1 200px">Klagenfurt am Wörthersee, Austria</dd>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 16px 0; border-bottom: 1px solid #23262E">
+<dt style="flex: 0 0 140px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #A3A7B0; padding-top: 3px">Languages</dt>
+<dd style="margin: 0; flex: 1 1 200px">Czech (native) · English (B2) · German (B1)</dd>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 16px 0; border-bottom: 1px solid #23262E">
+<dt style="flex: 0 0 140px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #A3A7B0; padding-top: 3px">Reply time</dt>
+<dd style="margin: 0; flex: 1 1 200px">[usually within 2 working days]</dd>
+</div>
+</dl>
+
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="[YOUR GITHUB/GITLAB URL]" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 8px; border: 1px solid #3A3E48; color: #E8E6E1; text-decoration: none; font-size: 15px">GitHub</a>
+<a href="[YOUR LINKEDIN URL]" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 8px; border: 1px solid #3A3E48; color: #E8E6E1; text-decoration: none; font-size: 15px">LinkedIn</a>
+</div>
+</div>
+
+<div style="flex: 1 1 480px; min-width: 0; background: #15181E; border: 1px solid #23262E; border-radius: 14px; padding: 40px; box-sizing: border-box">
+<sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start; padding: 24px 0">
+<div aria-hidden="true" style="width: 56px; height: 56px; border-radius: 50%; background: #23262E; display: flex; align-items: center; justify-content: center; color: {{accent}}">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+</div>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 600">Thanks, message sent.</h2>
+<p style="margin: 0; color: #C9CBD1">I’ll reply to the address you entered as soon as I can.</p>
+<button type="button" onClick="{{ reset }}" style="min-height: 44px; padding: 0 20px; border-radius: 8px; border: 1px solid #3A3E48; background: transparent; color: #E8E6E1; font-size: 15px; cursor: pointer">Send another message</button>
+</div>
+</sc-if>
+<sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+<form onSubmit="{{ submit }}" novalidate="novalidate" style="display: flex; flex-direction: column; gap: 22px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 600">Write me a message</h2>
+
+<div style="display: flex; flex-wrap: wrap; gap: 22px">
+<div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<label for="cf-name" style="font-size: 15px; font-weight: 500">Name <span style="color: #A3A7B0">*</span></label>
+<input id="cf-name" type="text" autocomplete="name" value="{{ name }}" onChange="{{ setName }}" placeholder="Your name" style="min-height: 48px; padding: 0 14px; background: #0E1014; border: 1px solid {{ nameBorder }}; border-radius: 8px; color: #E8E6E1; font-family: inherit; font-size: 16px; box-sizing: border-box">
+<sc-if value="{{ errName }}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; color: #FF9B85">Please enter your name.</span></sc-if>
+</div>
+<div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<label for="cf-email" style="font-size: 15px; font-weight: 500">Email <span style="color: #A3A7B0">*</span></label>
+<input id="cf-email" type="email" autocomplete="email" value="{{ email }}" onChange="{{ setEmail }}" placeholder="name@company.com" style="min-height: 48px; padding: 0 14px; background: #0E1014; border: 1px solid {{ emailBorder }}; border-radius: 8px; color: #E8E6E1; font-family: inherit; font-size: 16px; box-sizing: border-box">
+<sc-if value="{{ errEmail }}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; color: #FF9B85">Please enter a valid email address.</span></sc-if>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 22px">
+<div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<label for="cf-company" style="font-size: 15px; font-weight: 500">Company <span style="color: #A3A7B0; font-weight: 400">(optional)</span></label>
+<input id="cf-company" type="text" autocomplete="organization" value="{{ company }}" onChange="{{ setCompany }}" placeholder="Company name" style="min-height: 48px; padding: 0 14px; background: #0E1014; border: 1px solid #3A3E48; border-radius: 8px; color: #E8E6E1; font-family: inherit; font-size: 16px; box-sizing: border-box">
+</div>
+<div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<label for="cf-topic" style="font-size: 15px; font-weight: 500">Topic</label>
+<select id="cf-topic" value="{{ topic }}" onChange="{{ setTopic }}" style="min-height: 48px; padding: 0 12px; background: #0E1014; border: 1px solid #3A3E48; border-radius: 8px; color: #E8E6E1; font-family: inherit; font-size: 16px">
+<option value="project">New web application / e-shop</option>
+<option value="upgrade">Legacy PHP upgrade / refactoring</option>
+<option value="integration">Integration / API</option>
+<option value="maintenance">Maintenance &amp; support</option>
+<option value="job">Job opportunity</option>
+<option value="other">Something else</option>
+</select>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="cf-message" style="font-size: 15px; font-weight: 500">Message <span style="color: #A3A7B0">*</span></label>
+<textarea id="cf-message" rows="6" value="{{ message }}" onChange="{{ setMessage }}" placeholder="What are you building, and how can I help?" style="padding: 12px 14px; background: #0E1014; border: 1px solid {{ messageBorder }}; border-radius: 8px; color: #E8E6E1; font-family: inherit; font-size: 16px; line-height: 1.5; resize: vertical; box-sizing: border-box"></textarea>
+<sc-if value="{{ errMessage }}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; color: #FF9B85">Please write a short message.</span></sc-if>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="cf-consent" style="display: flex; align-items: flex-start; gap: 12px; font-size: 15px; color: #C9CBD1; cursor: pointer">
+<input id="cf-consent" type="checkbox" checked="{{ consent }}" onChange="{{ toggleConsent }}" style="width: 20px; height: 20px; margin: 2px 0 0; accent-color: {{accent}}; flex: 0 0 auto">
+<span>I have read the <a href="Datenschutz.dc.html" style="color: {{accent}}">privacy policy</a>. My details are used only to answer this request.</span>
+</label>
+<sc-if value="{{ errConsent }}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; color: #FF9B85">Please confirm that you have read the privacy policy.</span></sc-if>
+</div>
+
+<button type="submit" style="align-self: flex-start; min-height: 52px; padding: 0 28px; border: 0; border-radius: 8px; background: {{accent}}; color: #0E1014; font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer">Send message</button>
+</form>
+</sc-if>
+</div>
+
+</section>
+
+<dc-import name="Footer" accent="{{accent}}" hint-size="100%,90px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#F2B544","options":["#F2B544","#7DD3C0","#9DB4FF","#F28B66"]},"$preview":{"width":1440,"height":1750}}'>
+class Component extends DCLogic {
+renderVals() {
+const accent = this.props.accent ?? '#F2B544';
+const s = this.state || {};
+const name = s.name || '';
+const email = s.email || '';
+const company = s.company || '';
+const topic = s.topic || 'project';
+const message = s.message || '';
+const consent = !!s.consent;
+const tried = !!s.tried;
+const sent = !!s.sent;
+const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+const errName = tried && name.trim() === '';
+const errEmail = tried && !emailOk;
+const errMessage = tried && message.trim() === '';
+const errConsent = tried && !consent;
+const bad = '#FF9B85';
+const ok = '#3A3E48';
+return {
+accent, name, email, company, topic, message, consent, sent,
+notSent: !sent,
+errName, errEmail, errMessage, errConsent,
+nameBorder: errName ? bad : ok,
+emailBorder: errEmail ? bad : ok,
+messageBorder: errMessage ? bad : ok,
+setName: (e) => this.setState({ name: e.target.value }),
+setEmail: (e) => this.setState({ email: e.target.value }),
+setCompany: (e) => this.setState({ company: e.target.value }),
+setTopic: (e) => this.setState({ topic: e.target.value }),
+setMessage: (e) => this.setState({ message: e.target.value }),
+toggleConsent: (e) => this.setState({ consent: e.target.checked }),
+submit: (e) => {
+if (e && e.preventDefault) e.preventDefault();
+const valid = name.trim() !== '' && emailOk && message.trim() !== '' && consent;
+this.setState(valid ? { sent: true, tried: false } : { tried: true });
+},
+reset: () => this.setState({ sent: false, tried: false, name: '', email: '', company: '', message: '', consent: false, topic: 'project' })
+};
+}
+}
+</script>
+</body>
+</html>

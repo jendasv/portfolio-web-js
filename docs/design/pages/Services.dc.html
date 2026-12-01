@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Services – Jan Svoboda</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E1014}
+a{color:#F2B544}a:hover{color:#FFD27A}
+summary{list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+details[open] .faq-plus{transform:rotate(45deg)}
+.faq-plus{transition:transform .15s ease}
+</style>
+</helmet>
+<div style="background: #0E1014; color: #E8E6E1; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.6; min-height: 100vh">
+<dc-import name="Header" active="services" accent="{{accent}}" hint-size="100%,81px"></dc-import>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 72px; display: flex; flex-direction: column; gap: 22px">
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; color: #A3A7B0; text-decoration: none; font-size: 15px; align-self: flex-start">← Back to home</a>
+<dc-import name="Availability" hint-size="260px,36px"></dc-import>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 64px; line-height: 1.04; font-weight: 700; letter-spacing: -0.02em; max-width: 900px">Reliable PHP development for your business</h1>
+<p style="margin: 0; font-size: 20px; color: #C9CBD1; max-width: 760px">I help companies build, modernise and run their web applications — as an independent developer based in Klagenfurt, working remotely with clients across Austria, Germany and the Czech Republic.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px">
+<a href="Contact.dc.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 8px; background: {{accent}}; color: #0E1014; font-weight: 600; text-decoration: none">Tell me about your project</a>
+<a href="#process" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 8px; border: 1px solid #3A3E48; color: #E8E6E1; font-weight: 500; text-decoration: none">How we work</a>
+</div>
+</section>
+
+<section style="border-top: 1px solid #23262E">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 24px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: {{accent}}">01 — What I offer</p>
+
+<article id="build" style="display: flex; flex-wrap: wrap; gap: 24px 56px; background: #15181E; border: 1px solid #23262E; border-radius: 12px; padding: 40px">
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; line-height: 1.15; font-weight: 600">Web applications &amp; e-commerce</h2>
+<p style="margin: 0; color: #C9CBD1">New products and internal tools, from the first data model to production — built to be maintained, not just shipped.</p>
+</div>
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<ul style="margin: 0; padding-left: 20px; color: #C9CBD1; display: flex; flex-direction: column; gap: 8px">
+<li>Web applications and SaaS in Laravel or Symfony with Vue.js</li>
+<li>Custom e-shops and back-office tools, including Filament admin panels</li>
+<li>Architecture, database design, Docker and CI/CD from day one</li>
+</ul>
+<p style="margin: 0; font-size: 15px; color: #A3A7B0">Proven on: <a href="Projects.dc.html">Household Management App</a> · <a href="Projects.dc.html">custom e-commerce platform for DES Solutions</a></p>
+</div>
+</article>
+
+<article id="modernise" style="display: flex; flex-wrap: wrap; gap: 24px 56px; background: #15181E; border: 1px solid #23262E; border-radius: 12px; padding: 40px">
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; line-height: 1.15; font-weight: 600">Legacy PHP modernisation</h2>
+<p style="margin: 0; color: #C9CBD1">Your application works, but nobody dares to touch it. I bring it up to date step by step — without a risky big-bang rewrite.</p>
+</div>
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<ul style="margin: 0; padding-left: 20px; color: #C9CBD1; display: flex; flex-direction: column; gap: 8px">
+<li>Gradual upgrades to current PHP 8 versions with Rector and PHPCompatibility</li>
+<li>OOP structure, PHPUnit tests and PHPStan in codebases that never had them</li>
+<li>Reproducible Docker environments, one per PHP version during the upgrade</li>
+</ul>
+<p style="margin: 0; font-size: 15px; color: #A3A7B0">Proven on: <a href="Projects.dc.html">tropeninstitut.de — PHP 7.2 → 8.5</a> · <a href="Projects.dc.html">OOP in a legacy insurance platform</a></p>
+</div>
+</article>
+
+<article id="integrate" style="display: flex; flex-wrap: wrap; gap: 24px 56px; background: #15181E; border: 1px solid #23262E; border-radius: 12px; padding: 40px">
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; line-height: 1.15; font-weight: 600">Integrations &amp; APIs</h2>
+<p style="margin: 0; color: #C9CBD1">Connecting your system to the services it depends on — and making the data flow reliably when traffic grows.</p>
+</div>
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<ul style="margin: 0; padding-left: 20px; color: #C9CBD1; display: flex; flex-direction: column; gap: 8px">
+<li>Design and maintenance of REST APIs</li>
+<li>SOAP integrations with insurers and enterprise systems</li>
+<li>Marketplaces and shop tools — e.g. Limango, Billbee</li>
+<li>Asynchronous processing with RabbitMQ message queues</li>
+</ul>
+<p style="margin: 0; font-size: 15px; color: #A3A7B0">Case study: <a href="CaseStudy.dc.html">Order processing on RabbitMQ</a></p>
+</div>
+</article>
+
+<article id="maintain" style="display: flex; flex-wrap: wrap; gap: 24px 56px; background: #15181E; border: 1px solid #23262E; border-radius: 12px; padding: 40px">
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; line-height: 1.15; font-weight: 600">Maintenance &amp; support</h2>
+<p style="margin: 0; color: #C9CBD1">A developer who knows your system and stays — for fixes, improvements and the updates that keep it secure.</p>
+</div>
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<ul style="margin: 0; padding-left: 20px; color: #C9CBD1; display: flex; flex-direction: column; gap: 8px">
+<li>Bug fixing and performance improvements</li>
+<li>Security updates and dependency upgrades</li>
+<li>Ongoing feature development within an agreed monthly budget</li>
+</ul>
+<p style="margin: 0; font-size: 15px; color: #A3A7B0">Proven on: <a href="About.dc.html">long-term development for DES Solutions since 2021</a></p>
+</div>
+</article>
+</div>
+</section>
+
+<section id="process" style="border-top: 1px solid #23262E">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: {{accent}}">02 — How we work</p>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 44px; line-height: 1.1; font-weight: 600">From first call to running software</h2>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 20px">
+<li style="flex: 1 1 240px; min-width: 0; border-top: 2px solid {{accent}}; padding-top: 20px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #A3A7B0">Step 1</span>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600">Intro call</h3>
+<p style="margin: 0; color: #C9CBD1; font-size: 15px">[Free, 30 minutes.] We talk about your goals, your system and your timeline.</p>
+</li>
+<li style="flex: 1 1 240px; min-width: 0; border-top: 2px solid #3A3E48; padding-top: 20px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #A3A7B0">Step 2</span>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600">Analysis &amp; offer</h3>
+<p style="margin: 0; color: #C9CBD1; font-size: 15px">I review the code or the requirements and send a written offer with scope, estimate and price model.</p>
+</li>
+<li style="flex: 1 1 240px; min-width: 0; border-top: 2px solid #3A3E48; padding-top: 20px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #A3A7B0">Step 3</span>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600">Development</h3>
+<p style="margin: 0; color: #C9CBD1; font-size: 15px">Short iterations with regular demos. Code lives in your repository, checked by CI from the first commit.</p>
+</li>
+<li style="flex: 1 1 240px; min-width: 0; border-top: 2px solid #3A3E48; padding-top: 20px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #A3A7B0">Step 4</span>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600">Handover &amp; support</h3>
+<p style="margin: 0; color: #C9CBD1; font-size: 15px">Documentation and handover — and, if you want, ongoing maintenance afterwards.</p>
+</li>
+</ol>
+</div>
+</section>
+
+<section id="direct" style="border-top: 1px solid #23262E">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px 64px">
+<figure style="flex: 0 1 380px; min-width: 0; margin: 0">
+<img src="/_blob/634b13dc49244c3c29846b0dc590d810" alt="Jan Svoboda explaining a system design at a whiteboard" width="880" height="1100" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; border: 1px solid #23262E">
+</figure>
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: {{accent}}">Who you work with</p>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 44px; line-height: 1.1; font-weight: 600">One person, from the first call to the last commit</h2>
+<p style="margin: 0; font-size: 18px; color: #C9CBD1">When you hire me, you get me — not a team you never meet. I listen to what you need, write the code myself and stay reachable after the launch.</p>
+<p style="margin: 0; font-size: 18px; color: #C9CBD1">Before I wrote software for a living, I led people in the army. That taught me to take responsibility for the result and to say clearly when something isn’t going to plan.</p>
+<a href="About.dc.html#story" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; align-self: flex-start; color: {{accent}}; text-decoration: none; font-weight: 500">Read my story →</a>
+</div>
+</div>
+</section>
+
+<section id="pricing" style="border-top: 1px solid #23262E">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: {{accent}}">03 — Ways to work together</p>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 44px; line-height: 1.1; font-weight: 600">Pick what fits the job</h2>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px">
+<div style="flex: 1 1 300px; min-width: 0; background: #15181E; border: 1px solid #23262E; border-radius: 12px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 600">Hourly</h3>
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 34px; font-weight: 700">€ [RATE] <span style="font-size: 16px; font-weight: 500; color: #A3A7B0">/ hour</span></p>
+<p style="margin: 0; color: #C9CBD1; font-size: 15px">For smaller tasks, code reviews, consulting and work where the scope is still open. Billed monthly by tracked time.</p>
+</div>
+<div style="flex: 1 1 300px; min-width: 0; background: #15181E; border: 1px solid {{accent}}; border-radius: 12px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 600">Project</h3>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #0E1014; background: {{accent}}; padding: 3px 10px; border-radius: 999px">Most common</span>
+</div>
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 34px; font-weight: 700">Fixed price</p>
+<p style="margin: 0; color: #C9CBD1; font-size: 15px">For a clearly defined scope after the analysis — a new application, an upgrade or an integration. Paid in milestones.</p>
+</div>
+<div style="flex: 1 1 300px; min-width: 0; background: #15181E; border: 1px solid #23262E; border-radius: 12px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 600">Monthly retainer</h3>
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 34px; font-weight: 700">from € [AMOUNT] <span style="font-size: 16px; font-weight: 500; color: #A3A7B0">/ month</span></p>
+<p style="margin: 0; color: #C9CBD1; font-size: 15px">A reserved number of hours each month for maintenance and ongoing development. Predictable cost, guaranteed capacity.</p>
+</div>
+</div>
+<p style="margin: 0; font-size: 14px; color: #A3A7B0; max-width: 820px">All prices are final prices. No VAT is charged — small business exemption (Kleinunternehmerregelung) according to § 6 (1) Z 27 UStG.</p>
+</div>
+</section>
+
+<section id="references" style="border-top: 1px solid #23262E">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: {{accent}}">04 — References</p>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 44px; line-height: 1.1; font-weight: 600">What people I worked with say</h2>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px">
+<figure style="flex: 1 1 420px; min-width: 0; margin: 0; background: #15181E; border: 1px solid #23262E; border-radius: 12px; padding: 32px; display: flex; flex-direction: column; gap: 20px">
+<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7H5v6h4v4H5M19 7h-4v6h4v4h-4"></path></svg>
+<blockquote style="margin: 0; font-size: 19px; line-height: 1.55; color: #E8E6E1">[A short quote from a client, manager or colleague — one or two sentences about how you worked together.]</blockquote>
+<figcaption style="display: flex; flex-direction: column; gap: 2px; font-size: 15px"><span style="font-weight: 600">[Name Surname]</span><span style="color: #A3A7B0">[Role, Company]</span></figcaption>
+</figure>
+<figure style="flex: 1 1 420px; min-width: 0; margin: 0; background: #15181E; border: 1px solid #23262E; border-radius: 12px; padding: 32px; display: flex; flex-direction: column; gap: 20px">
+<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7H5v6h4v4H5M19 7h-4v6h4v4h-4"></path></svg>
+<blockquote style="margin: 0; font-size: 19px; line-height: 1.55; color: #E8E6E1">[A second quote — ideally from a different kind of collaboration, e.g. a long-term client.]</blockquote>
+<figcaption style="display: flex; flex-direction: column; gap: 2px; font-size: 15px"><span style="font-weight: 600">[Name Surname]</span><span style="color: #A3A7B0">[Role, Company]</span></figcaption>
+</figure>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: 14px; color: #A3A7B0">Companies I have worked for</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px 40px; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600; color: #8A8F99">
+<span>DES Solutions</span>
+<span>Chegg.net</span>
+<span>Topforsport / 11teamsports</span>
+<span>iÚčto</span>
+<span>NEXGEN IT</span>
+</div>
+</div>
+</div>
+</section>
+
+<section id="faq" style="border-top: 1px solid #23262E">
+<div style="max-width: 880px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: {{accent}}">05 — FAQ</p>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 44px; line-height: 1.1; font-weight: 600">Good to know</h2>
+</div>
+<div style="display: flex; flex-direction: column; border-top: 1px solid #23262E">
+<details style="border-bottom: 1px solid #23262E">
+<summary style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; font-size: 18px; font-weight: 500">Do you work remotely or on-site?<span class="faq-plus" aria-hidden="true" style="font-family: 'JetBrains Mono', monospace; font-size: 22px; color: {{accent}}">+</span></summary>
+<p style="margin: 0 0 20px; color: #C9CBD1">Mostly remotely — that is how I have worked with companies in Austria, Germany and the Czech Republic for years. I am based in Klagenfurt. [On-site meetings in Carinthia by arrangement.]</p>
+</details>
+<details style="border-bottom: 1px solid #23262E">
+<summary style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; font-size: 18px; font-weight: 500">In which languages can we communicate?<span class="faq-plus" aria-hidden="true" style="font-family: 'JetBrains Mono', monospace; font-size: 22px; color: {{accent}}">+</span></summary>
+<p style="margin: 0 0 20px; color: #C9CBD1">Czech, English (B2, FCE) and German (B1). Documentation and code comments in English or German.</p>
+</details>
+<details style="border-bottom: 1px solid #23262E">
+<summary style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; font-size: 18px; font-weight: 500">How do you invoice — is VAT added?<span class="faq-plus" aria-hidden="true" style="font-family: 'JetBrains Mono', monospace; font-size: 22px; color: {{accent}}">+</span></summary>
+<p style="margin: 0 0 20px; color: #C9CBD1">As a registered sole trader (Einzelunternehmer) in Austria. Hourly work is billed monthly, projects by milestone. As a small business (Kleinunternehmer) I do not charge VAT — the amount on the invoice is the final amount.</p>
+</details>
+<details style="border-bottom: 1px solid #23262E">
+<summary style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; font-size: 18px; font-weight: 500">Who owns the code?<span class="faq-plus" aria-hidden="true" style="font-family: 'JetBrains Mono', monospace; font-size: 22px; color: {{accent}}">+</span></summary>
+<p style="margin: 0 0 20px; color: #C9CBD1">You do. The code is developed in your repository and the usage rights pass to you [as agreed in the contract, after full payment].</p>
+</details>
+<details style="border-bottom: 1px solid #23262E">
+<summary style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; font-size: 18px; font-weight: 500">Can you sign an NDA?<span class="faq-plus" aria-hidden="true" style="font-family: 'JetBrains Mono', monospace; font-size: 22px; color: {{accent}}">+</span></summary>
+<p style="margin: 0 0 20px; color: #C9CBD1">Yes, before we look at your code or internal documents.</p>
+</details>
+</div>
+</div>
+</section>
+
+<section style="border-top: 1px solid #23262E">
+<div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px; display: flex; flex-direction: column; align-items: flex-start; gap: 22px">
+<dc-import name="Availability" hint-size="260px,36px"></dc-import>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 52px; line-height: 1.06; font-weight: 700; max-width: 820px">Tell me what you are building.</h2>
+<p style="margin: 0; font-size: 19px; color: #C9CBD1; max-width: 640px">A few lines are enough — I’ll reply with questions or a proposal for next steps.</p>
+<a href="Contact.dc.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 8px; background: {{accent}}; color: #0E1014; font-weight: 600; text-decoration: none">Write me a message</a>
+</div>
+</section>
+
+<dc-import name="Footer" accent="{{accent}}" hint-size="100%,90px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#F2B544","options":["#F2B544","#7DD3C0","#9DB4FF","#F28B66"]},"$preview":{"width":1440,"height":5900}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#F2B544' };
+}
+}
+</script>
+</body>
+</html>
