@@ -82,11 +82,13 @@ Až po fázi 1 (kdy existuje `compose.yaml`):
 
 1. Nafoť podle doporučení v `PLAN.md` (fáze 8) — min. rozměry jsou tam v tabulce.
 2. Ulož soubor se **stejným názvem** do `resources/images/` (např. `photo-portrait.jpg`).
-3. `make artisan cmd="images:build"`.
-4. Uprav alt text v `lang/*/media.php`, pokud se změnil obsah fotky.
-5. Commitni.
+3. `make artisan cmd="images:build"` — přegeneruje jen změněné fotky (`--force` vše, `images:build portrait`
+   jen jednu předvolbu). Výstupy AVIF / WebP / JPEG v 1× a 2× šířce jdou do `public/images/`;
+   šířky, poměry stran a bod zaostření avataru jsou v `config/images.php`.
+4. Uprav alt text v `lang/*/images.php`, pokud se změnil obsah fotky.
+5. Commitni zdroj i vygenerované soubory.
 
-Screenshoty projektů se nahrávají v adminu u projektu.
+Screenshoty projektů se nahrávají v adminu u projektu, varianty vytvoří medialibrary ve frontě.
 
 ## 7. Časté problémy
 
@@ -97,15 +99,3 @@ Screenshoty projektů se nahrávají v adminu u projektu.
 | Vite HMR nereaguje na změny | ve `vite.config.js` zapnout `server.watch.usePolling: true` |
 | Styly se nenačtou | běží `node` kontejner? `make logs` → hledej chybu SASS |
 | E-mail nedorazí | běží `queue` kontejner? zkontroluj Mailpit |
-
-## Jak vyměnit fotky
-
-1. Nahraj novou fotku **se stejným názvem** do `resources/images/` (např. `photo-portrait.jpg`).
-   Zdroj v rozumné velikosti (do 2 MB), poměr stran viz tabulka v `PLAN.md`, fáze 8 — ořez řeší příkaz.
-2. Spusť `make artisan cmd="images:build"` (jen změněné soubory; `--force` přegeneruje vše,
-   `images:build portrait` jen jednu předvolbu). Výstupy AVIF / WebP / JPEG v 1× a 2× šířce jdou do `public/images/`.
-3. Alt texty jsou v `lang/{de,en,cs}/images.php`.
-4. Commitni zdroj i vygenerované soubory.
-
-Předvolby (šířky, poměry stran, bod zaostření avataru) jsou v `config/images.php`.
-Screenshoty projektů se nahrávají v adminu (Projects → Screenshot), varianty vytvoří medialibrary ve frontě.
