@@ -11,49 +11,38 @@ Stav: `[ ]` nezačato · `[~]` rozpracováno · `[x]` hotovo
 
 ## Fáze 0 — Příprava (dělá Jan, ne Claude Code)
 
-- [ ] Nainstalovat Docker Desktop (nebo Docker Engine + Compose v2), `make`, Git, PhpStorm, Claude Code.
-- [ ] Vytvořit prázdný adresář projektu, nakopírovat do něj tento balíček (`CLAUDE.md`, `PLAN.md`, `docs/`).
-- [ ] `git init`, první commit „docs: project brief“.
-- [ ] Postup v `docs/setup.md`.
+- [x] Nainstalovat Docker Desktop (nebo Docker Engine + Compose v2), `make`, Git, PhpStorm, Claude Code.
+- [x] Vytvořit adresář projektu s tímto balíčkem (`CLAUDE.md`, `PLAN.md`, `docs/`).
+- [x] `git init`, první commit „docs: project brief“.
 
 ---
 
-## Fáze 1 — Docker prostředí a kostra Laravelu
+## Fáze 1 — Základ ze starteru
 
-**Cíl:** `make up` spustí kompletní lokální prostředí a na `http://localhost:8080` běží čistý Laravel.
+**Cíl:** projekt stojí na repozitáři `jendasv/Laravel-filament-starter` a `make init` spustí kompletní prostředí.
 
-- [ ] Nainstalovat Laravel 13 do kořene repozitáře **bez přepsání** `CLAUDE.md`, `PLAN.md`, `docs/`
-      (vytvořit v dočasném adresáři přes kontejner s Composerem a přesunout).
-- [ ] `docker/php/Dockerfile` — multi-stage:
-  - `base`: `php:8.5-fpm-alpine`, rozšíření `pdo_pgsql`, `pgsql`, `intl`, `zip`, `bcmath`, `exif`, `pcntl`,
-    `opcache`, `gd` (s podporou **jpeg, webp, avif**, freetype), `redis` (PECL). Uživatel s `UID`/`GID`
-    z build argumentů (aby soubory v projektu nepatřily rootovi).
-  - `dev`: Composer, volitelně Xdebug (`ARG XDEBUG=0`), `php.ini` pro vývoj.
-  - `prod`: zatím jen kostra s TODO (řeší fáze 12).
-- [ ] `docker/nginx/default.conf` — Laravel `public/`, `client_max_body_size 20m`, gzip.
-- [ ] `compose.yaml` se službami:
+- [x] Sloučit starter do repozitáře se sdílenou historií (remote `starter`), `CLAUDE.md` portfolia zachovat
+      a doplnit sekcí „Základ ze starteru“.
+- [x] `.env.example`: `APP_NAME="Jan Svoboda"`, `COMPOSE_PROJECT_NAME=portfolio`, `APP_LOCALE=de`,
+      `APP_FALLBACK_LOCALE=en`, `APP_FAKER_LOCALE=de_AT`.
+- [x] `make init` → web na :8080, admin na :8080/admin, Mailpit na :8025; `make test`, `make stan`,
+      `make pint` projdou.
 
-  | Služba | Image / příkaz | Port |
-  |---|---|---|
-  | `app` | PHP-FPM (`dev` target) | — |
-  | `web` | `nginx:alpine` | `8080:80` |
-  | `db` | `postgres:17-alpine`, pojmenovaný volume | `5432` |
-  | `redis` | `redis:7-alpine` | — |
-  | `queue` | stejný image jako `app`, `php artisan queue:work --tries=3` | — |
-  | `scheduler` | stejný image, `php artisan schedule:work` | — |
-  | `mailpit` | `axllent/mailpit` | `8025` (UI), `1025` (SMTP) |
-  | `node` | `node:22-alpine`, `npm run dev -- --host` | `5173` |
+Starter už obsahuje (v dalších fázích se jen rozšiřuje, nestaví znovu):
 
-- [ ] `Makefile` s cíli z `CLAUDE.md` (`up`, `down`, `build`, `sh`, `artisan`, `composer`, `npm`, `test`, `stan`,
-      `pint`, `fresh`, `logs`).
-- [ ] `.env.example`: `DB_CONNECTION=pgsql`, `DB_HOST=db`, `REDIS_HOST=redis`, `QUEUE_CONNECTION=redis`,
-      `CACHE_STORE=redis`, `SESSION_DRIVER=redis`, `MAIL_HOST=mailpit`, `MAIL_PORT=1025`,
-      `APP_URL=http://localhost:8080`, `APP_LOCALE=de`, `APP_FALLBACK_LOCALE=en`.
-- [ ] Nástroje: Pest, Larastan (level 8, `phpstan.neon`), Pint (`pint.json`, preset `laravel` + `declare_strict_types`).
-- [ ] `.editorconfig`, `.gitignore` (vč. `node_modules`, `public/build`, `.env`, `storage/*.key`).
+| Oblast | Ve starteru | Dotčená fáze |
+|---|---|---|
+| Docker (PHP 8.5 FPM, nginx, PostgreSQL 17, Redis, Mailpit, Vite), `Makefile`, Pest, Larastan 8, Pint | hotovo | — |
+| Filament panel `/admin`: jen login, reset hesla, profil, MFA, žádná registrace | hotovo | 5 (barvy panelu, resources) |
+| Role a oprávnění (`config/access.php`, `ResourcePolicy`), superadmin ze seederu | hotovo | 5 (oprávnění pro nové resources) |
+| Zámek účtu po opakovaných pokusech o přihlášení, log přihlášení, audit log | hotovo | — |
+| `spatie/laravel-settings` + ukázková `GeneralSettings` | hotovo | 5 (Availability/Contact/Site settings) |
+| Bezpečnostní hlavičky, CSP Report-Only (nonce pro Vite/Livewire/Filament), HSTS v produkci | hotovo | 10 (jen ověřit/doladit CSP) |
+| Fronty přes Horizon, scheduler (pruning logů, health, zálohy) | hotovo | 7 (mail přes frontu), 10 (sitemap) |
+| Health kontroly, zálohy DB + `storage/app` | hotovo | — |
+| GitLab CI (Pint, PHPStan, Pest na PostgreSQL, build assetů) | hotovo | — |
 
-**Hotovo, když:** `make up` → Laravel na :8080, Mailpit na :8025, `make test`, `make stan`, `make pint`
-projdou, `make fresh` proběhne proti PostgreSQL.
+Testy běží proti PostgreSQL databázi `testing` (ne SQLite). Úpravy obecných věcí patří do starteru — viz `CLAUDE.md`.
 
 ---
 
@@ -123,8 +112,8 @@ jazycích, 404 vrací vlastní stránku.
 
 ## Fáze 5 — Data a administrace (Filament)
 
-- [ ] Filament 5 panel na `/admin`, jediný uživatel (`make artisan cmd="make:filament-user"`), **MFA zapnuté**,
-      bez registrace. Barvy panelu sladit s akcentem `#F2B544`.
+- [ ] Filament panel, MFA a admin účet jsou ze starteru (superadmin ze seederu). Zbývá barvy panelu sladit
+      s akcentem `#F2B544` a nové resources napojit na oprávnění (`config/access.php` + policy z `ResourcePolicy`).
 - [ ] `spatie/laravel-translatable` — pro formuláře ve Filamentu ověř, zda existuje udržovaný translatable
       plugin pro Filament 5. Pokud ne, použij záložky (Tabs) DE / EN / CS s poli pro každý jazyk.
 - [ ] Modely, migrace, factories, seedery (obsah z návrhu):
@@ -235,8 +224,8 @@ s pohledem do objektivu, ostatní fotky neformálně. Ukládat v nejvyšší kva
       generovat schedulerem denně. `robots.txt` s odkazem na sitemap, `Disallow: /admin`.
 - [ ] Favicon (SVG + PNG), `apple-touch-icon`, `site.webmanifest` — motiv `jan.svoboda` / iniciály v akcentu.
 - [ ] Přístupnost: skip link, `:focus-visible`, `prefers-reduced-motion`, kontrasty, labely, `aria-current`.
-- [ ] Middleware bezpečnostních hlaviček (CSP **Report-Only**, ověřit Livewire/Alpine), `X-Content-Type-Options`,
-      `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, `X-Frame-Options: DENY`.
+- [ ] Bezpečnostní hlavičky jsou ze starteru (`SecurityHeaders`, `config/security.php`). Ověřit, že CSP
+      nehlásí porušení na veřejném webu (`storage/logs/security-*.log`), případně doplnit zdroje a přepnout na vynucování.
 
 **Hotovo, když:** Lighthouse (mobil) Performance ≥ 90, Accessibility ≥ 95, Best Practices ≥ 95, SEO 100
 na úvodní stránce, Services a Projects; CSP neloguje porušení při běžném používání.

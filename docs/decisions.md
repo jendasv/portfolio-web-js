@@ -38,6 +38,12 @@ starý nemaž.
 - Filament spravuje: projekty a případové studie, dostupnost, reference, FAQ, zprávy z formuláře,
   kontaktní a firemní údaje (+ CV ke stažení). Ostatní obsah je v překladových souborech.
 - Zprávy z formuláře se ukládají do DB (bez IP) a mažou po 12 měsících. Datenschutz to musí uvádět.
+- **2026-12-01:** Základ projektu je obecný repozitář `jendasv/Laravel-filament-starter` (sdílená historie,
+  remote `starter`). PHP 8.5 funguje se všemi balíčky, fallback na 8.4 nebyl potřeba. Fronty běží přes Horizon.
+  Oprávnění řeší `spatie/laravel-permission` s vlastním registrem v `config/access.php` (ne Filament Shield).
+  Admin podporuje víc uživatelů s rolemi; pro tento web stačí jeden superadmin.
+- **2026-12-01:** Starter ukládá do logu přihlášení zkrácenou IP (`AUTH_LOG_IP_MODE=anonymized`) po dobu 90 dní.
+  Týká se jen admin přihlášení, ne návštěvníků webu — zmínit v Datenschutz (fáze 7, návrh v `TODO-content.md`).
 
 ## Produkce
 

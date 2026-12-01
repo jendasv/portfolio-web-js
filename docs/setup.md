@@ -18,14 +18,18 @@ PHP, Composer ani Node na hostu **nejsou potřeba** — všechno je v kontejnere
 
 ## 2. Založení repozitáře
 
+Projekt stojí na obecném starteru `jendasv/Laravel-filament-starter` a sdílí s ním historii:
+
 ```bash
-mkdir portfolio && cd portfolio
-# rozbal sem obsah balíčku: CLAUDE.md, PLAN.md, docs/
-git init
-git add . && git commit -m "docs: project brief"
+git init -b main && git add CLAUDE.md PLAN.md docs && git commit -m "docs: project brief"
+git remote add starter git@github.com:jendasv/Laravel-filament-starter.git
+git fetch starter && git merge starter/main --allow-unrelated-histories
+make init
 ```
 
-Repozitář můžeš rovnou propojit s GitLabem (`git remote add origin …`).
+Aktualizace ze starteru: `git pull starter main`. Vlastní remote (GitHub/GitLab) přidej jako `origin`.
+
+Lokální přihlášení do adminu: `admin@example.com` / `password` (ze seederu, změň v `.env` přes `SUPER_ADMIN_*`).
 
 ## 3. Spuštění Claude Code
 
