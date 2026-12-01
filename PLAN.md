@@ -240,6 +240,10 @@ na úvodní stránce, Services a Projects; CSP neloguje porušení při běžné
 
 - [x] PHPStan level 8 — 0 chyb, Pint čistý, Pest zelený.
 - [ ] Ruční průchod (Jan — automaticky ověřeno jen HTTP 200 všech stránek ve 3 jazycích, formulář a admin přes testy): všechny stránky ve 3 jazycích na 1440 px a 390 px, klávesnice, formulář, admin.
+  - [x] 390 px (mobil), klávesnice, odeslání formuláře — ověřil Jan 2026-12-01.
+  - [x] Úprava podle návrhu: kontakt, hero, timeline, rozestupy nadpis → text → akce.
+  - [ ] 1440 px: zbývající stránky proti návrhu (Services, Stack, Experience, Projects, detail, 404, právní).
+  - [ ] Admin.
 - [x] `docs/TODO-content.md` aktuální (placeholdery, revize překladů, Datenschutz úprava).
 - [x] `README.md` projektu: jak spustit, příkazy, struktura.
 
