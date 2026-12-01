@@ -64,8 +64,14 @@
     }
 }
 
+// The <picture> wrapper is the flex item; keep it from shrinking the avatar into an oval.
+picture:has(> .avatar) {
+    flex: none;
+}
+
 .avatar {
     flex: 0 0 auto;
+    max-width: none;
     width: var(--avatar-size, 56px);
     height: var(--avatar-size, 56px);
     border: 2px solid color(border-strong);
