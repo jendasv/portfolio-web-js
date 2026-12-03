@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Enums\AvailabilityStatus;
 use App\Filament\Pages\Website\ManageAvailability;
 use App\Filament\Pages\Website\ManageContactSettings;
+use App\Filament\Pages\Website\ManagePhotos;
 use App\Filament\Pages\Website\ManageSiteSettings;
 use App\Filament\Resources\ContactMessages\ContactMessageResource;
 use App\Filament\Resources\ContactMessages\Pages\ViewContactMessage;
@@ -32,6 +33,7 @@ it('keeps content pages away from guests', function (string $url): void {
     'faqs' => fn (): string => FaqResource::getUrl('index'),
     'messages' => fn (): string => ContactMessageResource::getUrl('index'),
     'availability' => fn (): string => ManageAvailability::getUrl(),
+    'photos' => fn (): string => ManagePhotos::getUrl(),
 ]);
 
 it('lets a super admin open every content page', function (): void {
@@ -53,6 +55,7 @@ it('lets a super admin open every content page', function (): void {
         ManageAvailability::getUrl(),
         ManageContactSettings::getUrl(),
         ManageSiteSettings::getUrl(),
+        ManagePhotos::getUrl(),
     ] as $url) {
         $this->get($url)->assertOk();
     }
@@ -64,6 +67,7 @@ it('denies content resources without permission', function (): void {
     $this->get(ProjectResource::getUrl('index'))->assertForbidden();
     $this->get(ContactMessageResource::getUrl('index'))->assertForbidden();
     $this->get(ManageAvailability::getUrl())->assertForbidden();
+    $this->get(ManagePhotos::getUrl())->assertForbidden();
 });
 
 it('creates a project with translations and a case study', function (): void {

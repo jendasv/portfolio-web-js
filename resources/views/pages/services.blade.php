@@ -55,7 +55,7 @@
     <section class="section" id="direct" aria-labelledby="direct-title">
         <div class="section__inner services-direct">
             <figure class="media media--portrait services-direct__media">
-                <x-picture name="whiteboard" :alt="__('images.whiteboard')" sizes="(min-width: 1024px) 380px, 100vw" />
+                <x-picture name="whiteboard" sizes="(min-width: 1024px) 380px, 100vw" />
             </figure>
             <div class="services-direct__text">
                 <p class="eyebrow">{{ __('services.direct.eyebrow') }}</p>

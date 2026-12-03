@@ -12,7 +12,7 @@
         </div>
         <div class="hero__media">
             <figure class="media media--portrait hero__portrait">
-                <x-picture name="portrait" :alt="__('images.portrait')" sizes="(min-width: 1024px) 440px, 100vw" :priority="true" />
+                <x-picture name="portrait" sizes="(min-width: 1024px) 440px, 100vw" :priority="true" />
                 <figcaption class="media__caption">{{ __('home.hero.caption') }}</figcaption>
             </figure>
             <x-code-window class="hero__code" />
@@ -98,7 +98,7 @@
         <div class="section__inner home-contact">
             <p class="eyebrow">{{ __('home.contact.eyebrow') }}</p>
             <div class="home-contact__direct">
-                <x-picture name="avatar" :alt="__('images.avatar')" img-class="avatar" sizes="56px" />
+                <x-picture name="avatar" img-class="avatar" sizes="56px" />
                 <p>{{ __('home.contact.direct') }}</p>
             </div>
             <x-availability-badge />

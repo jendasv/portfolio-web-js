@@ -4,13 +4,17 @@ declare(strict_types=1);
 
 namespace App\View\Components;
 
+use App\Settings\PhotoSettings;
 use Closure;
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\Component;
 use InvalidArgumentException;
 
 /**
  * <picture> with AVIF + WebP + JPEG sources for a preset from config/images.php.
+ * Uses the photo uploaded in the admin when there is one, otherwise the bundled default.
+ * The alt text comes from Website → Photos unless passed explicitly.
  */
 class Picture extends Component
 {
@@ -25,7 +29,7 @@ class Picture extends Component
 
     public function __construct(
         public string $name,
-        public string $alt,
+        public ?string $alt = null,
         public ?string $sizes = null,
         public bool $priority = false,
         public ?string $imgClass = null,
@@ -37,18 +41,27 @@ class Picture extends Component
             throw new InvalidArgumentException("Unknown image preset [{$name}].");
         }
 
+        $photos = app(PhotoSettings::class);
+        $version = $photos->versionFor($name);
+        $this->alt ??= $photos->altFor($name);
+
+        $url = $version === null
+            ? fn (int $width, string $format): string => asset("images/{$name}-{$width}.{$format}")
+            : fn (int $width, string $format): string => Storage::disk(PhotoSettings::VARIANT_DISK)
+                ->url(PhotoSettings::variantPath($name, $width, $version, $format));
+
         $this->width = $preset['widths'][0];
         $this->height = (int) round($this->width * $preset['ratio'][1] / $preset['ratio'][0]);
         $this->sizes ??= $this->width.'px';
 
         foreach (['avif', 'webp', 'jpg'] as $format) {
             $this->srcsets[$format] = implode(', ', array_map(
-                fn (int $width): string => asset("images/{$name}-{$width}.{$format}")." {$width}w",
+                fn (int $width): string => $url($width, $format)." {$width}w",
                 $preset['widths'],
             ));
         }
 
-        $this->fallback = asset("images/{$name}-{$this->width}.jpg");
+        $this->fallback = $url($this->width, 'jpg');
     }
 
     public function render(): View|Closure|string

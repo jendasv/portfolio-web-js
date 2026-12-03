@@ -9,7 +9,7 @@
             </div>
 
             <div class="contact-page__direct">
-                <x-picture name="avatar" :alt="__('images.avatar')" img-class="avatar avatar--l" sizes="72px" />
+                <x-picture name="avatar" img-class="avatar avatar--l" sizes="72px" />
                 <p><strong>{{ __('contact.direct_strong') }}</strong> {{ __('contact.direct') }}</p>
             </div>
 

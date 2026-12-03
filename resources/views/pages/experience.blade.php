@@ -18,7 +18,7 @@
                 <h2 class="story__title" id="story-title">{{ __('experience.story.title') }}</h2>
                 <figure class="story__figure">
                     <div class="media media--tall">
-                        <x-picture name="at-work" :alt="__('images.at_work')" sizes="(min-width: 1024px) 340px, 100vw" />
+                        <x-picture name="at-work" sizes="(min-width: 1024px) 340px, 100vw" />
                     </div>
                     <figcaption class="media__caption--below">{{ __('experience.story.caption') }}</figcaption>
                 </figure>
@@ -74,7 +74,7 @@
                 @foreach (__('experience.beyond.hobbies') as $hobby)
                     <figure class="beyond__figure">
                         <div class="media media--portrait">
-                            <x-picture :name="'hobby-'.$loop->iteration" :alt="__('images.hobby_'.$loop->iteration)" sizes="(min-width: 1024px) 380px, 100vw" />
+                            <x-picture :name="'hobby-'.$loop->iteration" sizes="(min-width: 1024px) 380px, 100vw" />
                         </div>
                         <figcaption class="beyond__caption">
                             <span class="beyond__hobby">{{ $hobby['title'] }}</span>
