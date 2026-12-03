@@ -16,6 +16,8 @@ init: ## First run: .env, build, install deps, app key, migrate + seed
 	$(RUN) composer install
 	$(RUN) php artisan key:generate
 	$(RUN) php artisan migrate --seed --force
+	@echo "Create your admin login:"
+	$(RUN) php artisan app:create-admin
 
 up: ## Start all containers
 	$(DC) up -d

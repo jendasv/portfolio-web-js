@@ -58,9 +58,9 @@ The `prod` Dockerfile target builds an immutable image (no dev dependencies, bui
 ## Admin & authentication
 
 - The admin panel at `/admin` is the only authentication in the app. There is no registration.
-- `make init` / `make fresh` seed a **super admin** from `SUPER_ADMIN_*` in `.env`.
-  Locally the defaults are `admin@example.com` / `password`. Outside `local`, both values are required.
-- More admins: `make artisan cmd="app:create-admin"` (interactive), or in the admin under Access → Users.
+- No admin is seeded and there are no default credentials. `make init` asks for the first admin at the end;
+  otherwise (and after `make fresh`) run `make artisan cmd="app:create-admin"` (interactive, defaults to the
+  super admin role). Further admins can also be added in the admin under Access → Users.
 - **MFA** (authenticator app + recovery codes) is required by default (`ADMIN_MFA_REQUIRED`).
   On first sign-in the user is asked to set it up. Admins can reset a user's MFA from the users table.
 - **Login protection:** Filament allows 5 attempts per minute per IP. On top of that, an account is locked

@@ -58,7 +58,7 @@ Vite HMR `http://localhost:5173`.
 
 ## Security
 
-- No public registration. Admin users are created by `SuperAdminSeeder` (from `.env`) or `app:create-admin`.
+- No public registration. Admin users are created only by `app:create-admin` (no seeded user, no default credentials).
 - MFA enabled in Filament. Login, MFA and password reset are rate limited.
 - Security headers middleware (CSP in Report-Only first), HSTS only in production.
 - Authentication events are logged (IP handling configurable for GDPR); model changes in the activity log.

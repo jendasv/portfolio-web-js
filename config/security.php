@@ -8,15 +8,12 @@ return [
     |--------------------------------------------------------------------------
     | Super admin
     |--------------------------------------------------------------------------
-    | Seeded by SuperAdminSeeder. The role bypasses all Gate / Policy checks.
-    | In production the password must be set explicitly, there is no default.
+    | The role is created by AccessSeeder and bypasses all Gate / Policy checks.
+    | Users are never seeded: create them with `php artisan app:create-admin`.
     */
 
     'super_admin' => [
         'role' => 'super_admin',
-        'name' => env('SUPER_ADMIN_NAME', 'Super Admin'),
-        'email' => env('SUPER_ADMIN_EMAIL'),
-        'password' => env('SUPER_ADMIN_PASSWORD'),
     ],
 
     /*
