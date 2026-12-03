@@ -4,18 +4,18 @@ declare(strict_types=1);
 
 namespace App\Actions;
 
+use App\Services\ImageVariants;
 use Illuminate\Support\Facades\File;
 use RuntimeException;
-use Spatie\Image\Enums\CropPosition;
-use Spatie\Image\Image;
-use Spatie\ImageOptimizer\OptimizerChainFactory;
 
 /**
- * Generates responsive variants of the static photos (see config/images.php).
+ * Generates responsive variants of the bundled default photos (see config/images.php).
  */
-final class BuildImages
+final readonly class BuildImages
 {
-    public const array FORMATS = ['avif', 'webp', 'jpg'];
+    public const array FORMATS = ImageVariants::FORMATS;
+
+    public function __construct(private ImageVariants $variants) {}
 
     /**
      * @return array{built: list<string>, skipped: list<string>}
@@ -40,8 +40,6 @@ final class BuildImages
             }
 
             foreach ($preset['widths'] as $width) {
-                $height = (int) round($width * $preset['ratio'][1] / $preset['ratio'][0]);
-
                 foreach (self::FORMATS as $format) {
                     $target = public_path("images/{$name}-{$width}.{$format}");
 
@@ -51,39 +49,12 @@ final class BuildImages
                         continue;
                     }
 
-                    $this->render($source, $target, $width, $height, $format, $preset['focus'] ?? null);
+                    $this->variants->render($source, $target, $width, ImageVariants::height($preset, $width), $format, $preset['focus'] ?? null);
                     $result['built'][] = basename($target);
                 }
             }
         }
 
         return $result;
-    }
-
-    private function render(string $source, string $target, int $width, int $height, string $format, ?float $focusY): void
-    {
-        $image = Image::load($source);
-
-        if ($focusY === null) {
-            $image->crop($image->getWidth(), (int) min($image->getHeight(), round($image->getWidth() * $height / $width)), CropPosition::Center);
-        } else {
-            // Crop around a vertical focus point (e.g. the face in the portrait).
-            $cropHeight = (int) min($image->getHeight(), round($image->getWidth() * $height / $width));
-            $y = (int) max(0, min($image->getHeight() - $cropHeight, round($image->getHeight() * $focusY - $cropHeight * 0.3)));
-            $image->manualCrop($image->getWidth(), $cropHeight, 0, $y);
-        }
-
-        $image->width($width)
-            ->quality((int) config("images.quality.{$format}"))
-            ->format($format);
-
-        // Lossless pass for the JPEG fallback (same optimizers as media library conversions).
-        if ($format === 'jpg') {
-            /** @var array<class-string, list<string>> $optimizers */
-            $optimizers = config('media-library.image_optimizers');
-            $image->optimize(OptimizerChainFactory::create($optimizers));
-        }
-
-        $image->save($target);
     }
 }
