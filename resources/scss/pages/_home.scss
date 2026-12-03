@@ -58,9 +58,7 @@
         margin-top: space(5);
 
         @include mq(md) {
-            // Start at 2/3 of the portrait height. The portrait is min(100%, 440px) wide with
-            // a 4:5 ratio, and margin percentages resolve against the media column width.
-            margin: calc(min(100%, 440px) * -5 / 12) space(11) 0 calc(-1 * #{space(7)});
+            margin: rem(-120px) space(11) 0 calc(-1 * #{space(7)});
         }
     }
 }
