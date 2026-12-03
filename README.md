@@ -35,7 +35,7 @@ make up        # app, web, db, redis, queue (Horizon), scheduler, mailpit, node 
 ```bash
 make test | make stan | make pint      # quality gates (run all three before committing)
 make fresh                             # migrate:fresh --seed
-make artisan cmd="images:build"        # regenerate static photos (AVIF/WebP/JPEG, 1x + 2x)
+make artisan cmd="images:build"        # regenerate the default photos (uploads: Admin → Website → Photos)
 make artisan cmd="sitemap:generate"    # write public/sitemap.xml (also scheduled daily)
 make npm cmd="run build"               # production assets
 ```
@@ -47,9 +47,9 @@ make npm cmd="run build"               # production assets
 | Routes (`/{locale}/…`, slugs in English) | `routes/web.php`, `App\Http\Middleware\SetLocale`, `App\Enums\Locale` |
 | Page controllers (thin) | `app/Http/Controllers/Pages/`, `ProjectController` |
 | Livewire | `ContactForm` (honeypot, rate limit, queued mail), `ProjectList` („load more“) |
-| Actions | `SubmitContactMessage`, `BuildImages`, `GenerateSitemap` |
+| Actions | `SubmitContactMessage`, `BuildImages`, `BuildPhotoVariants`, `GenerateSitemap` |
 | Content models (translatable JSON) | `Project`, `CaseStudy`, `Reference`, `Faq`, `ContactMessage` (pruned after 12 months) |
-| Settings | `AvailabilitySettings`, `ContactSettings`, `SiteSettings` → Admin → Website |
+| Settings | `AvailabilitySettings`, `ContactSettings`, `SiteSettings`, `PhotoSettings` → Admin → Website |
 | Admin resources | `app/Filament/Resources/{Projects,References,Faqs,ContactMessages}` |
 | Site-only wiring | `App\Providers\SiteServiceProvider` (Livewire locale, error page locale, schedule) |
 | UI texts | `lang/{en,de,cs}/*.php` — one file per page, EN is the source; a test checks all keys exist |

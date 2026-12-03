@@ -22,7 +22,7 @@ Claude Code sem průběžně připisuje placeholdery a texty k revizi. Jan je po
 - [ ] Případová studie RabbitMQ: popis problému, rozhodnutí, metriky, „What I took away“
 - [ ] Stack / AI: příklad agent workflow, „AI features in apps“ — doplnit nebo smazat
 - [ ] Experience: popisek fotky v příběhu, úvod sekce „Beyond the code“, 3 koníčky + věta
-- [ ] Alt texty fotek koníčků
+- [ ] Fotky a alt texty (koníčky aj.) — Admin → Website → Photos
 
 ## Revize překladů
 

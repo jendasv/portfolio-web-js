@@ -164,8 +164,9 @@ resources/scss/
 
 - Komponenta `<x-picture>` generuje `<picture>` se zdroji AVIF + WebP + JPEG fallback, `width`/`height`,
   `loading="lazy"` (kromě hero: `fetchpriority="high"`), povinný `alt`.
-- Statické fotky (portrét, při práci, …) jsou v `resources/images/` a zpracuje je příkaz
-  `php artisan images:build` (1× a 2× šířky). Podrobnosti v `PLAN.md`, fáze 8.
+- Fotky webu (portrét, při práci, …) se nahrávají v adminu (Website → Photos, `PhotoSettings`) i s alt texty;
+  varianty (1× a 2× šířky) vytváří `BuildPhotoVariantsJob` jen pro změněné soubory. Bez nahrané fotky se
+  použije výchozí z `resources/images/`, kterou zpracuje `php artisan images:build`. Presety v `config/images.php`.
 - Do repozitáře necommituj originály větší než 2 MB — jen zpracované výstupy a zdroj v rozumné velikosti.
 
 ## Bezpečnost

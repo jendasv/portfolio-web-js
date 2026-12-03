@@ -80,13 +80,19 @@ Až po fázi 1 (kdy existuje `compose.yaml`):
 
 ## 6. Jak vyměnit fotky
 
-1. Nafoť podle doporučení v `PLAN.md` (fáze 8) — min. rozměry jsou tam v tabulce.
-2. Ulož soubor se **stejným názvem** do `resources/images/` (např. `photo-portrait.jpg`).
-3. `make artisan cmd="images:build"` — přegeneruje jen změněné fotky (`--force` vše, `images:build portrait`
-   jen jednu předvolbu). Výstupy AVIF / WebP / JPEG v 1× a 2× šířce jdou do `public/images/`;
-   šířky, poměry stran a bod zaostření avataru jsou v `config/images.php`.
-4. Uprav alt text v `lang/*/images.php`, pokud se změnil obsah fotky.
-5. Commitni zdroj i vygenerované soubory.
+V adminu: **Website → Photos** (`/admin/manage-photos`). Každé místo na webu má kartu s náhledem, nahráním
+fotky (ořez je zamčený na správný poměr stran) a alt textem v EN / DE / CS.
+
+- Po uložení úloha ve frontě (`BuildPhotoVariantsJob`) vytvoří AVIF / WebP / JPEG v 1× a 2× šířce.
+  Přegenerují se jen fotky, jejichž soubor se změnil. Do té doby (pár sekund) se ukazuje předchozí fotka.
+- Avatar se ořízne z portrétu, pokud nenahraješ vlastní.
+- Odebráním souboru se místo vrátí na výchozí fotku.
+- Originály jsou na privátním disku (`storage/app/private/photos/sources`), varianty na veřejném
+  (`storage/app/public/photos`). Nejsou v gitu — patří do zálohy.
+
+Výchozí fotky (když nic nahráno není) jsou v `resources/images/` a generuje je
+`make artisan cmd="images:build"` do `public/images/`. Šířky, poměry stran a bod zaostření avataru
+jsou v `config/images.php`.
 
 Screenshoty projektů se nahrávají v adminu u projektu, varianty vytvoří medialibrary ve frontě.
 
