@@ -18,14 +18,14 @@ no Tailwind on the public site) · Pest · Larastan level 8 · Pint · Docker Co
 Requirements: Docker (Engine + Compose v2) and `make`.
 
 ```bash
-make init      # .env, build, composer install, key, storage link, migrations + seed (incl. demo content)
+make init      # .env, build, composer install, key, storage link, migrations + seed (incl. demo content), first admin
 make up        # app, web, db, redis, queue (Horizon), scheduler, mailpit, node (Vite)
 ```
 
 | What | URL |
 |---|---|
 | Website | http://localhost:8080 (redirects to `/de`, `/en` or `/cs` by `Accept-Language`) |
-| Admin | http://localhost:8080/admin — `admin@example.com` / `password` locally |
+| Admin | http://localhost:8080/admin — create a login with `make artisan cmd="app:create-admin"` |
 | Mailpit | http://localhost:8025 |
 | Vite HMR | http://localhost:5173 |
 | Styleguide (local only) | http://localhost:8080/_styleguide |

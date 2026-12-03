@@ -200,8 +200,8 @@ Starter už obsahuje: Docker prostředí, Filament panel s loginem, MFA, resetem
 zámek účtu po opakovaných pokusech, bezpečnostní hlavičky + CSP, log přihlášení, audit log, nastavení,
 health kontroly, Horizon a zálohy. Podrobnosti v `README.md`.
 
-- **Admin:** superadmin se vytvoří seederem z `SUPER_ADMIN_*` v `.env` (lokálně `admin@example.com` / `password`),
-  další přes `make artisan cmd="app:create-admin"`. Lokálně je `ADMIN_MFA_REQUIRED=false`.
+- **Admin:** žádný uživatel se neseeduje a nejsou výchozí přihlašovací údaje. Admin se vytváří jen přes
+  `make artisan cmd="app:create-admin"` (`make init` se na něj zeptá na konci). Lokálně je `ADMIN_MFA_REQUIRED=false`.
 - **Oprávnění pro nové resources:** přidat do `config/access.php`, `permissions:sync`, policy dědí
   z `App\Policies\ResourcePolicy` (logy z `ReadOnlyResourcePolicy`). Panel má `strictAuthorization()`.
 - **Fronty** běží přes Horizon (`queue` kontejner), plánované úlohy jsou v `routes/console.php`.

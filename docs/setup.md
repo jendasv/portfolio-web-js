@@ -29,7 +29,7 @@ make init
 
 Aktualizace ze starteru: `git pull starter main`. Vlastní remote (GitHub/GitLab) přidej jako `origin`.
 
-Lokální přihlášení do adminu: `admin@example.com` / `password` (ze seederu, změň v `.env` přes `SUPER_ADMIN_*`).
+Přihlášení do adminu: `make init` se na konci zeptá na první admin účet. Další (nebo po `make fresh`) přes `make artisan cmd="app:create-admin"`. Výchozí údaje neexistují.
 
 ## 3. Spuštění Claude Code
 
