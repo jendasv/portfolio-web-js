@@ -15,7 +15,9 @@ RUN set -eux; \
     apk add --no-cache \
         bash \
         fcgi \
+        gifsicle \
         icu-libs \
+        jpegoptim \
         libavif \
         libjpeg-turbo \
         libpng \
@@ -23,6 +25,8 @@ RUN set -eux; \
         freetype \
         libzip \
         libpq \
+        optipng \
+        pngquant \
         postgresql17-client \
         shadow; \
     apk add --no-cache --virtual .build-deps \
