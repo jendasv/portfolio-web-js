@@ -22,6 +22,8 @@ use App\Models\Reference;
 use App\Models\User;
 use App\Settings\AvailabilitySettings;
 use Filament\Forms\Components\Repeater;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 
 use function Pest\Livewire\livewire;
 
@@ -102,6 +104,24 @@ it('fills the edit form with all translations', function (): void {
 
     livewire(EditProject::class, ['record' => $project->getRouteKey()])
         ->assertSchemaStateSet(['title.en' => 'English', 'title.cs' => 'Česky']);
+});
+
+it('stores project screenshots on the public disk', function (): void {
+    Storage::fake('public');
+    Storage::fake('local');
+    $this->actingAs(User::factory()->superAdmin()->create());
+    $project = Project::factory()->create();
+
+    livewire(EditProject::class, ['record' => $project->getRouteKey()])
+        ->fillForm(['screenshot' => UploadedFile::fake()->image('shot.jpg', 1280, 800)])
+        ->call('save')
+        ->assertHasNoFormErrors();
+
+    $media = $project->refresh()->getFirstMedia(Project::SCREENSHOT);
+
+    expect($media?->disk)->toBe('public')
+        ->and($media?->getUrl('thumb-jpg'))->toContain('/storage/');
+    Storage::disk('public')->assertExists($media->getPathRelativeToRoot('thumb-jpg'));
 });
 
 it('requires the English source texts', function (): void {

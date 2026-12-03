@@ -98,7 +98,9 @@ class Project extends Model implements HasMedia
 
     public function registerMediaCollections(): void
     {
+        // Explicit disk: the Filament upload field would otherwise fall back to the private default disk.
         $this->addMediaCollection(self::SCREENSHOT)
+            ->useDisk('public')
             ->singleFile()
             ->acceptsMimeTypes(['image/jpeg', 'image/png', 'image/webp', 'image/avif']);
     }
