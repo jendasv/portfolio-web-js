@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\File;
 use RuntimeException;
 use Spatie\Image\Enums\CropPosition;
 use Spatie\Image\Image;
+use Spatie\ImageOptimizer\OptimizerChainFactory;
 
 /**
  * Generates responsive variants of the static photos (see config/images.php).
@@ -74,7 +75,15 @@ final class BuildImages
 
         $image->width($width)
             ->quality((int) config("images.quality.{$format}"))
-            ->format($format)
-            ->save($target);
+            ->format($format);
+
+        // Lossless pass for the JPEG fallback (same optimizers as media library conversions).
+        if ($format === 'jpg') {
+            /** @var array<class-string, list<string>> $optimizers */
+            $optimizers = config('media-library.image_optimizers');
+            $image->optimize(OptimizerChainFactory::create($optimizers));
+        }
+
+        $image->save($target);
     }
 }
