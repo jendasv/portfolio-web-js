@@ -9,6 +9,9 @@
         @endif
     </head>
     <body>
+        @if ($maintenancePreview ?? false)
+            <p role="status"><strong>Maintenance mode is on</strong> — visitors see the "unavailable" page.</p>
+        @endif
         <main>
             <h1>{{ config('app.name') }}</h1>
             <p>Laravel {{ app()->version() }} · PHP {{ PHP_VERSION }}</p>

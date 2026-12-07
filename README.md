@@ -100,6 +100,7 @@ Once `security.log` stays free of CSP reports during normal use, switch to enfor
 | Feature | Where |
 |---|---|
 | Settings (`spatie/laravel-settings`), example `App\Settings\GeneralSettings` | Admin → System → Settings, migrations in `database/settings/` |
+| Maintenance mode: public routes answer 503, the admin keeps working; optional preview for admins | Admin → System → Maintenance, `config/maintenance.php` (view, `Retry-After`, excepted paths). Only routes with the `maintenance` middleware are affected — put public routes in that group (`routes/web.php`). For deploys use `php artisan down` (same `errors/503` view, no database needed). |
 | Health checks (`spatie/laravel-health`), run every minute | Admin → System → Health, `/up` for load balancers |
 | Queues (Laravel Horizon) | `/horizon` (permission `system.view_horizon`, also locally) |
 | Backups (`spatie/laravel-backup`): PostgreSQL dump + `storage/app` | Admin → System → Backups, `config/backup.php`, disk `backups` (`BACKUP_DISKS`) |

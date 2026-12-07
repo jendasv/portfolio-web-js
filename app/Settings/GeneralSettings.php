@@ -18,8 +18,6 @@ class GeneralSettings extends Settings
 
     public ?string $announcement;
 
-    public bool $maintenance_notice;
-
     public static function group(): string
     {
         return 'general';
