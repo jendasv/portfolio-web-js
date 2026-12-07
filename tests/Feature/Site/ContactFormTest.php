@@ -96,6 +96,8 @@ it('silently drops spam caught by the honeypot', function (): void {
 });
 
 it('drops submissions that are too fast', function (): void {
+    $this->freezeTime(); // no real time may pass between rendering and submitting, even on a slow run
+
     livewire(ContactForm::class)
         ->set('name', 'Bot')
         ->set('email', 'bot@example.com')
