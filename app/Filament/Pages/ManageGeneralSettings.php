@@ -9,7 +9,6 @@ use App\Settings\GeneralSettings;
 use BackedEnum;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Toggle;
 use Filament\Pages\SettingsPage;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
@@ -54,8 +53,6 @@ class ManageGeneralSettings extends SettingsPage
                         Textarea::make('announcement')
                             ->maxLength(500)
                             ->columnSpanFull(),
-                        Toggle::make('maintenance_notice')
-                            ->helperText('Example flag, e.g. to show a notice on the website.'),
                     ]),
             ]);
     }

@@ -19,7 +19,7 @@ Route::get('sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
 // Public site: /{de|en|cs}/… — slugs are English in all languages.
 Route::prefix('{locale}')
     ->where(['locale' => Locale::routePattern()])
-    ->middleware(SetLocale::class)
+    ->middleware([SetLocale::class, 'maintenance']) // admin → System → Maintenance
     ->group(function (): void {
         Route::get('/', Pages\HomeController::class)->name('home');
         Route::get('services', Pages\ServicesController::class)->name('services');

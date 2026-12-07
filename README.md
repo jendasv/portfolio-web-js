@@ -50,6 +50,7 @@ make npm cmd="run build"               # production assets
 | Actions | `SubmitContactMessage`, `BuildImages`, `BuildPhotoVariants`, `GenerateSitemap` |
 | Content models (translatable JSON) | `Project`, `CaseStudy`, `Reference`, `Faq`, `ContactMessage` (pruned after 12 months) |
 | Settings | `AvailabilitySettings`, `ContactSettings`, `SiteSettings`, `PhotoSettings` → Admin → Website |
+| Maintenance mode (from the starter) | Admin → System → Maintenance; `config/maintenance.php` (view `pages.maintenance`, Impressum + Datenschutz excepted) |
 | Admin resources | `app/Filament/Resources/{Projects,References,Faqs,ContactMessages}` |
 | Site-only wiring | `App\Providers\SiteServiceProvider` (Livewire locale, error page locale, schedule) |
 | UI texts | `lang/{en,de,cs}/*.php` — one file per page, EN is the source; a test checks all keys exist |
