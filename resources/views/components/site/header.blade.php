@@ -18,13 +18,15 @@
         </button>
 
         <div id="site-menu" class="site-header__menu" :class="{ 'is-open': menuOpen }">
-            <ul class="site-header__nav" role="list">
-                @foreach ($items as $item)
-                    <li>
-                        <a href="{{ $item['url'] }}" class="site-header__link" @if ($item['active']) aria-current="page" @endif>{{ $item['label'] }}</a>
-                    </li>
-                @endforeach
-            </ul>
+            @if ($items !== [])
+                <ul class="site-header__nav" role="list">
+                    @foreach ($items as $item)
+                        <li>
+                            <a href="{{ $item['url'] }}" class="site-header__link" @if ($item['active']) aria-current="page" @endif>{{ $item['label'] }}</a>
+                        </li>
+                    @endforeach
+                </ul>
+            @endif
 
             <x-site.lang-switch :languages="$languages" :current="$current" />
         </div>

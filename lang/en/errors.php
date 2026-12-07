@@ -12,4 +12,12 @@ return [
         'help' => 'Think a link on this site is broken?',
         'projects' => 'See projects',
     ],
+    'maintenance' => [
+        'reason' => 'Service Unavailable',
+        'title' => 'The website is being updated.',
+        'text' => 'I’m working on the site right now. Please check back in a little while.',
+        'contact' => 'Need something in the meantime? Write to',
+        'admin_bar' => 'Maintenance mode is on — visitors see the “unavailable” page.',
+        'admin_link' => 'Settings',
+    ],
 ];

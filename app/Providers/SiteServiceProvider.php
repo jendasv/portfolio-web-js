@@ -6,12 +6,15 @@ namespace App\Providers;
 
 use App\Enums\Locale;
 use App\Http\Middleware\SetLocale;
+use App\Settings\ContactSettings;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Contracts\Debug\ExceptionHandler;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\URL;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\View\View as ViewInstance;
 use Livewire\Livewire;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 use Throwable;
@@ -25,6 +28,22 @@ class SiteServiceProvider extends ServiceProvider
     {
         $this->callAfterResolving(Schedule::class, function (Schedule $schedule): void {
             $schedule->command('sitemap:generate')->dailyAt('03:30')->withoutOverlapping();
+        });
+
+        // Maintenance mode comes from the starter (admin → System → Maintenance): site-styled page,
+        // legal pages stay reachable (Impressum duty).
+        config([
+            'maintenance.view' => 'pages.maintenance',
+            'maintenance.except' => ['*/impressum', '*/datenschutz'],
+        ]);
+
+        View::composer('pages.maintenance', function (ViewInstance $view): void {
+            // Rendered by middleware, possibly outside a localized route.
+            if (! array_key_exists('locale', URL::getDefaultParameters())) {
+                $this->useLocaleFrom(request());
+            }
+
+            $view->with('email', app(ContactSettings::class)->email);
         });
 
         // Livewire update requests re-run SetLocale with the original route ({locale}).

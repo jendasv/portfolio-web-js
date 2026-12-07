@@ -78,6 +78,18 @@ starý nemaž.
 - Seeder `ContentSeeder` obsahuje rovnou EN + DE + CS (idempotentní, `updateOrCreate`).
   Reference jsou z návrhu jen placeholdery → uložené jako nepublikované.
 
+## Režim údržby (2026-12-07)
+
+- Jádro je ve starteru (`MaintenanceSettings`, middleware `maintenance`, admin → System → Maintenance,
+  `config/maintenance.php`). Portfolio jen nastavuje v `SiteServiceProvider` vlastní šablonu
+  `pages.maintenance` (3 jazyky, layout bez navigace) a výjimky `*/impressum`, `*/datenschutz`
+  (povinnost dosažitelnosti Impressa).
+- Middleware je jen na jazykových routách (`routes/web.php`, za `SetLocale`) → admin, Livewire, `/up`,
+  `robots.txt` a sitemapa běží dál. Odpověď: HTTP 503, `Retry-After`, `noindex`, `Cache-Control: no-store`.
+- Náhled pro admina: web s lištou „Maintenance mode is on“ (`components/site/maintenance-bar`).
+- `php artisan down` vykreslí `errors/503.blade.php` — v portfoliu přepsaná verzí ve stylu webu
+  (samostatná, bez DB a Vite, jako `errors/500`).
+
 ## SEO (2026-12-01)
 
 - Sitemapa: `GenerateSitemap` akce, příkaz `sitemap:generate` denně v 03:30 (plán v `SiteServiceProvider`),

@@ -39,6 +39,7 @@ zvlášť tato místa:
 - [ ] `services.pricing.vat` — přesná citace § 6 Abs. 1 Z 27 UStG
 - [ ] `contact.form.consent` — formulace souhlasu (soulad s Datenschutz)
 - [ ] `stack.groups` — „Verwaltung von Secrets“, „KI-Funktionen in Anwendungen“
+- [ ] `errors.maintenance` a `errors/503.blade.php` — texty stránky údržby
 - [ ] Seeder: případová studie DE obsahuje jen první klíčové rozhodnutí (zbytek jsou EN placeholdery — doplnit po dopsání EN)
 
 ### Review CS (`lang/cs/*.php`, CS texty v `ContentSeeder`)
@@ -47,6 +48,7 @@ zvlášť tato místa:
 - [ ] `contact.form.consent` a hlášky — tvary „přečetl(a)“, „zadal(a)“ (nebo přeformulovat neutrálně)
 - [ ] `services.pricing.vat` — vysvětlení rakouského osvobození pro české čtenáře
 - [ ] `experience.timeline` — „Ing.“ bez upřesnění oboru, „Univerzita obrany“
+- [ ] `errors.maintenance` — texty stránky údržby
 - [ ] Technické anglicismy (agentní workflow, marketplace, back-office) — ponechat, nebo počeštit
 
 ## Právo

@@ -22,10 +22,15 @@ class Header extends Component
         'contact' => 'nav.contact',
     ];
 
+    /**
+     * @param  bool  $minimal  Logo and language switch only (maintenance page).
+     */
+    public function __construct(public bool $minimal = false) {}
+
     public function render(): View|Closure|string
     {
         return view('components.site.header', [
-            'items' => $this->items(),
+            'items' => $this->minimal ? [] : $this->items(),
             'languages' => $this->languages(),
             'current' => Locale::current(),
         ]);

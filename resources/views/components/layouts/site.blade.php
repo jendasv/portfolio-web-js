@@ -3,6 +3,7 @@
     'description' => null,
     'noindex' => false,
     'bodyClass' => null,
+    'minimal' => false,
 ])
 
 <!DOCTYPE html>
@@ -23,13 +24,17 @@
 <body @class([$bodyClass])>
     <a href="#content" class="skip-link">{{ __('nav.skip') }}</a>
 
-    <x-site.header />
+    @if ($maintenancePreview ?? false)
+        <x-site.maintenance-bar />
+    @endif
+
+    <x-site.header :minimal="$minimal" />
 
     <main id="content" tabindex="-1">
         {{ $slot }}
     </main>
 
-    <x-site.footer />
+    <x-site.footer :minimal="$minimal" />
 
     @livewireScripts
 </body>

@@ -1,30 +1,32 @@
-{{-- Standalone: no database, no settings, no Vite — used by the maintenance toggle and by `php artisan down`. --}}
+{{-- Standalone page for `php artisan down` (deploys, migrations): no database, no settings, no Vite, no translations.
+     The switchable maintenance mode from the admin uses pages/maintenance.blade.php instead. --}}
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="de">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
-    <title>{{ config('app.name') }} · Maintenance</title>
-    <style>
-        body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
-               font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; background: #f8fafc; color: #0f172a; }
-        main { max-width: 560px; }
-        p.status { margin: 0; font: 14px ui-monospace, monospace; color: #b45309; }
-        h1 { margin: 8px 0 12px; font-size: 2rem; line-height: 1.2; }
-        p { margin: 0; color: #334155; }
-        @media (prefers-color-scheme: dark) {
-            body { background: #0f172a; color: #f1f5f9; }
-            p { color: #cbd5e1; }
-            p.status { color: #fbbf24; }
-        }
-    </style>
+    <title>503 · Wartung · Jan Svoboda</title>
+    <link rel="stylesheet" href="/css/error.css">
 </head>
 <body>
-    <main>
-        <p class="status">HTTP 503 · Service Unavailable</p>
-        <h1>We'll be back soon.</h1>
-        <p>{{ config('app.name') }} is being updated. Please check back in a little while.</p>
+    <header class="e-header"><span class="e-logo">jan<span>.</span>svoboda</span></header>
+    <main class="e-main">
+        <div class="e-text">
+            <p class="e-status">HTTP 503 · Service Unavailable</p>
+            <h1>Gleich wieder da.</h1>
+            <p class="e-lead">Die Website wird gerade aktualisiert. Bitte versuchen Sie es in wenigen Minuten erneut.</p>
+            <p class="e-help" lang="en">Back in a few minutes — the website is being updated.</p>
+            <div class="e-actions">
+                <a class="e-btn e-btn--primary" href="">Erneut versuchen</a>
+            </div>
+        </div>
+        <div class="e-code" aria-hidden="true">
+            <div class="e-bar"><span></span><span></span><span></span><em>terminal</em></div>
+            <div class="e-number">503</div>
+            <pre><b>$</b> php artisan up</pre>
+        </div>
     </main>
+    <footer class="e-footer"><span>© Ing. Jan Svoboda</span></footer>
 </body>
 </html>

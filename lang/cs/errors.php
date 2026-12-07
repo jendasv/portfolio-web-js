@@ -12,4 +12,12 @@ return [
         'help' => 'Myslíte, že je na webu rozbitý odkaz?',
         'projects' => 'Zobrazit projekty',
     ],
+    'maintenance' => [
+        'reason' => 'Service Unavailable',
+        'title' => 'Web se právě upravuje.',
+        'text' => 'Na webu teď pracuji. Zkuste to prosím znovu za chvíli.',
+        'contact' => 'Potřebujete mezitím něco? Napište na',
+        'admin_bar' => 'Režim údržby je zapnutý – návštěvníci vidí stránku „nedostupné“.',
+        'admin_link' => 'Nastavení',
+    ],
 ];
