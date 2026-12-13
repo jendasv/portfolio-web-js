@@ -4,10 +4,13 @@ Claude Code sem průběžně připisuje placeholdery a texty k revizi. Jan je po
 
 ## Údaje
 
-- [ ] Skutečný e-mail (impressum, Datenschutz, nastavení) — teď `kontakt@jansvoboda.example`
+- [ ] Skutečný e-mail (impressum, Datenschutz, nastavení) — teď `kontakt@jansvoboda.example`; doména je
+  `js-entwicklung.at`, adresa schránky zatím neurčená. Odesílatel formuláře: `MAIL_FROM_ADDRESS` v `.env` na serveru
 - [ ] Adresa provozovny (impressum, Datenschutz) — musí na ni jít doručovat úřední poštu
-- [ ] Hosting a e-mailový poskytovatel do Datenschutz (`[HOSTING-ANBIETER]`, `[E-MAIL-ANBIETER]`)
-- [ ] Doby uložení v Datenschutz: logy `[14]` dní, poptávky `[12]` měsíců
+- [ ] Hosting a e-mailový poskytovatel do Datenschutz (`[HOSTING-ANBIETER]`, `[E-MAIL-ANBIETER]`) — hosting bude
+  Contabo GmbH, Aschauer Straße 32a, 81549 München, Deutschland (ověřit podle AVV / Impressum Contaba); e-mail podle zvoleného poskytovatele
+- [ ] Doby uložení v Datenschutz: logy `[14]` dní, poptávky `[12]` měsíců — pozn.: v produkci se logy kontejnerů
+  rotují podle velikosti (3 × 10 MB), Caddy access log nepíše; přesná doba ve dnech tedy neplatí
 - [ ] Ověřit znění živnosti a Fachgruppe proti výpisu z GISA
 - [ ] Odkazy GitHub / GitLab, LinkedIn
 - [ ] CV v PDF pro web (bez skrytého textu v textové vrstvě, zvážit bez telefonu)

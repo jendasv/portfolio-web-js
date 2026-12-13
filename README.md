@@ -66,6 +66,11 @@ make npm cmd="run build"               # production assets
 languages. Edit content in the admin afterwards; placeholders in `[BRACKETS]` are listed in
 `docs/TODO-content.md`. How to replace photos: `docs/setup.md`.
 
+## Production
+
+Contabo VPS, Docker Compose (`compose.prod.yaml`) with Caddy (HTTPS), deployed by GitHub Actions after tests
+and a smoke test of the production images. Setup and operations: `docs/deploy.md`.
+
 ## Starter updates
 
 ```bash

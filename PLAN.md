@@ -249,12 +249,29 @@ na úvodní stránce, Services a Projects; CSP neloguje porušení při běžné
 
 ---
 
-## Fáze 12 — Produkční nasazení (zatím neplánováno)
+## Fáze 12 — Produkční nasazení (Contabo)
 
-Rozhodne Jan později (viz `docs/decisions.md`). Až se rozhodne, doplnit sem:
+Rozhodnutí v `docs/decisions.md`, postup krok za krokem v `docs/deploy.md`.
 
-- výběr hostingu (VPS v EU + Coolify / Forge + VPS / jiné),
-- `prod` target Dockerfilu (multi-stage, `npm run build`, `composer install --no-dev -o`, OPcache, bez Xdebugu),
-- proměnné prostředí, HTTPS a HSTS, zálohy PostgreSQL, monitoring, deploy z GitLabu,
-- doplnění hostingu a e-mailového poskytovatele do Datenschutz (placeholdery `[HOSTING-ANBIETER]`,
-  `[E-MAIL-ANBIETER]`) a skutečného e-mailu a adresy do impressa.
+**Připraveno v repu**
+- [x] `compose.prod.yaml` (caddy, app, queue, scheduler, db, redis), `docker/caddy/` (HTTPS přes Let's Encrypt)
+- [x] `.env.production.example`
+- [x] GitHub Actions `.github/workflows/ci.yml`: Pint, PHPStan, Pest, assets → build image do ghcr.io →
+      smoke test produkčního image → deploy přes SSH + health check
+- [x] `deploy/setup-server.sh` (nastavení serveru), `deploy/deploy.sh` (deploy + rollback),
+      `deploy/smoke-test.sh`, `deploy/push-content.sh` (přenos obsahu)
+- [x] Lokálně ověřeno: produkční stack na `https://localhost:8443`, smoke test, deploy skript, přenos obsahu,
+      nastavení serveru v kontejneru Ubuntu 24.04
+
+**Ruční kroky (Jan)**
+- [x] Doména `js-entwicklung.at`
+- [x] Contabo Cloud VPS 4 objednán (EU, Ubuntu, Auto Backup)
+- [ ] Contabo: AVV v panelu
+- [ ] `deploy/setup-server.sh` na serveru
+- [ ] DNS (A, případně AAAA, www, SPF/DKIM pro e-mail)
+- [ ] E-mailový poskytovatel (SMTP)
+- [ ] GitHub: environment `production` (secrets `SSH_PRIVATE_KEY`, `SSH_KNOWN_HOSTS`; variables `DEPLOY_HOST`, `APP_DOMAIN`)
+- [ ] Server: `.env`, první deploy, zveřejnit balíčky v ghcr.io (nebo `docker login`), `AccessSeeder`, `app:create-admin`
+- [ ] Přenos obsahu z lokálu: `deploy/push-content.sh deploy@<IP>`
+- [ ] Uptime monitoring
+- [ ] Datenschutz: `[HOSTING-ANBIETER]`, `[E-MAIL-ANBIETER]` (až na pokyn), skutečný e-mail a adresa do Impressa

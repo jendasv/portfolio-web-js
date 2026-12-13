@@ -45,11 +45,29 @@ starý nemaž.
 - **2026-12-01:** Starter ukládá do logu přihlášení zkrácenou IP (`AUTH_LOG_IP_MODE=anonymized`) po dobu 90 dní.
   Týká se jen admin přihlášení, ne návštěvníků webu — zmínit v Datenschutz (fáze 7, návrh v `TODO-content.md`).
 
-## Produkce
+## Produkce (2026-12-07, hosting změněn 2026-12-08)
 
-- **Zatím nerozhodnuto.** Nejdřív se připraví lokální vývoj v Dockeru. Zvažované varianty:
-  VPS (EU) + Coolify (nejlevnější, Docker i v produkci, údržba serveru na Janovi) nebo
-  Laravel Forge + Laravel VPS (méně údržby, dražší). Rozhodne Jan později — fáze 12 v `PLAN.md`.
+- **Doména:** `js-entwicklung.at` (registrovaná). Kanonická URL bez `www`, `www.js-entwicklung.at` → 301.
+- **Hosting:** Contabo Cloud VPS 4 (4 vCPU, 8 GB RAM, 100 GB SSD, region EU, Ubuntu 24.04), smlouva 12 měsíců
+  5,61 € / měsíc + Auto Backup 1,98 € / měsíc (ceny z objednávky). Původně plánovaný Hetzner CX23 (cca 6 €, 4 GB)
+  je od září 2026 trvale vyprodaný, dostupné Hetzner tarify byly 2–3× dražší (CPX12 2 GB za 11,99 €,
+  CPX22 4 GB za cca 20 €). netcup VPS 500 (4 GB, cca 8,26 €) zamítnut kvůli ceně. Sdílený hosting by vyžadoval
+  přestavbu (bez Redis/Horizon, MySQL místo Postgres, bez Dockeru) a ušetřil by 1–2 € / měsíc.
+  Spravované platformy (Forge, Laravel Cloud) jsou několikanásobně dražší. Contabo: horší podpora a víc přeprodané
+  stroje — pro portfolio přijatelné. Server je x86, protože image staví GitHub Actions na x86.
+- **Docker Compose i v produkci** (`compose.prod.yaml`), image jsou neměnné (`prod` target), data jen ve
+  volumes / bind mountu `/srv/portfolio/storage`.
+- **Caddy místo nginx** v produkci: automatické HTTPS (Let's Encrypt) a obnova certifikátů, o kontejner méně.
+  Caddy mluví s PHP-FPM přímo přes FastCGI, PHP tak vidí skutečnou IP klienta i `HTTPS=on` — Laravel nepotřebuje
+  `trustProxies` (ověřeno: HSTS se posílá). Lokální vývoj dál na nginx.
+- **CI/CD:** repo je na GitHubu (`jendasv/portfolio-web-js`) → GitHub Actions + GitHub Container Registry.
+  Deploy jen z `main` a jen po zelených testech a smoke testu produkčního image. Image tag = SHA commitu,
+  rollback = `deploy.sh <sha>`. `.gitlab-ci.yml` ze starteru zůstává (pro starter), portfolio ho nepoužívá.
+- **Zálohy:** spatie backup (DB + `storage/app`, šifrované) denně do `/srv/portfolio/storage/backups` +
+  Contabo Auto Backup celého serveru mimo něj (10 verzí). Levnější než Storage Box (3,20 €) a bez cronu/skriptu.
+- **Nastavení serveru** skriptem `deploy/setup-server.sh` (spouští se přes SSH jako root), ne cloud-init —
+  funguje u libovolného poskytovatele.
+- Coolify zamítnuto: zabírá 1–2 GB RAM, pro jeden web zbytečné.
 
 ## Frontend (2026-12-01)
 
