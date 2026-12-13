@@ -1,0 +1,30 @@
+# Production web server. APP_DOMAIN comes from the environment (compose.prod.yaml).
+# Certificates are issued and renewed automatically (Let's Encrypt, stored in the caddy-data volume).
+# With APP_DOMAIN=localhost Caddy uses its internal CA instead (local testing).
+
+www.{$APP_DOMAIN} {
+	redir https://{$APP_DOMAIN}{uri} permanent
+}
+
+{$APP_DOMAIN} {
+	root * /var/www/html/public
+	encode zstd gzip
+
+	header -Server
+
+	# Hidden files (.env, .git, …) are never served; ACME challenges are handled by Caddy itself.
+	@hidden {
+		path */.*
+		not path /.well-known/*
+	}
+	respond @hidden 404
+
+	@static path *.css *.js *.woff *.woff2 *.svg *.png *.jpg *.jpeg *.webp *.avif *.gif *.ico
+	header @static Cache-Control "public, max-age=2592000"
+
+	# Laravel front controller. Caddy talks FastCGI directly, so PHP sees the real client IP
+	# (REMOTE_ADDR) and HTTPS=on: no trusted proxy configuration is needed in Laravel.
+	php_fastcgi app:9000
+
+	file_server
+}

@@ -1,0 +1,110 @@
+# Production stack (VPS at Contabo). Not used for local development — see compose.yaml.
+#
+# On the server (/srv/portfolio) next to this file lives `.env` (template: .env.production.example).
+# It is used both for variable interpolation below and as the app environment.
+# Deploys run deploy/deploy.sh (called by GitHub Actions), see docs/deploy.md.
+
+name: portfolio
+
+x-logging: &logging
+    driver: json-file
+    options:
+        max-size: 10m
+        max-file: "3"
+
+x-app: &app
+    image: ${REGISTRY_IMAGE:-portfolio}/app:${IMAGE_TAG:-local}
+    env_file: ${ENV_FILE:-.env}
+    volumes:
+        # Uploads, private files and backups (the server is backed up off-site by Contabo Auto Backup).
+        - ${STORAGE_PATH:-./storage-prod}:/var/www/html/storage/app
+    depends_on:
+        db:
+            condition: service_healthy
+        redis:
+            condition: service_healthy
+    restart: unless-stopped
+    logging: *logging
+
+services:
+    app:
+        <<: *app
+        build:
+            context: .
+            dockerfile: docker/php/Dockerfile
+            target: prod
+        # Config, routes, views, events and Filament caches depend on the runtime environment.
+        command: sh -c "php artisan optimize && php artisan filament:optimize && exec php-fpm"
+
+    queue:
+        <<: *app
+        command: sh -c "php artisan optimize && exec php artisan horizon"
+        stop_signal: SIGTERM
+        stop_grace_period: 60s
+        healthcheck:
+            disable: true
+
+    scheduler:
+        <<: *app
+        command: sh -c "php artisan optimize && exec php artisan schedule:work"
+        healthcheck:
+            disable: true
+
+    caddy:
+        image: ${REGISTRY_IMAGE:-portfolio}/caddy:${IMAGE_TAG:-local}
+        build:
+            context: .
+            dockerfile: docker/caddy/Dockerfile
+            additional_contexts:
+                app: service:app
+        environment:
+            APP_DOMAIN: ${APP_DOMAIN:-localhost}
+        ports:
+            - ${HTTP_PORT:-80}:80
+            - ${HTTPS_PORT:-443}:443
+            - ${HTTPS_PORT:-443}:443/udp
+        volumes:
+            - ${STORAGE_PATH:-./storage-prod}/public:/var/www/html/storage/app/public:ro
+            - caddy-data:/data
+            - caddy-config:/config
+        depends_on:
+            - app
+        restart: unless-stopped
+        logging: *logging
+
+    db:
+        image: postgres:17-alpine
+        environment:
+            POSTGRES_DB: ${DB_DATABASE:?set DB_DATABASE}
+            POSTGRES_USER: ${DB_USERNAME:?set DB_USERNAME}
+            POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+        # Loopback only (not reachable from the internet): for an SSH tunnel from a DB client (PhpStorm).
+        ports:
+            - "127.0.0.1:${DB_TUNNEL_PORT:-5432}:5432"
+        volumes:
+            - db-data:/var/lib/postgresql/data
+        healthcheck:
+            test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+            interval: 5s
+            timeout: 5s
+            retries: 10
+        restart: unless-stopped
+        logging: *logging
+
+    redis:
+        image: redis:7-alpine
+        volumes:
+            - redis-data:/data
+        healthcheck:
+            test: [CMD, redis-cli, ping]
+            interval: 5s
+            timeout: 3s
+            retries: 10
+        restart: unless-stopped
+        logging: *logging
+
+volumes:
+    db-data:
+    redis-data:
+    caddy-data:
+    caddy-config:
