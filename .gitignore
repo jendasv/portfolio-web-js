@@ -35,3 +35,5 @@ Thumbs.db
 /junit.xml
 /phpstan-report.json
 /public/sitemap.xml
+/storage-prod
+/.env.prod.local
