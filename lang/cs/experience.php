@@ -102,12 +102,6 @@ return [
     'beyond' => [
         'eyebrow' => 'Mimo kód',
         'title' => 'Člověk, ne jen profil',
-        'text' => '[Dvě věty o tom, co děláte, když zavřete notebook — a co to říká o tom, jak pracujete.]',
-        'hobbies' => [
-            ['title' => '[Koníček 1]', 'text' => '[Jeden řádek o něm]'],
-            ['title' => '[Koníček 2]', 'text' => '[Jeden řádek o něm]'],
-            ['title' => '[Koníček 3]', 'text' => '[Jeden řádek o něm]'],
-        ],
     ],
 
     'languages' => [

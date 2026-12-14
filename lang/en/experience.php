@@ -102,12 +102,6 @@ return [
     'beyond' => [
         'eyebrow' => 'Beyond the code',
         'title' => 'A person, not just a profile',
-        'text' => '[Two sentences about what you do when you close the laptop — and what it says about how you work.]',
-        'hobbies' => [
-            ['title' => '[Hobby 1]', 'text' => '[One line about it]'],
-            ['title' => '[Hobby 2]', 'text' => '[One line about it]'],
-            ['title' => '[Hobby 3]', 'text' => '[One line about it]'],
-        ],
     ],
 
     'languages' => [

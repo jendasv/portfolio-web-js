@@ -102,12 +102,6 @@ return [
     'beyond' => [
         'eyebrow' => 'Abseits des Codes',
         'title' => 'Ein Mensch, nicht nur ein Profil',
-        'text' => '[Zwei Sätze darüber, was Sie tun, wenn Sie den Laptop zuklappen — und was das über Ihre Arbeitsweise sagt.]',
-        'hobbies' => [
-            ['title' => '[Hobby 1]', 'text' => '[Eine Zeile dazu]'],
-            ['title' => '[Hobby 2]', 'text' => '[Eine Zeile dazu]'],
-            ['title' => '[Hobby 3]', 'text' => '[Eine Zeile dazu]'],
-        ],
     ],
 
     'languages' => [

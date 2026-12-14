@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Enums\AvailabilityStatus;
 use App\Filament\Pages\Website\ManageAvailability;
+use App\Filament\Pages\Website\ManageBeyond;
 use App\Filament\Pages\Website\ManageContactSettings;
 use App\Filament\Pages\Website\ManagePhotos;
 use App\Filament\Pages\Website\ManageSiteSettings;
@@ -21,6 +22,7 @@ use App\Models\Project;
 use App\Models\Reference;
 use App\Models\User;
 use App\Settings\AvailabilitySettings;
+use App\Settings\BeyondSettings;
 use Filament\Forms\Components\Repeater;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -36,6 +38,7 @@ it('keeps content pages away from guests', function (string $url): void {
     'messages' => fn (): string => ContactMessageResource::getUrl('index'),
     'availability' => fn (): string => ManageAvailability::getUrl(),
     'photos' => fn (): string => ManagePhotos::getUrl(),
+    'beyond' => fn (): string => ManageBeyond::getUrl(),
 ]);
 
 it('lets a super admin open every content page', function (): void {
@@ -58,6 +61,7 @@ it('lets a super admin open every content page', function (): void {
         ManageContactSettings::getUrl(),
         ManageSiteSettings::getUrl(),
         ManagePhotos::getUrl(),
+        ManageBeyond::getUrl(),
     ] as $url) {
         $this->get($url)->assertOk();
     }
@@ -70,6 +74,7 @@ it('denies content resources without permission', function (): void {
     $this->get(ContactMessageResource::getUrl('index'))->assertForbidden();
     $this->get(ManageAvailability::getUrl())->assertForbidden();
     $this->get(ManagePhotos::getUrl())->assertForbidden();
+    $this->get(ManageBeyond::getUrl())->assertForbidden();
 });
 
 it('creates a project with translations and a case study', function (): void {
@@ -178,6 +183,40 @@ it('saves the availability settings', function (): void {
 
     expect($settings->status)->toBe(AvailabilityStatus::Limited)
         ->and($settings->until['de'])->toBe('März 2027');
+});
+
+it('saves the hobby texts in every language', function (): void {
+    $this->actingAs(User::factory()->superAdmin()->create());
+
+    $current = app(BeyondSettings::class);
+    $text = $current->text;
+    $text['cs'] = 'Úvod sekce';
+    $hobbies = $current->hobbies;
+    $hobbies[0]['title']['de'] = 'Klettern';
+    $hobbies[0]['text']['de'] = 'Hoch hinaus.';
+
+    livewire(ManageBeyond::class)
+        ->assertSchemaStateSet(['hobbies.2.title.en' => 'Beer brewing'])
+        ->fillForm(['text' => $text, 'hobbies' => $hobbies])
+        ->call('save')
+        ->assertHasNoFormErrors();
+
+    $settings = app(BeyondSettings::class);
+    $settings->refresh();
+
+    expect($settings->text['cs'])->toBe('Úvod sekce')
+        ->and($settings->hobbies[0]['title']['de'])->toBe('Klettern')
+        ->and($settings->hobbies[0]['text']['de'])->toBe('Hoch hinaus.')
+        ->and($settings->hobbies[2]['title']['en'])->toBe('Beer brewing');
+});
+
+it('requires the English hobby texts', function (): void {
+    $this->actingAs(User::factory()->superAdmin()->create());
+
+    livewire(ManageBeyond::class)
+        ->fillForm(['hobbies' => [1 => ['title' => ['en' => '', 'de' => null, 'cs' => null], 'text' => ['en' => 'Text', 'de' => null, 'cs' => null]]]])
+        ->call('save')
+        ->assertHasFormErrors(['hobbies.1.title.en' => 'required']);
 });
 
 it('prunes messages older than twelve months', function (): void {

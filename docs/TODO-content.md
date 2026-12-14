@@ -24,7 +24,9 @@ Claude Code sem průběžně připisuje placeholdery a texty k revizi. Jan je po
 - [ ] Reference: skutečné citace se souhlasem (jinak sekci nechat vypnutou)
 - [ ] Případová studie RabbitMQ: popis problému, rozhodnutí, metriky, „What I took away“
 - [ ] Stack / AI: příklad agent workflow, „AI features in apps“ — doplnit nebo smazat
-- [ ] Experience: popisek fotky v příběhu, úvod sekce „Beyond the code“, 3 koníčky + věta
+- [ ] Experience „Beyond the code“: úvod a 3 koníčky — Admin → Website → Beyond the code.
+  EN je od Jana; DE/CS navrhl Claude (zkontrolovat). EN gramatika k zvážení: „Life isn't just work, right?“,
+  „As a Czech, I love beer — and I brew it myself.“
 - [ ] Fotky a alt texty (koníčky aj.) — Admin → Website → Photos
 
 ## Revize překladů

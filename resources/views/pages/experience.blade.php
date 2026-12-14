@@ -65,10 +65,10 @@
             <div class="beyond__intro">
                 <p class="eyebrow">{{ __('experience.beyond.eyebrow') }}</p>
                 <h2 id="beyond-title">{{ __('experience.beyond.title') }}</h2>
-                <p class="beyond__text">{{ __('experience.beyond.text') }}</p>
+                <p class="beyond__text">{{ $beyondText }}</p>
             </div>
             <div class="grid beyond__grid">
-                @foreach (__('experience.beyond.hobbies') as $hobby)
+                @foreach ($hobbies as $hobby)
                     <figure class="beyond__figure">
                         <div class="media media--portrait">
                             <x-picture :name="'hobby-'.$loop->iteration" sizes="(min-width: 1024px) 380px, 100vw" />

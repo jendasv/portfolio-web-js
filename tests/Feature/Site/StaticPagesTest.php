@@ -7,6 +7,7 @@ use App\Models\Faq;
 use App\Models\Project;
 use App\Models\Reference;
 use App\Settings\AvailabilitySettings;
+use App\Settings\BeyondSettings;
 use App\Settings\ContactSettings;
 use App\Settings\SiteSettings;
 
@@ -108,4 +109,28 @@ it('offers the CV download when a file is set', function (): void {
     $contact->save();
 
     $this->get('/en/experience')->assertSee('storage/cv/jan-svoboda.pdf', false);
+});
+
+it('shows the hobbies from the admin settings in the current language', function (): void {
+    $beyond = app(BeyondSettings::class);
+    $beyond->text = ['en' => 'Life outside work.', 'de' => 'Leben neben der Arbeit.', 'cs' => ''];
+    $beyond->hobbies = [
+        ['title' => ['en' => 'Climbing', 'de' => 'Klettern', 'cs' => 'Lezení'], 'text' => ['en' => 'Up high.', 'de' => 'Hoch hinaus.', 'cs' => null]],
+        ['title' => ['en' => 'Chess'], 'text' => ['en' => 'Slow thinking.']],
+        ['title' => ['en' => 'Cooking'], 'text' => ['en' => 'For the family.']],
+    ];
+    $beyond->save();
+
+    $this->get('/de/experience')
+        ->assertOk()
+        ->assertSee('Leben neben der Arbeit.')
+        ->assertSee('Klettern')
+        ->assertSee('Hoch hinaus.')
+        ->assertSee('Chess');
+
+    $this->get('/cs/experience')
+        ->assertOk()
+        ->assertSee('Life outside work.')
+        ->assertSee('Lezení')
+        ->assertSee('Up high.');
 });
