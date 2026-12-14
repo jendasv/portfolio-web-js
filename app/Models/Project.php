@@ -84,9 +84,12 @@ class Project extends Model implements HasMedia
         return filled($this->url);
     }
 
+    /**
+     * Whether the project has a case study that is shown on the public site.
+     */
     public function hasCaseStudy(): bool
     {
-        return $this->caseStudy !== null;
+        return $this->caseStudy?->is_published === true;
     }
 
     public function host(): ?string

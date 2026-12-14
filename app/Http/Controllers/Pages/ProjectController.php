@@ -7,6 +7,7 @@ namespace App\Http\Controllers\Pages;
 use App\Models\CaseStudy;
 use App\Models\Project;
 use Illuminate\Contracts\View\View;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
@@ -25,7 +26,7 @@ class ProjectController
         $project = Project::query()
             ->published()
             ->where('slug', $slug)
-            ->whereHas('caseStudy')
+            ->whereHas('caseStudy', fn (Builder $query) => $query->published())
             ->with('caseStudy')
             ->firstOrFail();
 

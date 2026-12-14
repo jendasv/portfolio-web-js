@@ -27,6 +27,8 @@ it('lists all pages and case studies in every language', function (): void {
     CaseStudy::factory()->for($withStudy)->create();
     $hidden = Project::factory()->unpublished()->create(['slug' => 'hidden-study']);
     CaseStudy::factory()->for($hidden)->create();
+    $draft = Project::factory()->create(['slug' => 'draft-study']);
+    CaseStudy::factory()->for($draft)->hidden()->create();
     Project::factory()->create(['slug' => 'no-study']);
 
     $response = $this->get('/sitemap.xml')->assertOk();
@@ -43,6 +45,7 @@ it('lists all pages and case studies in every language', function (): void {
         ->toContain('hreflang="x-default" href="'.url('de').'"')
         ->not->toContain('hidden-study')
         ->not->toContain('no-study')
+        ->not->toContain('draft-study')
         ->and(substr_count((string) $xml, '<url>'))->toBe(27);
 });
 

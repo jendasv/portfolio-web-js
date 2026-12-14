@@ -31,6 +31,12 @@ class CaseStudyFactory extends Factory
             'result' => ['en' => $this->faker->paragraph()],
             'metrics' => [['value' => '3', 'label' => ['en' => 'queues']]],
             'takeaway' => ['en' => $this->faker->sentence()],
+            'is_published' => true,
         ];
+    }
+
+    public function hidden(): static
+    {
+        return $this->state(['is_published' => false]);
     }
 }

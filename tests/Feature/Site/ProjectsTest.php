@@ -100,3 +100,14 @@ it('returns 404 for projects without a case study or unpublished ones', function
     $this->get('/en/projects/plain')->assertNotFound();
     $this->get('/en/projects/hidden')->assertNotFound();
 });
+
+it('hides a case study switched off in the admin', function (): void {
+    $project = Project::factory()->create(['slug' => 'draft-study', 'title' => ['en' => 'Draft study project']]);
+    CaseStudy::factory()->for($project)->hidden()->create();
+
+    $this->get('/en/projects/draft-study')->assertNotFound();
+
+    $this->get('/en/projects')
+        ->assertSee('Draft study project')
+        ->assertDontSee(url('/en/projects/draft-study'));
+});

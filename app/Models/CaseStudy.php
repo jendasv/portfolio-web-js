@@ -6,6 +6,7 @@ namespace App\Models;
 
 use App\Models\Concerns\HasTranslatedContent;
 use Database\Factories\CaseStudyFactory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -27,6 +28,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string|null $result
  * @property list<array{value: string, label: array<string, string>}>|null $metrics
  * @property string|null $takeaway
+ * @property bool $is_published
  * @property-read Project $project
  */
 class CaseStudy extends Model
@@ -43,7 +45,7 @@ class CaseStudy extends Model
 
     protected $fillable = [
         'title', 'lead', 'client', 'role', 'period', 'stack', 'problem', 'solution', 'diagram',
-        'diagram_caption', 'decisions', 'result', 'metrics', 'takeaway',
+        'diagram_caption', 'decisions', 'result', 'metrics', 'takeaway', 'is_published',
     ];
 
     protected function casts(): array
@@ -51,6 +53,7 @@ class CaseStudy extends Model
         return [
             'diagram' => 'array',
             'metrics' => 'array',
+            'is_published' => 'boolean',
         ];
     }
 
@@ -60,6 +63,14 @@ class CaseStudy extends Model
     public function project(): BelongsTo
     {
         return $this->belongsTo(Project::class);
+    }
+
+    /**
+     * @param  Builder<self>  $query
+     */
+    public function scopePublished(Builder $query): void
+    {
+        $query->where('is_published', true);
     }
 
     /**

@@ -102,6 +102,10 @@ class ProjectResource extends Resource
                 ->collapsed(fn (?Project $record): bool => $record?->caseStudy === null)
                 ->columnSpanFull()
                 ->schema([
+                    Toggle::make('is_published')
+                        ->label('Show the case study on the website')
+                        ->helperText('Turn off to hide it while the content is unfinished. Nothing is deleted; the tile then links nowhere.')
+                        ->default(true),
                     Grid::make(3)->schema([
                         TextInput::make('client')->maxLength(160),
                         TextInput::make('period')->maxLength(60)->placeholder('11/2022 — 05/2024'),
@@ -162,6 +166,7 @@ class ProjectResource extends Resource
                     ->state(fn (Project $record): string => match (true) {
                         $record->isExternal() => (string) $record->host(),
                         $record->hasCaseStudy() => 'Case study',
+                        $record->caseStudy !== null => 'Case study (hidden)',
                         default => '—',
                     })
                     ->badge()

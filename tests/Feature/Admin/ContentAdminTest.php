@@ -106,6 +106,27 @@ it('fills the edit form with all translations', function (): void {
         ->assertSchemaStateSet(['title.en' => 'English', 'title.cs' => 'Česky']);
 });
 
+it('hides a case study without deleting it', function (): void {
+    $this->actingAs(User::factory()->superAdmin()->create());
+    $undoRepeaterFake = Repeater::fake();
+
+    $project = Project::factory()->create();
+    CaseStudy::factory()->for($project)->create(['client' => 'ACME']);
+
+    livewire(EditProject::class, ['record' => $project->getRouteKey()])
+        ->fillForm(['caseStudy.is_published' => false])
+        ->call('save')
+        ->assertHasNoFormErrors();
+
+    $caseStudy = $project->refresh()->caseStudy;
+
+    expect($caseStudy?->is_published)->toBeFalse()
+        ->and($caseStudy?->client)->toBe('ACME')
+        ->and($project->hasCaseStudy())->toBeFalse();
+
+    $undoRepeaterFake();
+});
+
 it('stores project screenshots on the public disk', function (): void {
     Storage::fake('public');
     Storage::fake('local');

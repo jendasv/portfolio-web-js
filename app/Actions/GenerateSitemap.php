@@ -6,6 +6,7 @@ namespace App\Actions;
 
 use App\Enums\Locale;
 use App\Models\Project;
+use Illuminate\Database\Eloquent\Builder;
 use Spatie\Sitemap\Sitemap;
 use Spatie\Sitemap\Tags\Url;
 
@@ -34,7 +35,7 @@ final class GenerateSitemap
             $this->addLocalized($sitemap, $route, [], $priority);
         }
 
-        $projects = Project::query()->published()->whereHas('caseStudy')->with('caseStudy')->ordered()->get();
+        $projects = Project::query()->published()->whereHas('caseStudy', fn (Builder $query) => $query->published())->with('caseStudy')->ordered()->get();
 
         foreach ($projects as $project) {
             $this->addLocalized($sitemap, 'projects.show', ['slug' => $project->slug], 0.6, $project->caseStudy?->updated_at);
