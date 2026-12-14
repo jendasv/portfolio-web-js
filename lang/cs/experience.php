@@ -14,7 +14,6 @@ return [
     'story' => [
         'eyebrow' => 'Můj příběh',
         'title' => 'Jak jsem se sem dostal',
-        'caption' => '[Popisek — např. „Moje pracovní místo v Klagenfurtu.“]',
         'paragraphs' => [
             'Programovat jsem začal z čisté zvědavosti — prostě jsem chtěl vědět, jak věci fungují pod kapotou. Na střední a vysoké škole jsem psal kód v C# a Javě a programoval PLC, ale vždycky to zůstalo u studia, nikdy ne v praxi.',
             'Pak přišlo pět let v armádě. Když se blížil konec služby, přemýšlel jsem o návratu k programování — a tentokrát jsem to udělal pořádně. Někde po cestě to přestal být experiment. Kouzlo programování mě chytlo: vzít mlhavý nápad a udělat z něj něco, co opravdu běží — a pak to uklidit.',

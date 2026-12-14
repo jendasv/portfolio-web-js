@@ -14,7 +14,6 @@ return [
     'story' => [
         'eyebrow' => 'My story',
         'title' => 'How I got here',
-        'caption' => '[Caption — e.g. “My workplace in Klagenfurt.”]',
         'paragraphs' => [
             'I started programming out of pure curiosity — I simply wanted to know how things work under the hood. At secondary school and university I wrote code in C# and Java and programmed PLCs, but it always stayed within my studies, never in real practice.',
             'Then came five years in the army. As the end of my service approached, I thought about going back to programming — and this time I did it properly. Somewhere along the way it stopped being an experiment. The magic of programming got hold of me: taking a vague idea and turning it into something that actually runs — and then making it clean.',

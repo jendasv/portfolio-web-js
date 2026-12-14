@@ -43,15 +43,6 @@
         font-size: rem(13px);
     }
 
-    &__caption--below {
-        position: static;
-        display: block;
-        padding: space(3) 0 0;
-        border: 0;
-        background: none;
-        color: color(text-subtle);
-    }
-
     // Placeholder when no screenshot exists yet.
     &__placeholder {
         display: flex;

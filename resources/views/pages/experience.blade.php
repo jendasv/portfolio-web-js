@@ -16,12 +16,9 @@
             <div class="story__aside">
                 <p class="eyebrow">{{ __('experience.story.eyebrow') }}</p>
                 <h2 class="story__title" id="story-title">{{ __('experience.story.title') }}</h2>
-                <figure class="story__figure">
-                    <div class="media media--tall">
-                        <x-picture name="at-work" sizes="(min-width: 1024px) 340px, 100vw" />
-                    </div>
-                    <figcaption class="media__caption--below">{{ __('experience.story.caption') }}</figcaption>
-                </figure>
+                <div class="media media--tall">
+                    <x-picture name="at-work" sizes="(min-width: 1024px) 340px, 100vw" />
+                </div>
             </div>
             <div class="story__text">
                 @foreach (__('experience.story.paragraphs') as $paragraph)

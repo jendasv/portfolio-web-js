@@ -14,7 +14,6 @@ return [
     'story' => [
         'eyebrow' => 'Meine Geschichte',
         'title' => 'Wie ich hierher gekommen bin',
-        'caption' => '[Bildunterschrift — z. B. „Mein Arbeitsplatz in Klagenfurt.“]',
         'paragraphs' => [
             'Mit dem Programmieren habe ich aus reiner Neugier begonnen — ich wollte einfach wissen, wie die Dinge unter der Haube funktionieren. In der Schule und an der Universität habe ich in C# und Java programmiert und SPS-Steuerungen programmiert, aber das blieb immer im Studium, nie in der Praxis.',
             'Dann kamen fünf Jahre beim Militär. Als sich das Ende meiner Dienstzeit näherte, dachte ich daran, zum Programmieren zurückzukehren — und diesmal habe ich es richtig gemacht. Irgendwann war es kein Experiment mehr. Der Reiz des Programmierens hat mich gepackt: aus einer vagen Idee etwas zu machen, das tatsächlich läuft — und es dann sauber zu machen.',
