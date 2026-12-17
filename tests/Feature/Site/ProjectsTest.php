@@ -14,6 +14,12 @@ beforeEach(function (): void {
     app()->setLocale('en');
 });
 
+it('shows the intro', function (): void {
+    $this->get('/en/projects')
+        ->assertOk()
+        ->assertSee(__('projects.lead'));
+});
+
 it('shows three projects and a link to the next page', function (): void {
     Project::factory()->count(7)->sequence(fn ($sequence) => ['sort' => $sequence->index])->create();
 

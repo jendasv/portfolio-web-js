@@ -3,6 +3,7 @@
         <x-back-link />
         <p class="eyebrow">{{ __('projects.eyebrow') }}</p>
         <h1 class="page-intro__title page-intro__title--wide">{{ __('projects.title') }}</h1>
+        <p class="page-intro__lead">{{ __('projects.lead') }}</p>
     </div>
 
     <section class="section" aria-label="{{ __('nav.projects') }}">

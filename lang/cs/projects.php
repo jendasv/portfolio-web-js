@@ -8,6 +8,7 @@ return [
 
     'eyebrow' => 'Projekty',
     'title' => 'Co jsem postavil — a jaká za tím byla rozhodnutí',
+    'lead' => 'Od roku 2020 pracuji jako PHP vývojář na dlouhodobě provozovaných systémech: online účetní SaaS, přední platformě pro pojišťovací makléře v Rakousku, e-commerce back-office pro prodejce sportovního vybavení a vlastní e-shopové platformě a na webech a CMS pro klienty agentury. Většina té práce se do jedné případové studie nevejde — údržba za plného provozu, hledání chyb, ladění výkonu, napojení na marketplace a cizí API (REST, SOAP, fronty zpráv) a postupná modernizace legacy kódu, aniž by se provoz zastavil. Níže je výběr projektů, na kterých můžu ukázat problém, rozhodnutí i výsledek.',
     'screenshot' => '[SCREENSHOT]',
     'screenshot_alt' => 'Snímek obrazovky: :title',
     'case_study' => 'Případová studie',

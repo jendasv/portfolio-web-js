@@ -8,6 +8,7 @@ return [
 
     'eyebrow' => 'Projects',
     'title' => 'What I built, and the decisions behind it',
+    'lead' => 'Since 2020 I have worked as a PHP developer on long-running production systems: an online accounting SaaS, the leading platform for insurance brokers in Austria, e-commerce back offices for a sports retailer and a custom shop platform, and web and CMS projects for agency clients. Most of that work never fits into a single showcase — maintenance while the system runs, debugging, performance tuning, integrations with marketplaces and third-party APIs (REST, SOAP, message queues) and step-by-step modernisation of legacy code without stopping the business. The projects below are a selection where I can show the problem, the decisions and the result.',
     'screenshot' => '[SCREENSHOT]',
     'screenshot_alt' => 'Screenshot: :title',
     'case_study' => 'Case study',

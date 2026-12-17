@@ -28,6 +28,8 @@ Claude Code sem průběžně připisuje placeholdery a texty k revizi. Jan je po
   EN je od Jana; DE/CS navrhl Claude (zkontrolovat). EN gramatika k zvážení: „Life isn't just work, right?“,
   „As a Czech, I love beer — and I brew it myself.“
 - [ ] Fotky a alt texty (koníčky aj.) — Admin → Website → Photos
+- [ ] Projects: úvodní odstavec pod nadpisem (`projects.lead`) — navrhl Claude podle CV ve všech 3 jazycích,
+  zkontrolovat (zejména DE) a případně doplnit o Jana vlastní formulaci
 
 ## Revize překladů
 

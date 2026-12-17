@@ -8,6 +8,7 @@ return [
 
     'eyebrow' => 'Projekte',
     'title' => 'Was ich gebaut habe — und die Entscheidungen dahinter',
+    'lead' => 'Seit 2020 arbeite ich als PHP-Entwickler an langlebigen Produktivsystemen: einer Online-Buchhaltungs-SaaS, der führenden Plattform für Versicherungsmakler in Österreich, E-Commerce-Backoffices für einen Sporthändler und eine individuelle Shop-Plattform sowie Web- und CMS-Projekten für Agenturkunden. Der größte Teil dieser Arbeit passt in keine einzelne Fallstudie — Wartung im laufenden Betrieb, Fehleranalyse, Performance-Optimierung, Anbindungen an Marktplätze und Fremd-APIs (REST, SOAP, Message Queues) und die schrittweise Modernisierung von Legacy-Code, ohne den Betrieb anzuhalten. Die folgenden Projekte sind eine Auswahl, an der ich Problem, Entscheidungen und Ergebnis zeigen kann.',
     'screenshot' => '[SCREENSHOT]',
     'screenshot_alt' => 'Screenshot: :title',
     'case_study' => 'Fallstudie',
