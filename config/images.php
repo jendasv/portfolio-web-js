@@ -31,5 +31,6 @@ return [
         'hobby-1' => ['source' => 'photo-hobby-1.jpg', 'ratio' => [4, 5], 'widths' => [380, 760]],
         'hobby-2' => ['source' => 'photo-hobby-2.jpg', 'ratio' => [4, 5], 'widths' => [380, 760]],
         'hobby-3' => ['source' => 'photo-hobby-3.jpg', 'ratio' => [4, 5], 'widths' => [380, 760]],
+        'projects' => ['source' => 'photo-projects.jpg', 'ratio' => [4, 5], 'widths' => [380, 760]],
     ],
 ];

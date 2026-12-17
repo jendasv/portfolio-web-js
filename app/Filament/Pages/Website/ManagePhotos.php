@@ -36,6 +36,7 @@ class ManagePhotos extends SettingsPage
         'hobby-1' => ['Hobby 1', 'Experience page, "Beyond the code".'],
         'hobby-2' => ['Hobby 2', 'Experience page, "Beyond the code".'],
         'hobby-3' => ['Hobby 3', 'Experience page, "Beyond the code".'],
+        'projects' => ['Projects collage', 'Projects page, next to the intro text.'],
     ];
 
     protected static string $settings = PhotoSettings::class;

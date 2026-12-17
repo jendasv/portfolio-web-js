@@ -14,10 +14,12 @@ beforeEach(function (): void {
     app()->setLocale('en');
 });
 
-it('shows the intro', function (): void {
+it('shows the intro and the projects collage', function (): void {
     $this->get('/en/projects')
         ->assertOk()
-        ->assertSee(__('projects.lead'));
+        ->assertSee(__('projects.lead'))
+        ->assertSee('images/projects-380.jpg', false)
+        ->assertSee('alt="Collage of screenshots from projects Jan has worked on"', false);
 });
 
 it('shows three projects and a link to the next page', function (): void {

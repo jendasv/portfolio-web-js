@@ -4,6 +4,33 @@
     padding-bottom: space(9);
 }
 
+.project-intro {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: space(10);
+
+    &__text {
+        flex: 1 1 480px;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: space(5);
+        @include heading-stack(space(5));
+    }
+
+    &__media {
+        flex: 0 1 380px;
+        width: 100%;
+        max-width: 380px;
+        margin-inline: auto;
+
+        @include mq(lg) {
+            margin-right: 0;
+        }
+    }
+}
+
 .project-list {
     display: flex;
     flex-direction: column;
