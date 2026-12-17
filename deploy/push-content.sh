@@ -58,13 +58,14 @@ $ssh_cmd "$target" "cd '${remote_dir}' && docker compose -f compose.prod.yaml ex
     sh -c 'psql -q -v ON_ERROR_STOP=1 -U \"\$POSTGRES_USER\" -d \"\$POSTGRES_DB\"'" < "$dump"
 
 echo '→ Copying files'
+# sudo on the server: storage/ belongs to the app user (UID 1000), not necessarily to the SSH user.
+# Files are handed to the app user with fixed modes, nothing but regular files, dirs and symlinks is copied.
 for dir in public private; do
-    rsync -a --delete --exclude 'livewire-tmp/' -e "$ssh_cmd" \
+    if [ "$dir" = public ]; then modes='D755,F644'; else modes='D700,F600'; fi
+    rsync -a --delete --exclude 'livewire-tmp/' -e "$ssh_cmd" --rsync-path='sudo rsync' \
+        --no-devices --no-specials --chown=1000:1000 --chmod="$modes" \
         "storage/app/${dir}/" "${target}:${remote_dir}/storage/${dir}/"
 done
-
-# Files arrive owned by the SSH user; the app (UID 1000) must be able to replace and delete them.
-$ssh_cmd "$target" "sudo chown -R 1000:1000 '${remote_dir}/storage/public' '${remote_dir}/storage/private'"
 
 echo '→ Clearing caches'
 $ssh_cmd "$target" "cd '${remote_dir}' && docker compose -f compose.prod.yaml exec -T app php artisan cache:clear"
